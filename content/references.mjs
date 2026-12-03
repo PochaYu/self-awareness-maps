@@ -531,4 +531,84 @@ export const references = {
     short: 'Egeland et al. (1988)',
     apa: 'Egeland, B., Jacobvitz, D., & Sroufe, L. A. (1988). Breaking the cycle of abuse. <i>Child Development, 59</i>(4), 1080–1088.',
   },
+  Cannon1929: {
+    short: 'Cannon (1929)',
+    apa: 'Cannon, W. B. (1929). <i>Bodily changes in pain, hunger, fear and rage</i> (2nd ed.). D. Appleton.',
+  },
+  Bracha2004: {
+    short: 'Bracha (2004)',
+    apa: 'Bracha, H. S. (2004). Freeze, flight, fight, fright, faint: Adaptationist perspectives on the acute stress response spectrum. <i>CNS Spectrums, 9</i>(9), 679–685. https://doi.org/10.1017/S1092852900001954',
+  },
+  Kozlowska2015: {
+    short: 'Kozlowska et al. (2015)',
+    apa: 'Kozlowska, K., Walker, P., McLean, L., & Carrive, P. (2015). Fear and the defense cascade: Clinical implications and management. <i>Harvard Review of Psychiatry, 23</i>(4), 263–287. https://doi.org/10.1097/HRP.0000000000000065',
+  },
+  Walker2013: {
+    short: 'Walker (2013)',
+    apa: 'Walker, P. (2013). <i>Complex PTSD: From surviving to thriving</i>. Azure Coyote Publishing.',
+  },
+  Roelofs2017: {
+    short: 'Roelofs (2017)',
+    apa: 'Roelofs, K. (2017). Freeze for action: Neurobiological mechanisms in animal and human freezing. <i>Philosophical Transactions of the Royal Society B, 372</i>(1718), 20160206. https://doi.org/10.1098/rstb.2016.0206',
+  },
+  Moller2017: {
+    short: 'Möller et al. (2017)',
+    apa: 'Möller, A., Söndergaard, H. P., & Helström, L. (2017). Tonic immobility during sexual assault—A common reaction predicting post-traumatic stress disorder and severe depression. <i>Acta Obstetricia et Gynecologica Scandinavica, 96</i>(8), 932–938. https://doi.org/10.1111/aogs.13174',
+  },
+  Taylor2000: {
+    short: 'Taylor et al. (2000)',
+    apa: 'Taylor, S. E., Klein, L. C., Lewis, B. P., Gruenewald, T. L., Gurung, R. A. R., & Updegraff, J. A. (2000). Biobehavioral responses to stress in females: Tend-and-befriend, not fight-or-flight. <i>Psychological Review, 107</i>(3), 411–429.',
+  },
+  EhlersClark2000: {
+    short: 'Ehlers & Clark (2000)',
+    apa: 'Ehlers, A., & Clark, D. M. (2000). A cognitive model of posttraumatic stress disorder. <i>Behaviour Research and Therapy, 38</i>(4), 319–345. https://doi.org/10.1016/S0005-7967(99)00123-0',
+  },
+  Brewin1996: {
+    short: 'Brewin et al. (1996)',
+    apa: 'Brewin, C. R., Dalgleish, T., & Joseph, S. (1996). A dual representation theory of posttraumatic stress disorder. <i>Psychological Review, 103</i>(4), 670–686. https://doi.org/10.1037/0033-295X.103.4.670',
+  },
+  Corrigan2011: {
+    short: 'Corrigan et al. (2011)',
+    apa: 'Corrigan, F. M., Fisher, J. J., & Nutt, D. J. (2011). Autonomic dysregulation and the Window of Tolerance model of the effects of complex emotional trauma. <i>Journal of Psychopharmacology, 25</i>(1), 17–25. https://doi.org/10.1177/0269881109354930',
+  },
+  Pole2007: {
+    short: 'Pole (2007)',
+    apa: 'Pole, N. (2007). The psychophysiology of posttraumatic stress disorder: A meta-analysis. <i>Psychological Bulletin, 133</i>(5), 725–746. https://doi.org/10.1037/0033-2909.133.5.725',
+  },
+  Brosschot2006: {
+    short: 'Brosschot et al. (2006)',
+    apa: 'Brosschot, J. F., Gerin, W., & Thayer, J. F. (2006). The perseverative cognition hypothesis: A review of worry, prolonged stress-related physiological activation, and health. <i>Journal of Psychosomatic Research, 60</i>(2), 113–124. https://doi.org/10.1016/j.jpsychores.2005.06.074',
+  },
+  Holmes2005: {
+    short: 'Holmes et al. (2005)',
+    apa: 'Holmes, E. A., Brown, R. J., Mansell, W., Fearon, R. P., Hunter, E. C. M., Frasquilho, F., & Oakley, D. A. (2005). Are there two qualitatively distinct forms of dissociation? A review and some clinical implications. <i>Clinical Psychology Review, 25</i>(1), 1–23. https://doi.org/10.1016/j.cpr.2004.08.006',
+  },
+  Lanius2010: {
+    short: 'Lanius et al. (2010)',
+    apa: 'Lanius, R. A., Vermetten, E., Loewenstein, R. J., Brand, B., Schmahl, C., Bremner, J. D., & Spiegel, D. (2010). Emotion modulation in PTSD: Clinical and neurobiological evidence for a dissociative subtype. <i>American Journal of Psychiatry, 167</i>(6), 640–647. https://doi.org/10.1176/appi.ajp.2009.09081168',
+  },
+  Brosschot2016: {
+    short: 'Brosschot et al. (2016)',
+    apa: 'Brosschot, J. F., Verkuil, B., & Thayer, J. F. (2016). The default response to uncertainty and the importance of perceived safety in anxiety and stress: An evolution-theoretical perspective. <i>Journal of Anxiety Disorders, 41</i>, 22–34.',
+  },
+  Grossman2023: {
+    short: 'Grossman (2023)',
+    apa: 'Grossman, P. (2023). Fundamental challenges and likely refutations of the five basic premises of the polyvagal theory. <i>Biological Psychology, 180</i>, 108589. https://doi.org/10.1016/j.biopsycho.2023.108589',
+  },
+  Herman1992: {
+    short: 'Herman (1992)',
+    apa: 'Herman, J. L. (1992). <i>Trauma and recovery</i>. Basic Books.',
+  },
+  Bonanno2004: {
+    short: 'Bonanno (2004)',
+    apa: 'Bonanno, G. A. (2004). Loss, trauma, and human resilience: Have we underestimated the human capacity to thrive after extremely aversive events? <i>American Psychologist, 59</i>(1), 20–28. https://doi.org/10.1037/0003-066X.59.1.20',
+  },
+  Hobfoll2007: {
+    short: 'Hobfoll et al. (2007)',
+    apa: 'Hobfoll, S. E., Watson, P., Bell, C. C., Bryant, R. A., Brymer, M. J., Friedman, M. J., Friedman, M., Gersons, B. P. R., de Jong, J. T. V. M., Layne, C. M., Maguen, S., Neria, Y., Norwood, A. E., Pynoos, R. S., Reissman, D., Ruzek, J. I., Shalev, A. Y., Solomon, Z., Steinberg, A. M., & Ursano, R. J. (2007). Five essential elements of immediate and mid-term mass trauma intervention: Empirical evidence. <i>Psychiatry: Interpersonal and Biological Processes, 70</i>(4), 283–315. https://doi.org/10.1521/psyc.2007.70.4.283',
+  },
+  Brewin2000: {
+    short: 'Brewin et al. (2000)',
+    apa: 'Brewin, C. R., Andrews, B., & Valentine, J. D. (2000). Meta-analysis of risk factors for posttraumatic stress disorder in trauma-exposed adults. <i>Journal of Consulting and Clinical Psychology, 68</i>(5), 748–766. https://doi.org/10.1037/0022-006X.68.5.748',
+  },
 };

@@ -155,4 +155,97 @@ export const references = {
     short: 'Rothbaum et al. (1982)',
     apa: 'Rothbaum, F., Weisz, J. R., & Snyder, S. S. (1982). Changing the world and changing the self: A two-process model of perceived control. <i>Journal of Personality and Social Psychology, 42</i>(1), 5–37.',
   },
+  // ---- 主題 02 ----
+  Bushman2002: {
+    short: 'Bushman (2002)',
+    apa: 'Bushman, B. J. (2002). Does venting anger feed or extinguish the flame? Catharsis, rumination, distraction, anger, and aggressive responding. <i>Personality and Social Psychology Bulletin, 28</i>(6), 724–731.',
+  },
+  DelVecchio2004: {
+    short: 'Del Vecchio & O\'Leary (2004)',
+    apa: 'Del Vecchio, T., & O\'Leary, K. D. (2004). Effectiveness of anger treatments for specific anger problems: A meta-analytic review. <i>Clinical Psychology Review, 24</i>(1), 15–34. https://doi.org/10.1016/j.cpr.2003.09.006',
+  },
+  Tangney2002: {
+    short: 'Tangney & Dearing (2002)',
+    apa: 'Tangney, J. P., & Dearing, R. L. (2002). <i>Shame and guilt</i>. Guilford Press.',
+  },
+  Tangney2007: {
+    short: 'Tangney et al. (2007)',
+    apa: 'Tangney, J. P., Stuewig, J., & Mashek, D. J. (2007). Moral emotions and moral behavior. <i>Annual Review of Psychology, 58</i>, 345–372.',
+  },
+  Baumeister1994: {
+    short: 'Baumeister et al. (1994)',
+    apa: 'Baumeister, R. F., Stillwell, A. M., & Heatherton, T. F. (1994). Guilt: An interpersonal approach. <i>Psychological Bulletin, 115</i>(2), 243–267. https://doi.org/10.1037/0033-2909.115.2.243',
+  },
+  GilbertProcter2006: {
+    short: 'Gilbert & Procter (2006)',
+    apa: 'Gilbert, P., & Procter, S. (2006). Compassionate mind training for people with high shame and self-criticism: Overview and pilot study of a group therapy approach. <i>Clinical Psychology & Psychotherapy, 13</i>(6), 353–379. https://doi.org/10.1002/cpp.507',
+  },
+  GrossJohn2003: {
+    short: 'Gross & John (2003)',
+    apa: 'Gross, J. J., & John, O. P. (2003). Individual differences in two emotion regulation processes: Implications for affect, relationships, and well-being. <i>Journal of Personality and Social Psychology, 85</i>(2), 348–362. https://doi.org/10.1037/0022-3514.85.2.348',
+  },
+  Forgas2013: {
+    short: 'Forgas (2013)',
+    apa: 'Forgas, J. P. (2013). Don\'t worry, be sad! On the cognitive, motivational, and interpersonal benefits of negative mood. <i>Current Directions in Psychological Science, 22</i>(3), 225–232. https://doi.org/10.1177/0963721412474458',
+  },
+  Cuijpers2007: {
+    short: 'Cuijpers et al. (2007)',
+    apa: 'Cuijpers, P., van Straten, A., & Warmerdam, L. (2007). Behavioral activation treatments of depression: A meta-analysis. <i>Clinical Psychology Review, 27</i>(3), 318–326. https://doi.org/10.1016/j.cpr.2006.11.001',
+  },
+  Berkowitz1989: {
+    short: 'Berkowitz (1989)',
+    apa: 'Berkowitz, L. (1989). Frustration–aggression hypothesis: Examination and reformulation. <i>Psychological Bulletin, 106</i>(1), 59–73. https://doi.org/10.1037/0033-2909.106.1.59',
+  },
+  Harrington2005: {
+    short: 'Harrington (2005)',
+    apa: 'Harrington, N. (2005). The Frustration Discomfort Scale: Development and psychometric properties. <i>Clinical Psychology & Psychotherapy, 12</i>(5). https://doi.org/10.1002/cpp.465',
+  },
+  Wrosch2003: {
+    short: 'Wrosch et al. (2003)',
+    apa: 'Wrosch, C., Scheier, M. F., Miller, G. E., Schulz, R., & Carver, C. S. (2003). Adaptive self-regulation of unattainable goals: Goal disengagement, goal reengagement, and subjective well-being. <i>Personality and Social Psychology Bulletin, 29</i>(12), 1494–1508. https://doi.org/10.1177/0146167203256921',
+  },
+  McCullough2007: {
+    short: 'McCullough et al. (2007)',
+    apa: 'McCullough, M. E., Bono, G., & Root, L. M. (2007). Rumination, emotion, and forgiveness: Three longitudinal studies. <i>Journal of Personality and Social Psychology, 92</i>(3), 490–505. https://doi.org/10.1037/0022-3514.92.3.490',
+  },
+  Wade2014: {
+    short: 'Wade et al. (2014)',
+    apa: 'Wade, N. G., Hoyt, W. T., Kidwell, J. E. M., & Worthington, E. L., Jr. (2014). Efficacy of psychotherapeutic interventions to promote forgiveness: A meta-analysis. <i>Journal of Consulting and Clinical Psychology, 82</i>(1), 154–170.',
+  },
+  Parrott1993: {
+    short: 'Parrott & Smith (1993)',
+    apa: 'Parrott, W. G., & Smith, R. H. (1993). Distinguishing the experiences of envy and jealousy. <i>Journal of Personality and Social Psychology, 64</i>(6), 906–920.',
+  },
+  vandeVen2009: {
+    short: 'van de Ven et al. (2009)',
+    apa: 'van de Ven, N., Zeelenberg, M., & Pieters, R. (2009). Leveling up and down: The experiences of benign and malicious envy. <i>Emotion, 9</i>(3), 419–429. https://doi.org/10.1037/a0015669',
+  },
+  Festinger1954: {
+    short: 'Festinger (1954)',
+    apa: 'Festinger, L. (1954). A theory of social comparison processes. <i>Human Relations, 7</i>(2), 117–140. https://doi.org/10.1177/001872675400700202',
+  },
+  Cacioppo2009: {
+    short: 'Cacioppo & Hawkley (2009)',
+    apa: 'Cacioppo, J. T., & Hawkley, L. C. (2009). Perceived social isolation and cognition. <i>Trends in Cognitive Sciences, 13</i>(10), 447–454. https://doi.org/10.1016/j.tics.2009.06.005',
+  },
+  Masi2011: {
+    short: 'Masi et al. (2011)',
+    apa: 'Masi, C. M., Chen, H.-Y., Hawkley, L. C., & Cacioppo, J. T. (2011). A meta-analysis of interventions to reduce loneliness. <i>Personality and Social Psychology Review, 15</i>(3). https://doi.org/10.1177/1088868310377394',
+  },
+  Lieberman2007: {
+    short: 'Lieberman et al. (2007)',
+    apa: 'Lieberman, M. D., Eisenberger, N. I., Crockett, M. J., Tom, S. M., Pfeifer, J. H., & Way, B. M. (2007). Putting feelings into words: Affect labeling disrupts amygdala activity in response to affective stimuli. <i>Psychological Science, 18</i>(5), 421–428. https://doi.org/10.1111/j.1467-9280.2007.01916.x',
+  },
+  Kashdan2015: {
+    short: 'Kashdan et al. (2015)',
+    apa: 'Kashdan, T. B., Barrett, L. F., & McKnight, P. E. (2015). Unpacking emotion differentiation: Transforming unpleasant experience by perceiving distinctions in negativity. <i>Current Directions in Psychological Science, 24</i>(1), 10–16. https://doi.org/10.1177/0963721414550708',
+  },
+  Bagby1994: {
+    short: 'Bagby et al. (1994)',
+    apa: 'Bagby, R. M., Parker, J. D. A., & Taylor, G. J. (1994). The twenty-item Toronto Alexithymia Scale—I. Item selection and cross-validation of the factor structure. <i>Journal of Psychosomatic Research, 38</i>(1), 23–32. https://doi.org/10.1016/0022-3999(94)90005-1',
+  },
+  Pennebaker1997: {
+    short: 'Pennebaker (1997)',
+    apa: 'Pennebaker, J. W. (1997). Writing about emotional experiences as a therapeutic process. <i>Psychological Science, 8</i>(3), 162–166.',
+  },
 };

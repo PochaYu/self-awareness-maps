@@ -10,11 +10,15 @@ import { chromium } from 'playwright';
 import { references } from '../content/references.mjs';
 import { themes, topic } from '../content/catalog.mjs';
 import { book, evidenceLevels, howToUse, theories, blockMap, scales } from '../content/front.mjs';
-import { themeIntro, maps } from '../content/theme01.mjs';
+import * as theme01 from '../content/theme01.mjs';
+import * as theme02 from '../content/theme02.mjs';
+
+// 已完成的主題，依序放進手冊
+const parts = [theme01, theme02];
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
-const PDF_NAME = 'self-awareness-maps_theme01_sample.pdf';
+const PDF_NAME = 'self-awareness-maps.pdf';
 
 // ---------- helpers ----------
 const mix = (hex, pct) => {
@@ -39,7 +43,7 @@ const icons = {
 };
 
 // ---------- cycle diagram ----------
-function cycleSvg() {
+function cycleSvg(id, color) {
   const W = 166, H = 70, cx = W / 2, cy = H / 2, rx = 58, ry = 26;
   const pt = (deg) => {
     const r = (deg * Math.PI) / 180;
@@ -47,10 +51,10 @@ function cycleSvg() {
   };
   const arcs = [[-60, -20], [20, 60], [120, 160], [200, 240]];
   const paths = arcs.map(([a, b], i) =>
-    `<path d="M ${pt(a)} A ${rx} ${ry} 0 0 1 ${pt(b)}" fill="none" stroke="var(--c)" stroke-width="0.6" stroke-linecap="round"${i % 2 ? '' : ''} marker-end="url(#ah)"/>`).join('');
+    `<path d="M ${pt(a)} A ${rx} ${ry} 0 0 1 ${pt(b)}" fill="none" stroke="var(--c)" stroke-width="0.6" stroke-linecap="round"${i % 2 ? '' : ''} marker-end="url(#ah-${id})"/>`).join('');
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
-    <defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="var(--c)"/></marker></defs>
+    <defs><marker id="ah-${id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="${color}"/></marker></defs>
     <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="var(--c)" stroke-opacity="0.18" stroke-width="0.4" stroke-dasharray="1 1.6"/>
     ${paths}</svg>`;
 }
@@ -199,7 +203,23 @@ function windowPage(theme) {
   return page('', themeVars(theme.color), s.title, body);
 }
 
-function themeTitlePage(theme, firstMapPage) {
+function vocabPage(bookTheme) {
+  const s = scales.vocab;
+  const fams = s.families.map((f) => `<div class="fam" style="--f:${f.color}"><div class="fam-name">${f.name}</div>
+      <div class="words">${f.words.map((w) => `<span>${w}</span>`).join('')}</div></div>`).join('');
+  const ladders = s.ladders.map((l) => `<div class="ladder">${l.map((w, i) => `<span style="opacity:${0.55 + i * 0.22}">${w}</span>`).join('<i>→</i>')}</div>`).join('');
+  const body = `
+    <div class="page-title"><span class="k">${s.no}・VISUAL SCALE</span><h1>${s.title}</h1><p>${s.lead}</p></div>
+    <div class="vocab-steps">${s.steps.map((t, i) => `<div><b>${i + 1}</b>${t}</div>`).join('')}</div>
+    <div class="fams">${fams}</div>
+    <div class="sec plain">同一種情緒，也有強弱之分</div>
+    <div class="ladders">${ladders}</div>
+    <div class="where"><b>此刻的我：</b><span>身體感覺 ____________</span><span>大類 ________</span><span>細詞 ________</span><span>強度 ____</span></div>
+    <p class="refs" style="margin-top:auto">${s.note}　依據：${track(s.refs)}</p>`;
+  return page('', themeVars(bookTheme.color), s.title, body);
+}
+
+function themeTitlePage(theme, { themeIntro, maps }, firstMapPage) {
   const rows = maps.map((m, i) => `<div class="row"><span class="no">${m.no}</span><span class="t">${m.title}</span>
       <span class="tag">${m.tagline}</span><span><span class="badge ${m.evidence.level}">${evidenceLevels[m.evidence.level].label}</span></span>
       <span class="pg">p.${firstMapPage + i * 2}</span></div>`).join('');
@@ -227,7 +247,7 @@ function mapPages(m, theme, built) {
     <div class="cycle-card">
       <div class="sec"><span class="num">3</span>觀察循環</div>
       <div class="trigger"><div class="k">觸發點（例）</div><div class="v">${m.cycle.trigger}</div></div>
-      <div class="cycle">${cycleSvg()}${nodes}</div>
+      <div class="cycle">${cycleSvg(m.no, theme.color)}${nodes}</div>
       <div class="mine my-trigger">我的觸發點：<span class="ln"></span>我卡在第 <span class="ln short"></span> 步</div>
       <div class="why"><b>為什麼會一直重複？</b>${m.cycle.why}</div>
     </div>
@@ -261,20 +281,27 @@ function mapPages(m, theme, built) {
 function referencesPages(theme) {
   const list = [...usedRefs].map((k) => references[k].apa)
     .sort((a, b) => a.replace(/<[^>]+>/g, '').localeCompare(b.replace(/<[^>]+>/g, ''), 'en'));
-  const half = Math.ceil(list.length / 2);
+  const PER_PAGE = 22;
+  const chunks = [];
+  for (let i = 0; i < list.length; i += PER_PAGE) chunks.push(list.slice(i, i + PER_PAGE));
   const head = (cont) => `<div class="page-title"><span class="k">REFERENCES</span><h1>參考文獻${cont ? '（續）' : ''}</h1>
       ${cont ? '' : '<p>以下為本樣本版實際引用的文獻（APA 第 7 版格式），皆已核對作者、年份與出處。</p>'}</div>`;
-  return [list.slice(0, half), list.slice(half)].map((part, i) =>
+  return chunks.map((part, i) =>
     page('', themeVars(theme.color), '參考文獻', `${head(i > 0)}<div class="reflist">${part.map((r) => `<p>${r}</p>`).join('')}</div>`)).join('');
 }
 
 // ---------- assemble ----------
-const theme = themes.find((t) => t.id === themeIntro.id);
-const built = new Set(maps.map((m) => m.no));
+const bookTheme = { color: book.color };
+const built = new Set(parts.flatMap((p) => p.maps.map((m) => m.no)));
 
-const front = [coverPage(theme), howToPage(theme), theoryPages(theme), intensityPage(theme), windowPage(theme)].join('');
-const firstMapPage = pageNo + 2; // 主題扉頁之後
-const sections = front + themeTitlePage(theme, firstMapPage) + maps.map((m) => mapPages(m, theme, built)).join('') + referencesPages(theme);
+let sections = [coverPage(bookTheme), howToPage(bookTheme), theoryPages(bookTheme),
+  intensityPage(bookTheme), windowPage(bookTheme), vocabPage(bookTheme)].join('');
+for (const part of parts) {
+  const theme = themes.find((t) => t.id === part.themeIntro.id);
+  sections += themeTitlePage(theme, part, pageNo + 2);
+  sections += part.maps.map((m) => mapPages(m, theme, built)).join('');
+}
+sections += referencesPages(bookTheme);
 
 const css = await readFile(path.join(root, 'src/styles.css'), 'utf8');
 const fontCss = [

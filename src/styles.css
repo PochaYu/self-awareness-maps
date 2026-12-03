@@ -210,3 +210,16 @@ table.log td { border-bottom: 0.3mm solid var(--line); height: 8.4mm; }
 /* references */
 .reflist { font-size: 8.3pt; line-height: 1.5; }
 .reflist p { padding-left: 6mm; text-indent: -6mm; margin-top: 1.4mm; word-break: break-word; }
+
+/* emotion vocabulary */
+.vocab-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4mm; }
+.vocab-steps div { background: var(--c-soft); border-radius: 2.4mm; padding: 2mm 3mm; font-size: 8.6pt; display: flex; gap: 2mm; align-items: flex-start; }
+.vocab-steps b { width: 5mm; height: 5mm; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; flex: none; font-size: 8pt; }
+.fams { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm; }
+.fam { border: 0.3mm solid var(--line); border-left: 1.6mm solid var(--f); border-radius: 2.4mm; padding: 2mm 3.4mm; }
+.fam-name { font-family: var(--serif); font-weight: 700; color: var(--f); font-size: 12pt; margin-bottom: 1mm; }
+.words { display: flex; flex-wrap: wrap; gap: 1.4mm; }
+.words span { border: 0.3mm solid var(--line); border-radius: 3mm; padding: 0.3mm 2.2mm; font-size: 8.8pt; }
+.ladders { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; }
+.ladder { display: flex; align-items: center; gap: 2mm; font-weight: 700; color: var(--c); font-size: 9.4pt; background: var(--c-soft); border-radius: 2mm; padding: 1.6mm 3mm; }
+.ladder i { font-style: normal; color: var(--faint); font-weight: 400; }

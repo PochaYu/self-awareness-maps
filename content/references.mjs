@@ -446,4 +446,89 @@ export const references = {
     short: 'Laurenceau et al. (1998)',
     apa: 'Laurenceau, J.-P., Barrett, L. F., & Pietromonaco, P. R. (1998). Intimacy as an interpersonal process: The importance of self-disclosure, partner disclosure, and perceived partner responsiveness in interpersonal exchanges. <i>Journal of Personality and Social Psychology, 74</i>(5), 1238–1251. https://doi.org/10.1037/0022-3514.74.5.1238',
   },
+  // ── 主題 05 家庭與原生家庭 ──
+  Minuchin1974: {
+    short: 'Minuchin (1974)',
+    apa: 'Minuchin, S. (1974). <i>Families and family therapy</i>. Harvard University Press.',
+  },
+  KerrBowen1988: {
+    short: 'Kerr & Bowen (1988)',
+    apa: 'Kerr, M. E., & Bowen, M. (1988). <i>Family evaluation: An approach based on Bowen theory</i>. W. W. Norton.',
+  },
+  Jurkovic1997: {
+    short: 'Jurkovic (1997)',
+    apa: 'Jurkovic, G. J. (1997). <i>Lost childhoods: The plight of the parentified child</i>. Brunner/Mazel.',
+  },
+  Hooper2011: {
+    short: 'Hooper et al. (2011)',
+    apa: 'Hooper, L. M., DeCoster, J., White, N., & Voltz, M. L. (2011). Characterizing the magnitude of the relation between self-reported childhood parentification and adult psychopathology: A meta-analysis. <i>Journal of Clinical Psychology, 67</i>(10), 1028–1043.',
+  },
+  GrychFincham1990: {
+    short: 'Grych & Fincham (1990)',
+    apa: 'Grych, J. H., & Fincham, F. D. (1990). Marital conflict and children\'s adjustment: A cognitive-contextual framework. <i>Psychological Bulletin, 108</i>(2), 267–290.',
+  },
+  FoscoGrych2008: {
+    short: 'Fosco & Grych (2008)',
+    apa: 'Fosco, G. M., & Grych, J. H. (2008). Emotional, cognitive, and family systems mediators of children\'s adjustment to interparental conflict. <i>Journal of Family Psychology, 22</i>(6), 843–854. https://doi.org/10.1037/a0013809',
+  },
+  Gottman1996: {
+    short: 'Gottman et al. (1996)',
+    apa: 'Gottman, J. M., Katz, L. F., & Hooven, C. (1996). Parental meta-emotion philosophy and the emotional life of families: Theoretical models and preliminary data. <i>Journal of Family Psychology, 10</i>(3), 243–268.',
+  },
+  Norman2012: {
+    short: 'Norman et al. (2012)',
+    apa: 'Norman, R. E., Byambaa, M., De, R., Butchart, A., Scott, J., & Vos, T. (2012). The long-term health consequences of child physical abuse, emotional abuse, and neglect: A systematic review and meta-analysis. <i>PLoS Medicine, 9</i>(11), e1001349. https://doi.org/10.1371/journal.pmed.1001349',
+  },
+  CurranHill2022: {
+    short: 'Curran & Hill (2022)',
+    apa: 'Curran, T., & Hill, A. P. (2022). Young people\'s perceptions of their parents\' expectations and criticism are increasing over time: Implications for perfectionism. <i>Psychological Bulletin, 148</i>(1–2), 107–128. https://doi.org/10.1037/bul0000347',
+  },
+  Soenens2010: {
+    short: 'Soenens & Vansteenkiste (2010)',
+    apa: 'Soenens, B., & Vansteenkiste, M. (2010). A theoretical upgrade of the concept of parental psychological control: Proposing new insights on the basis of self-determination theory. <i>Developmental Review, 30</i>, 74–99.',
+  },
+  YehBedford2003: {
+    short: 'Yeh & Bedford (2003)',
+    apa: 'Yeh, K.-H., & Bedford, O. (2003). A test of the dual filial piety model. <i>Asian Journal of Social Psychology, 6</i>, 215–228. https://doi.org/10.1046/j.1467-839X.2003.00122.x',
+  },
+  Skowron1998: {
+    short: 'Skowron & Friedlander (1998)',
+    apa: 'Skowron, E. A., & Friedlander, M. L. (1998). The Differentiation of Self Inventory: Development and initial validation. <i>Journal of Counseling Psychology, 45</i>(3), 235–246.',
+  },
+  KhalequeRohner2002: {
+    short: 'Khaleque & Rohner (2002)',
+    apa: 'Khaleque, A., & Rohner, R. P. (2002). Perceived parental acceptance-rejection and psychological adjustment: A meta-analysis of cross-cultural and intracultural studies. <i>Journal of Marriage and Family, 64</i>(1), 54–64.',
+  },
+  RohnerVeneziano2001: {
+    short: 'Rohner & Veneziano (2001)',
+    apa: 'Rohner, R. P., & Veneziano, R. A. (2001). The importance of father love: History and contemporary evidence. <i>Review of General Psychology, 5</i>(4), 382–405.',
+  },
+  LuscherPillemer1998: {
+    short: 'Lüscher & Pillemer (1998)',
+    apa: 'Lüscher, K., & Pillemer, K. (1998). Intergenerational ambivalence: A new approach to the study of parent–child relations in later life. <i>Journal of Marriage and the Family, 60</i>(2), 413–425.',
+  },
+  Fingerman2008: {
+    short: 'Fingerman et al. (2008)',
+    apa: 'Fingerman, K. L., Pitzer, L., Lefkowitz, E. S., Birditt, K. S., & Mroczek, D. (2008). Ambivalent relationship qualities between adults and their parents: Implications for the well-being of both parties. <i>The Journals of Gerontology: Series B, 63</i>(6), P362–P371. https://doi.org/10.1093/geronb/63.6.P362',
+  },
+  Buist2013: {
+    short: 'Buist et al. (2013)',
+    apa: 'Buist, K. L., Deković, M., & Prinzie, P. (2013). Sibling relationship quality and psychopathology of children and adolescents: A meta-analysis. <i>Clinical Psychology Review, 33</i>(1), 97–106. https://doi.org/10.1016/j.cpr.2012.10.007',
+  },
+  Jensen2013: {
+    short: 'Jensen et al. (2013)',
+    apa: 'Jensen, A. C., Whiteman, S. D., Fingerman, K. L., & Birditt, K. S. (2013). "Life still isn\'t fair": Parental differential treatment of young adult siblings. <i>Journal of Marriage and Family, 75</i>, 438–452. https://doi.org/10.1111/jomf.12002',
+  },
+  Feinberg2012: {
+    short: 'Feinberg et al. (2012)',
+    apa: 'Feinberg, M. E., Solmeyer, A. R., & McHale, S. M. (2012). The third rail of family systems: Sibling relationships, mental and behavioral health, and preventive intervention in childhood and adolescence. <i>Clinical Child and Family Psychology Review, 15</i>(1), 43–57. https://doi.org/10.1007/s10567-011-0104-5',
+  },
+  vanIJzendoorn1995: {
+    short: 'van IJzendoorn (1995)',
+    apa: 'van IJzendoorn, M. H. (1995). Adult attachment representations, parental responsiveness, and infant attachment: A meta-analysis on the predictive validity of the Adult Attachment Interview. <i>Psychological Bulletin, 117</i>(3), 387–403.',
+  },
+  Egeland1988: {
+    short: 'Egeland et al. (1988)',
+    apa: 'Egeland, B., Jacobvitz, D., & Sroufe, L. A. (1988). Breaking the cycle of abuse. <i>Child Development, 59</i>(4), 1080–1088.',
+  },
 };

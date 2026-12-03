@@ -751,4 +751,100 @@ export const references = {
     short: 'Gottman (1999)',
     apa: 'Gottman, J. M. (1999). <i>The marriage clinic: A scientifically based marital therapy</i>. W. W. Norton.',
   },
+  StroebeSchut1999: {
+    short: 'Stroebe & Schut (1999)',
+    apa: 'Stroebe, M., & Schut, H. (1999). The dual process model of coping with bereavement: Rationale and description. <i>Death Studies, 23</i>(3), 197–224. https://doi.org/10.1080/074811899201046',
+  },
+  Bonanno2002: {
+    short: 'Bonanno et al. (2002)',
+    apa: 'Bonanno, G. A., Wortman, C. B., Lehman, D. R., Tweed, R. G., Haring, M., Sonnega, J., Carr, D., & Nesse, R. M. (2002). Resilience to loss and chronic grief: A prospective study from preloss to 18-months postloss. <i>Journal of Personality and Social Psychology, 83</i>(5), 1150–1164. https://doi.org/10.1037/0022-3514.83.5.1150',
+  },
+  Stroebe2017: {
+    short: 'Stroebe et al. (2017)',
+    apa: 'Stroebe, M., Schut, H., & Boerner, K. (2017). Cautioning health-care professionals: Bereaved persons are misguided through the stages of grief. <i>OMEGA—Journal of Death and Dying, 74</i>(4), 455–473. https://doi.org/10.1177/0030222817691870',
+  },
+  Lindemann1944: {
+    short: 'Lindemann (1944)',
+    apa: 'Lindemann, E. (1944). Symptomatology and management of acute grief. <i>American Journal of Psychiatry, 101</i>(2), 141–148. https://doi.org/10.1176/ajp.101.2.141',
+  },
+  Nielsen2016: {
+    short: 'Nielsen et al. (2016)',
+    apa: 'Nielsen, M. K., Neergaard, M. A., Jensen, A. B., Bro, F., & Guldin, M.-B. (2016). Do we need to change our understanding of anticipatory grief in caregivers? A systematic review of caregiver studies during end-of-life caregiving and bereavement. <i>Clinical Psychology Review, 44</i>, 75–93. https://doi.org/10.1016/j.cpr.2016.01.002',
+  },
+  Boss1999: {
+    short: 'Boss (1999)',
+    apa: 'Boss, P. (1999). <i>Ambiguous loss: Learning to live with unresolved grief</i>. Harvard University Press.',
+  },
+  Boss2010: {
+    short: 'Boss (2010)',
+    apa: 'Boss, P. (2010). The trauma and complicated grief of ambiguous loss. <i>Pastoral Psychology, 59</i>(2), 137–145. https://doi.org/10.1007/s11089-009-0264-0',
+  },
+  SbarraEmery2005: {
+    short: 'Sbarra & Emery (2005)',
+    apa: 'Sbarra, D. A., & Emery, R. E. (2005). The emotional sequelae of nonmarital relationship dissolution: Analysis of change and intraindividual variability over time. <i>Personal Relationships, 12</i>(2), 213–232.',
+  },
+  Slotter2010: {
+    short: 'Slotter et al. (2010)',
+    apa: 'Slotter, E. B., Gardner, W. L., & Finkel, E. J. (2010). Who am I without you? The influence of romantic breakup on the self-concept. <i>Personality and Social Psychology Bulletin, 36</i>(2), 147–160. https://doi.org/10.1177/0146167209352250',
+  },
+  LewandowskiBizzoco2007: {
+    short: 'Lewandowski & Bizzoco (2007)',
+    apa: 'Lewandowski, G. W., Jr., & Bizzoco, N. M. (2007). Addition through subtraction: Growth following the dissolution of a low quality relationship. <i>The Journal of Positive Psychology, 2</i>, 40–54.',
+  },
+  Lundorff2017: {
+    short: 'Lundorff et al. (2017)',
+    apa: 'Lundorff, M., Holmgren, H., Zachariae, R., Farver-Vestergaard, I., & O’Connor, M. (2017). Prevalence of prolonged grief disorder in adult bereavement: A systematic review and meta-analysis. <i>Journal of Affective Disorders, 212</i>, 138–149. https://doi.org/10.1016/j.jad.2017.01.030',
+  },
+  Shear2015: {
+    short: 'Shear (2015)',
+    apa: 'Shear, M. K. (2015). Complicated grief. <i>New England Journal of Medicine, 372</i>(2), 153–160. https://doi.org/10.1056/NEJMcp1315618',
+  },
+  Klass1996: {
+    short: 'Klass et al. (1996)',
+    apa: 'Klass, D., Silverman, P. R., & Nickman, S. L. (Eds.). (1996). <i>Continuing bonds: New understandings of grief</i>. Taylor & Francis.',
+  },
+  McKeeRyan2005: {
+    short: 'McKee-Ryan et al. (2005)',
+    apa: 'McKee-Ryan, F. M., Song, Z., Wanberg, C. R., & Kinicki, A. J. (2005). Psychological and physical well-being during unemployment: A meta-analytic study. <i>Journal of Applied Psychology, 90</i>(1), 53–76. https://doi.org/10.1037/0021-9010.90.1.53',
+  },
+  PaulMoser2009: {
+    short: 'Paul & Moser (2009)',
+    apa: 'Paul, K. I., & Moser, K. (2009). Unemployment impairs mental health: Meta-analyses. <i>Journal of Vocational Behavior, 74</i>(3), 264–282. https://doi.org/10.1016/j.jvb.2009.01.001',
+  },
+  Jahoda1982: {
+    short: 'Jahoda (1982)',
+    apa: 'Jahoda, M. (1982). <i>Employment and unemployment: A social-psychological analysis</i>. Cambridge University Press.',
+  },
+  Stroebe2015: {
+    short: 'Stroebe et al. (2015)',
+    apa: 'Stroebe, M., Schut, H., & Nauta, M. (2015). Homesickness: A systematic review of the scientific literature. <i>Review of General Psychology, 19</i>(2), 157–171. https://doi.org/10.1037/gpr0000037',
+  },
+  Oishi2010: {
+    short: 'Oishi (2010)',
+    apa: 'Oishi, S. (2010). The psychology of residential mobility: Implications for the self, social relationships, and well-being. <i>Perspectives on Psychological Science, 5</i>(1), 5–21. https://doi.org/10.1177/1745691609356781',
+  },
+  Schlossberg1981: {
+    short: 'Schlossberg (1981)',
+    apa: 'Schlossberg, N. K. (1981). A model for analyzing human adaptation to transition. <i>The Counseling Psychologist, 9</i>(2), 2–18. https://doi.org/10.1177/001100008100900202',
+  },
+  Cuijpers2011: {
+    short: 'Cuijpers et al. (2011)',
+    apa: 'Cuijpers, P., Geraedts, A. S., van Oppen, P., Andersson, G., Markowitz, J. C., & van Straten, A. (2011). Interpersonal psychotherapy for depression: A meta-analysis. <i>American Journal of Psychiatry, 168</i>(6), 581–592. https://doi.org/10.1176/appi.ajp.2010.10101411',
+  },
+  Boelen2006: {
+    short: 'Boelen et al. (2006)',
+    apa: 'Boelen, P. A., van den Hout, M. A., & van den Bout, J. (2006). A cognitive-behavioral conceptualization of complicated grief. <i>Clinical Psychology: Science and Practice, 13</i>, 109–128. https://doi.org/10.1111/j.1468-2850.2006.00013.x',
+  },
+  Park2010: {
+    short: 'Park (2010)',
+    apa: 'Park, C. L. (2010). Making sense of the meaning literature: An integrative review of meaning making and its effects on adjustment to stressful life events. <i>Psychological Bulletin, 136</i>(2), 257–301. https://doi.org/10.1037/a0018301',
+  },
+  Currier2006: {
+    short: 'Currier et al. (2006)',
+    apa: 'Currier, J. M., Holland, J. M., & Neimeyer, R. A. (2006). Sense-making, grief, and the experience of violent loss: Toward a mediational model. <i>Death Studies, 30</i>, 403–428. https://doi.org/10.1080/07481180600614351',
+  },
+  Neimeyer2001: {
+    short: 'Neimeyer (2001)',
+    apa: 'Neimeyer, R. A. (Ed.). (2001). <i>Meaning reconstruction and the experience of loss</i>. American Psychological Association.',
+  },
 };

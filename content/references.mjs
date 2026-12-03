@@ -17,7 +17,7 @@ export const references = {
   },
   Young2003: {
     short: 'Young et al. (2003)',
-    apa: 'Young, J. E., Klosko, J. S., & Weishaar, M. E. (2003). <i>Schema therapy: A practitioner\'s guide</i>. Guilford Press.',
+    apa: 'Young, J. E., Klosko, J. S., & Weishaar, M. E. (2003). <i>Schema therapy: A practitioner’s guide</i>. Guilford Press.',
   },
   Linehan2015: {
     short: 'Linehan (2015)',
@@ -149,7 +149,7 @@ export const references = {
   },
   Gilovich2000: {
     short: 'Gilovich et al. (2000)',
-    apa: 'Gilovich, T., Medvec, V. H., & Savitsky, K. (2000). The spotlight effect in social judgment: An egocentric bias in estimates of the salience of one\'s own actions and appearance. <i>Journal of Personality and Social Psychology, 78</i>(2), 211–222. https://doi.org/10.1037/0022-3514.78.2.211',
+    apa: 'Gilovich, T., Medvec, V. H., & Savitsky, K. (2000). The spotlight effect in social judgment: An egocentric bias in estimates of the salience of one’s own actions and appearance. <i>Journal of Personality and Social Psychology, 78</i>(2), 211–222. https://doi.org/10.1037/0022-3514.78.2.211',
   },
   Rothbaum1982: {
     short: 'Rothbaum et al. (1982)',
@@ -161,8 +161,8 @@ export const references = {
     apa: 'Bushman, B. J. (2002). Does venting anger feed or extinguish the flame? Catharsis, rumination, distraction, anger, and aggressive responding. <i>Personality and Social Psychology Bulletin, 28</i>(6), 724–731.',
   },
   DelVecchio2004: {
-    short: 'Del Vecchio & O\'Leary (2004)',
-    apa: 'Del Vecchio, T., & O\'Leary, K. D. (2004). Effectiveness of anger treatments for specific anger problems: A meta-analytic review. <i>Clinical Psychology Review, 24</i>(1), 15–34. https://doi.org/10.1016/j.cpr.2003.09.006',
+    short: 'Del Vecchio & O’Leary (2004)',
+    apa: 'Del Vecchio, T., & O’Leary, K. D. (2004). Effectiveness of anger treatments for specific anger problems: A meta-analytic review. <i>Clinical Psychology Review, 24</i>(1), 15–34. https://doi.org/10.1016/j.cpr.2003.09.006',
   },
   Tangney2002: {
     short: 'Tangney & Dearing (2002)',
@@ -186,7 +186,7 @@ export const references = {
   },
   Forgas2013: {
     short: 'Forgas (2013)',
-    apa: 'Forgas, J. P. (2013). Don\'t worry, be sad! On the cognitive, motivational, and interpersonal benefits of negative mood. <i>Current Directions in Psychological Science, 22</i>(3), 225–232. https://doi.org/10.1177/0963721412474458',
+    apa: 'Forgas, J. P. (2013). Don’t worry, be sad! On the cognitive, motivational, and interpersonal benefits of negative mood. <i>Current Directions in Psychological Science, 22</i>(3), 225–232. https://doi.org/10.1177/0963721412474458',
   },
   Cuijpers2007: {
     short: 'Cuijpers et al. (2007)',
@@ -335,7 +335,7 @@ export const references = {
   },
   DeciRyan2000: {
     short: 'Deci & Ryan (2000)',
-    apa: 'Deci, E. L., & Ryan, R. M. (2000). The "what" and "why" of goal pursuits: Human needs and the self-determination of behavior. <i>Psychological Inquiry, 11</i>(4), 227–268. https://doi.org/10.1207/S15327965PLI1104_01',
+    apa: 'Deci, E. L., & Ryan, R. M. (2000). The “what” and “why” of goal pursuits: Human needs and the self-determination of behavior. <i>Psychological Inquiry, 11</i>(4), 227–268. https://doi.org/10.1207/S15327965PLI1104_01',
   },
   Neff2003: {
     short: 'Neff (2003)',
@@ -465,11 +465,11 @@ export const references = {
   },
   GrychFincham1990: {
     short: 'Grych & Fincham (1990)',
-    apa: 'Grych, J. H., & Fincham, F. D. (1990). Marital conflict and children\'s adjustment: A cognitive-contextual framework. <i>Psychological Bulletin, 108</i>(2), 267–290.',
+    apa: 'Grych, J. H., & Fincham, F. D. (1990). Marital conflict and children’s adjustment: A cognitive-contextual framework. <i>Psychological Bulletin, 108</i>(2), 267–290.',
   },
   FoscoGrych2008: {
     short: 'Fosco & Grych (2008)',
-    apa: 'Fosco, G. M., & Grych, J. H. (2008). Emotional, cognitive, and family systems mediators of children\'s adjustment to interparental conflict. <i>Journal of Family Psychology, 22</i>(6), 843–854. https://doi.org/10.1037/a0013809',
+    apa: 'Fosco, G. M., & Grych, J. H. (2008). Emotional, cognitive, and family systems mediators of children’s adjustment to interparental conflict. <i>Journal of Family Psychology, 22</i>(6), 843–854. https://doi.org/10.1037/a0013809',
   },
   Gottman1996: {
     short: 'Gottman et al. (1996)',
@@ -481,7 +481,7 @@ export const references = {
   },
   CurranHill2022: {
     short: 'Curran & Hill (2022)',
-    apa: 'Curran, T., & Hill, A. P. (2022). Young people\'s perceptions of their parents\' expectations and criticism are increasing over time: Implications for perfectionism. <i>Psychological Bulletin, 148</i>(1–2), 107–128. https://doi.org/10.1037/bul0000347',
+    apa: 'Curran, T., & Hill, A. P. (2022). Young people’s perceptions of their parents’ expectations and criticism are increasing over time: Implications for perfectionism. <i>Psychological Bulletin, 148</i>(1–2), 107–128. https://doi.org/10.1037/bul0000347',
   },
   Soenens2010: {
     short: 'Soenens & Vansteenkiste (2010)',
@@ -517,7 +517,7 @@ export const references = {
   },
   Jensen2013: {
     short: 'Jensen et al. (2013)',
-    apa: 'Jensen, A. C., Whiteman, S. D., Fingerman, K. L., & Birditt, K. S. (2013). "Life still isn\'t fair": Parental differential treatment of young adult siblings. <i>Journal of Marriage and Family, 75</i>, 438–452. https://doi.org/10.1111/jomf.12002',
+    apa: 'Jensen, A. C., Whiteman, S. D., Fingerman, K. L., & Birditt, K. S. (2013). “Life still isn’t fair”: Parental differential treatment of young adult siblings. <i>Journal of Marriage and Family, 75</i>, 438–452. https://doi.org/10.1111/jomf.12002',
   },
   Feinberg2012: {
     short: 'Feinberg et al. (2012)',

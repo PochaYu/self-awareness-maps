@@ -218,15 +218,16 @@ function windowPage(theme) {
 
 function vocabPage(bookTheme) {
   const s = scales.vocab;
-  const fams = s.families.map((f) => `<div class="fam" style="--f:${f.color}"><div class="fam-name">${f.name}</div>
-      <div class="words">${f.words.map((w) => `<span>${w}</span>`).join('')}</div></div>`).join('');
-  const ladders = s.ladders.map((l) => `<div class="ladder">${l.map((w, i) => `<span style="opacity:${0.55 + i * 0.22}">${w}</span>`).join('<i>→</i>')}</div>`).join('');
+  const fams = s.families.map((f) => {
+    const n = f.words.length - 1;
+    return `<div class="fam" style="--f:${f.color}"><div class="fam-name">${f.name}<small>弱 → 強</small></div>
+      <div class="words">${f.words.map((w, i) => `<span class="w${i < n / 3 ? 1 : i < (2 * n) / 3 ? 2 : 3}" style="--k:${Math.round((i / n) * 100)}%">${w}</span>`).join('')}</div></div>`;
+  }).join('');
   const body = `
     <div class="page-title"><span class="k">${s.no}・VISUAL SCALE</span><h1>${s.title}</h1><p>${s.lead}</p></div>
     <div class="vocab-steps">${s.steps.map((t, i) => `<div><b>${i + 1}</b>${t}</div>`).join('')}</div>
     <div class="fams">${fams}</div>
-    <div class="sec plain">同一種情緒，也有強弱之分</div>
-    <div class="ladders">${ladders}</div>
+    <p class="vocab-hint">每組的詞由弱到強排列，顏色越深、字越粗，代表越強烈。</p>
     <div class="where"><b>此刻的我：</b><span>身體感覺 ____________</span><span>大類 ________</span><span>細詞 ________</span><span>強度 ____</span></div>
     <p class="refs" style="margin-top:auto">${s.note}　依據：${track(s.refs)}</p>`;
   return page('', themeVars(bookTheme.color), s.title, body, { id: 'scale-c' });

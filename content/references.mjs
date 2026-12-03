@@ -240,6 +240,18 @@ export const references = {
     short: 'Kashdan et al. (2015)',
     apa: 'Kashdan, T. B., Barrett, L. F., & McKnight, P. E. (2015). Unpacking emotion differentiation: Transforming unpleasant experience by perceiving distinctions in negativity. <i>Current Directions in Psychological Science, 24</i>(1), 10–16. https://doi.org/10.1177/0963721414550708',
   },
+  Willcox1982: {
+    short: 'Willcox (1982)',
+    apa: 'Willcox, G. (1982). The Feeling Wheel: A tool for expanding awareness of emotions and increasing spontaneity and intimacy. <i>Transactional Analysis Journal, 12</i>(4), 274–276. https://doi.org/10.1177/036215378201200411',
+  },
+  Plutchik2001: {
+    short: 'Plutchik (2001)',
+    apa: 'Plutchik, R. (2001). The nature of emotions: Human emotions have deep evolutionary roots, a fact that may explain their complexity and provide tools for clinical practice. <i>American Scientist, 89</i>(4), 344–350.',
+  },
+  Barrett2001: {
+    short: 'Barrett et al. (2001)',
+    apa: 'Barrett, L. F., Gross, J., Christensen, T. C., & Benvenuto, M. (2001). Knowing what you’re feeling and knowing what to do about it: Mapping the relation between emotion differentiation and emotion regulation. <i>Cognition and Emotion, 15</i>(6), 713–724. https://doi.org/10.1080/02699930143000239',
+  },
   Bagby1994: {
     short: 'Bagby et al. (1994)',
     apa: 'Bagby, R. M., Parker, J. D. A., & Taylor, G. J. (1994). The twenty-item Toronto Alexithymia Scale—I. Item selection and cross-validation of the factor structure. <i>Journal of Psychosomatic Research, 38</i>(1), 23–32. https://doi.org/10.1016/0022-3999(94)90005-1',

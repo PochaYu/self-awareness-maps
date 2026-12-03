@@ -691,4 +691,64 @@ export const references = {
     short: 'Baker et al. (2004)',
     apa: 'Baker, T. B., Piper, M. E., McCarthy, D. E., Majeskie, M. R., & Fiore, M. C. (2004). Addiction motivation reformulated: An affective processing model of negative reinforcement. <i>Psychological Review, 111</i>(1), 33–51. https://doi.org/10.1037/0033-295X.111.1.33',
   },
+  Petronio2002: {
+    short: 'Petronio (2002)',
+    apa: 'Petronio, S. (2002). <i>Boundaries of privacy: Dialectics of disclosure</i>. State University of New York Press.',
+  },
+  GiviKirk2024: {
+    short: 'Givi & Kirk (2024)',
+    apa: 'Givi, J., & Kirk, C. P. (2024). Saying no: The negative ramifications from invitation declines are less severe than we think. <i>Journal of Personality and Social Psychology, 126</i>(6), 1103–1115. https://doi.org/10.1037/pspi0000443',
+  },
+  Speed2018: {
+    short: 'Speed et al. (2018)',
+    apa: 'Speed, B. C., Goldstein, B. L., & Goldfried, M. R. (2018). Assertiveness training: A forgotten evidence-based treatment. <i>Clinical Psychology: Science and Practice, 25</i>(1), e12216. https://doi.org/10.1111/cpsp.12216',
+  },
+  LangeJakubowski1976: {
+    short: 'Lange & Jakubowski (1976)',
+    apa: 'Lange, A. J., & Jakubowski, P. (1976). <i>Responsible assertive behavior: Cognitive/behavioral procedures for trainers</i>. Research Press.',
+  },
+  Rosenberg2015: {
+    short: 'Rosenberg (2015)',
+    apa: 'Rosenberg, M. B. (2015). <i>Nonviolent communication: A language of life</i> (3rd ed.). PuddleDancer Press.',
+  },
+  Butler2003: {
+    short: 'Butler et al. (2003)',
+    apa: 'Butler, E. A., Egloff, B., Wilhelm, F. H., Smith, N. C., Erickson, E. A., & Gross, J. J. (2003). The social consequences of expressive suppression. <i>Emotion, 3</i>(1), 48–67. https://doi.org/10.1037/1528-3542.3.1.48',
+  },
+  InfanteWigley1986: {
+    short: 'Infante & Wigley (1986)',
+    apa: 'Infante, D. A., & Wigley, C. J., III. (1986). Verbal aggressiveness: An interpersonal model and measure. <i>Communication Monographs, 53</i>(1), 61–69. https://doi.org/10.1080/03637758609376126',
+  },
+  Gottman1998: {
+    short: 'Gottman et al. (1998)',
+    apa: 'Gottman, J. M., Coan, J., Carrère, S., & Swanson, C. (1998). Predicting marital happiness and stability from newlywed interactions. <i>Journal of Marriage and the Family, 60</i>(1), 5–22. https://doi.org/10.2307/353438',
+  },
+  ArcherCoyne2005: {
+    short: 'Archer & Coyne (2005)',
+    apa: 'Archer, J., & Coyne, S. M. (2005). An integrated review of indirect, relational, and social aggression. <i>Personality and Social Psychology Review, 9</i>(3), 212–230.',
+  },
+  Stone1999: {
+    short: 'Stone et al. (1999)',
+    apa: 'Stone, D., Patton, B., & Heen, S. (1999). <i>Difficult conversations: How to discuss what matters most</i>. Viking.',
+  },
+  CarrereGottman1999: {
+    short: 'Carrère & Gottman (1999)',
+    apa: 'Carrère, S., & Gottman, J. M. (1999). Predicting divorce among newlyweds from the first three minutes of a marital conflict discussion. <i>Family Process, 38</i>(3), 293–301. https://doi.org/10.1111/j.1545-5300.1999.00293.x',
+  },
+  FlynnLake2008: {
+    short: 'Flynn & Lake (2008)',
+    apa: 'Flynn, F. J., & Lake, V. K. B. (2008). If you need help, just ask: Underestimating compliance with direct requests for help. <i>Journal of Personality and Social Psychology, 95</i>(1), 128–143. https://doi.org/10.1037/0022-3514.95.1.128',
+  },
+  Fehr2010: {
+    short: 'Fehr et al. (2010)',
+    apa: 'Fehr, R., Gelfand, M. J., & Nag, M. (2010). The road to forgiveness: A meta-analytic synthesis of its situational and dispositional correlates. <i>Psychological Bulletin, 136</i>(5), 894–914. https://doi.org/10.1037/a0019993',
+  },
+  Safran2011: {
+    short: 'Safran et al. (2011)',
+    apa: 'Safran, J. D., Muran, J. C., & Eubanks-Carter, C. (2011). Repairing alliance ruptures. <i>Psychotherapy, 48</i>(1), 80–87.',
+  },
+  Gottman1999: {
+    short: 'Gottman (1999)',
+    apa: 'Gottman, J. M. (1999). <i>The marriage clinic: A scientifically based marital therapy</i>. W. W. Norton.',
+  },
 };

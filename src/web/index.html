@@ -1,0 +1,619 @@
+<title>心的地圖</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
+<style>
+/* 版面：桌機左側固定目錄＋右側閱讀欄；手機改成頂列按鈕打開的目錄抽屜。顏色沿用 PDF 手冊：靛藍主色，每個主題一個顏色。 */
+:root {
+  --bg: #f6f6fa;
+  --surface: #ffffff;
+  --fg: #1f2233;
+  --muted: #5d6172;
+  --faint: #868a99;
+  --line: #dcdee8;
+  --brand: #4a55a2;
+  --ev-a: #2e7d4f;
+  --ev-b: #a8730f;
+  --ev-c: #6b7080;
+  --calm: #4f9a8a;
+  --hot: #c0472f;
+  --on-color: #ffffff;
+  --lift: #000000;
+  --lift-amt: 0%;
+  --soft-amt: 11%;
+  --shadow: 0 1px 2px rgba(31, 34, 51, .06), 0 4px 14px rgba(31, 34, 51, .05);
+  --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+  --sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --bar-h: 56px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14151f; --surface: #1c1e2b; --fg: #e7e8f0; --muted: #a9acbd; --faint: #7e8296; --line: #2f3245;
+    --brand: #a3abeb; --ev-a: #3a8f5e; --ev-b: #b9831c; --ev-c: #6f7488; --calm: #5fae9d; --hot: #d0614a;
+    --on-color: #ffffff; --lift: #ffffff; --lift-amt: 42%; --soft-amt: 20%;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14151f; --surface: #1c1e2b; --fg: #e7e8f0; --muted: #a9acbd; --faint: #7e8296; --line: #2f3245;
+  --brand: #a3abeb; --ev-a: #3a8f5e; --ev-b: #b9831c; --ev-c: #6f7488; --calm: #5fae9d; --hot: #d0614a;
+  --on-color: #ffffff; --lift: #ffffff; --lift-amt: 42%; --soft-amt: 20%;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3); color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--bar-h) + 12px); }
+body {
+  margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans);
+  font-size: 16px; line-height: 1.75; -webkit-text-size-adjust: 100%;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+a { color: inherit; }
+h1, h2, h3 { text-wrap: balance; margin: 0; line-height: 1.3; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+
+/* 主題色：深色模式時往白色調亮，維持可讀 */
+.themed {
+  --tc-ink: color-mix(in oklab, var(--tc), var(--lift) var(--lift-amt));
+  --tc-soft: color-mix(in oklab, var(--tc) var(--soft-amt), var(--surface));
+}
+
+/* ---------- 頂列 ---------- */
+.bar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; height: var(--bar-h);
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.bar-in {
+  height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 1180px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
+.brand b { font-family: var(--serif); font-size: 20px; color: var(--brand); }
+.brand span { font-size: 13px; color: var(--muted); }
+.menu-btn {
+  font: inherit; font-size: 14px; font-weight: 700; color: var(--brand); background: transparent;
+  border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; cursor: pointer;
+}
+
+/* ---------- 版面 ---------- */
+.shell {
+  display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 40px; max-width: 1180px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.nav {
+  position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--bar-h)); align-self: start;
+  height: calc(100vh - var(--bar-h) - env(safe-area-inset-top, 0px)); overflow-y: auto; padding-block: 20px 32px;
+  font-size: 14.5px; line-height: 1.5; scrollbar-width: thin;
+}
+main { min-width: 0; max-width: 760px; padding-block: 28px 64px; }
+.backdrop { display: none; }
+.menu-btn { display: none; }
+
+@media (max-width: 959px) {
+  .shell { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .menu-btn { display: inline-block; }
+  .nav {
+    position: fixed; z-index: 40; top: 0; left: 0; bottom: 0; height: auto; width: min(340px, 88vw);
+    background: var(--surface); border-right: 1px solid var(--line); box-shadow: var(--shadow);
+    padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px calc(env(safe-area-inset-bottom, 0px) + 24px) max(16px, env(safe-area-inset-left, 0px));
+    transform: translateX(-105%); transition: transform .2s ease; visibility: hidden;
+  }
+  body.nav-open .nav { transform: none; visibility: visible; }
+  body.nav-open .backdrop { display: block; position: fixed; inset: 0; z-index: 35; background: rgba(10, 12, 24, .45); }
+  main { padding-block: 20px 56px; }
+}
+
+/* ---------- 目錄 ---------- */
+.search { position: relative; margin-bottom: 14px; }
+.search input {
+  width: 100%; font: inherit; font-size: 15px; color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px;
+}
+.search input::placeholder { color: var(--faint); }
+.nav-group { display: flex; flex-direction: column; gap: 1px; margin-bottom: 14px; }
+.nav-label { font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--faint); margin: 6px 0 4px; }
+.nav a { display: flex; gap: 8px; align-items: baseline; text-decoration: none; padding: 5px 8px; border-radius: 8px; color: var(--fg); }
+.nav a:hover { background: var(--bg); }
+.nav a[aria-current="page"] { background: var(--tc-soft, var(--bg)); color: var(--tc-ink, var(--brand)); font-weight: 700; }
+.nav .id {
+  flex: none; font-size: 12px; font-weight: 700; color: var(--on-color); background: var(--tc);
+  border-radius: 5px; padding: 0 6px; line-height: 1.6;
+}
+.nav .no { flex: none; font-size: 12.5px; font-weight: 700; color: var(--tc-ink); font-variant-numeric: tabular-nums; width: 2.4em; }
+.nav-maps { display: none; margin: 2px 0 8px 14px; border-left: 2px solid var(--tc-soft); padding-left: 6px; }
+.nav-theme.open .nav-maps { display: block; }
+.nav-theme > a { font-weight: 500; }
+.nav-empty { color: var(--muted); padding: 6px 8px; }
+.nav-hit small { color: var(--faint); display: block; font-size: 12px; }
+
+/* ---------- 共用 ---------- */
+.kicker { font-size: 12.5px; font-weight: 700; letter-spacing: .16em; color: var(--brand); text-transform: uppercase; }
+.page-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 26px; }
+.page-head h1 { font-family: var(--serif); font-size: clamp(28px, 6vw, 36px); }
+.page-head p { color: var(--muted); }
+.block { margin-top: 30px; }
+.block > h2, .sec {
+  display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; margin-bottom: 12px; color: var(--tc-ink, var(--fg));
+}
+.sec .n {
+  flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 14px;
+  background: var(--tc, var(--brand)); color: var(--on-color);
+}
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.badge {
+  display: inline-block; font-size: 12.5px; font-weight: 700; color: var(--on-color); border-radius: 6px;
+  padding: 1px 8px; line-height: 1.6; white-space: nowrap; vertical-align: middle;
+}
+.badge.A { background: var(--ev-a); } .badge.B { background: var(--ev-b); } .badge.C { background: var(--ev-c); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: var(--tc-soft, var(--bg)); color: var(--tc-ink, var(--fg)); border-radius: 999px; padding: 3px 12px; font-size: 14.5px; font-weight: 500; }
+.dots li { position: relative; padding-left: 16px; }
+.dots li::before { content: ""; position: absolute; left: 2px; top: .75em; width: 6px; height: 6px; border-radius: 50%; background: var(--tc, var(--brand)); }
+.refs { font-size: 13.5px; color: var(--muted); }
+.muted { color: var(--muted); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14.5px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 13px; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 700; color: var(--brand); white-space: nowrap; }
+.foot {
+  margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.foot a { color: var(--brand); }
+.error { color: var(--hot); }
+
+/* ---------- 首頁 ---------- */
+.hero { position: relative; overflow: hidden; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); padding: 40px 32px 36px; }
+.hero svg { position: absolute; right: -60px; bottom: -80px; width: 420px; max-width: none; height: auto; pointer-events: none; }
+.hero-in { position: relative; display: flex; flex-direction: column; gap: 8px; max-width: 30em; }
+.hero h1 { font-family: var(--serif); font-size: clamp(44px, 11vw, 64px); line-height: 1.1; letter-spacing: .02em; }
+.hero .sub { font-family: var(--serif); font-size: 22px; color: var(--muted); }
+.hero .bar-line { width: 64px; height: 4px; border-radius: 2px; background: var(--brand); margin: 10px 0 6px; }
+.hero .desc { max-width: 26em; }
+.hero .ed { font-size: 13px; color: var(--faint); margin-top: 8px; }
+.resume { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; }
+.resume a { font-weight: 700; color: var(--tc-ink); }
+.quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.quick a {
+  text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+  display: flex; flex-direction: column; line-height: 1.45;
+}
+.quick a small { color: var(--faint); font-size: 12.5px; }
+.quick a:hover, .tcard:hover { border-color: var(--brand); }
+.tgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.tcard { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 16px 12px; display: flex; flex-direction: column; gap: 10px; }
+.tcard > a { display: flex; gap: 10px; align-items: baseline; text-decoration: none; font-weight: 700; font-size: 17px; color: var(--tc-ink); }
+.tcard .id { flex: none; font-size: 13px; color: var(--on-color); background: var(--tc); border-radius: 6px; padding: 0 7px; }
+.tcard ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; font-size: 14px; line-height: 1.5; }
+.tcard ol a { display: flex; gap: 6px; text-decoration: none; padding: 3px 0; min-width: 0; }
+.tcard ol a:hover span:last-child { text-decoration: underline; }
+.tcard .no { color: var(--tc-ink); font-weight: 700; font-variant-numeric: tabular-nums; font-size: 12.5px; padding-top: 1px; }
+@media (max-width: 680px) {
+  .quick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tgrid { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding: 30px 20px 28px; }
+  .hero svg { width: 320px; right: -90px; bottom: -90px; opacity: .7; }
+}
+
+/* ---------- 主題頁 ---------- */
+.theme-hero { background: var(--tc); color: var(--on-color); border-radius: 18px; padding: 28px 26px; display: flex; flex-direction: column; gap: 8px; }
+.theme-hero .k { font-size: 13px; font-weight: 700; letter-spacing: .18em; opacity: .85; }
+.theme-hero h1 { font-family: var(--serif); font-size: clamp(28px, 7vw, 38px); }
+.theme-hero p { opacity: .95; }
+.maplist { display: flex; flex-direction: column; margin-top: 18px; }
+.maplist a {
+  display: grid; grid-template-columns: 3.2em minmax(0, 1fr) auto; gap: 2px 14px; align-items: baseline;
+  text-decoration: none; padding: 14px 6px; border-bottom: 1px solid var(--line);
+}
+.maplist a:hover { background: var(--surface); }
+.maplist .no { font-family: var(--serif); font-weight: 700; font-size: 20px; color: var(--tc-ink); font-variant-numeric: tabular-nums; }
+.maplist b { font-size: 17px; }
+.maplist .tag { grid-column: 2 / 4; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+
+/* ---------- 地圖頁 ---------- */
+.map-head { border: 2px solid var(--tc-ink); border-radius: 18px; padding: 18px 22px 20px; background: var(--surface); box-shadow: 5px 5px 0 var(--tc-soft); }
+.crumbs { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; font-size: 13.5px; font-weight: 700; color: var(--tc-ink); }
+.crumbs a { text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
+.map-head h1 { font-family: var(--serif); font-size: clamp(30px, 7.5vw, 42px); color: var(--tc-ink); margin-top: 6px; }
+.map-head .en { font-family: Georgia, 'Times New Roman', serif; font-style: italic; color: var(--faint); font-size: 15px; }
+.map-head .tagline { font-weight: 700; font-size: 17px; margin-top: 8px; }
+.understand { display: flex; flex-direction: column; gap: 12px; }
+.signs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.signs .card { padding: 14px 16px; }
+.signs h3 { font-size: 15px; color: var(--tc-ink); margin-bottom: 6px; }
+.signs li { padding: 4px 0; border-top: 1px dashed var(--line); font-size: 15px; line-height: 1.55; }
+.signs li:first-child { border-top: 0; }
+.cycle { display: flex; flex-direction: column; gap: 14px; }
+.trigger { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.trigger .k { font-size: 13px; font-weight: 700; color: var(--on-color); background: var(--tc); border-radius: 6px; padding: 1px 8px; }
+.trigger b { font-size: 16px; }
+.loop {
+  position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "a b" "d c";
+  gap: 30px 38px; counter-reset: step;
+}
+.loop li {
+  position: relative; background: var(--tc-soft); border-radius: 14px; padding: 12px 14px 12px 46px; min-height: 64px;
+  display: flex; align-items: center; font-weight: 500; line-height: 1.5;
+}
+.loop li::before {
+  counter-increment: step; content: counter(step); position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  width: 26px; height: 26px; border-radius: 50%; background: var(--tc); color: var(--on-color); display: grid; place-items: center;
+  font-size: 14px; font-weight: 700;
+}
+.loop li::after { position: absolute; color: var(--tc-ink); font-size: 20px; font-weight: 700; line-height: 1; }
+.loop li:nth-child(1) { grid-area: a; } .loop li:nth-child(1)::after { content: "→"; right: -29px; top: 50%; transform: translateY(-50%); }
+.loop li:nth-child(2) { grid-area: b; } .loop li:nth-child(2)::after { content: "↓"; bottom: -26px; left: 50%; transform: translateX(-50%); }
+.loop li:nth-child(3) { grid-area: c; } .loop li:nth-child(3)::after { content: "←"; left: -29px; top: 50%; transform: translateY(-50%); }
+.loop li:nth-child(4) { grid-area: d; } .loop li:nth-child(4)::after { content: "↑"; top: -26px; left: 50%; transform: translateX(-50%); }
+.why { background: var(--surface); border: 1px solid var(--line); border-left: 0; border-radius: 12px; padding: 12px 16px; }
+.why b { color: var(--tc-ink); margin-right: 6px; }
+.example { background: var(--surface); border: 1px dashed var(--tc-ink); border-radius: 16px; padding: 16px 20px; }
+.example .k { font-size: 13px; font-weight: 700; color: var(--tc-ink); margin-bottom: 4px; }
+.qs { display: flex; flex-direction: column; gap: 8px; }
+.qs li { display: flex; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; line-height: 1.6; }
+.qs .q { flex: none; font-family: var(--serif); font-weight: 700; color: var(--tc-ink); }
+.needs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.needs > span:first-child { font-size: 14px; color: var(--muted); margin-right: 4px; }
+.beliefs { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: stretch; }
+.beliefs .b { border-radius: 14px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); }
+.beliefs .b.alt { background: var(--tc-soft); border-color: transparent; }
+.beliefs .k { font-size: 13px; color: var(--muted); font-weight: 700; }
+.beliefs p { font-weight: 700; margin-top: 2px; }
+.beliefs .arrow { align-self: center; color: var(--tc-ink); font-size: 22px; font-weight: 700; }
+.steps { display: flex; flex-direction: column; gap: 8px; }
+.steps li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px 10px 40px; position: relative; line-height: 1.6; }
+.steps li::before { content: ""; position: absolute; left: 14px; top: 15px; width: 14px; height: 14px; border: 2px solid var(--tc-ink); border-radius: 4px; }
+.evrel { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 12px; }
+.evidence .top { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-weight: 700; margin-bottom: 6px; }
+.evidence p { font-size: 15px; }
+.evidence .refs { margin-top: 8px; }
+.related .k { font-weight: 700; margin-bottom: 8px; }
+.related ul { display: flex; flex-direction: column; gap: 6px; }
+.related a { display: flex; gap: 10px; align-items: baseline; text-decoration: none; }
+.related a:hover span:last-child { text-decoration: underline; }
+.related .no { border: 1.5px solid var(--rc-ink, var(--tc-ink)); color: var(--rc-ink, var(--tc-ink)); border-radius: 999px; padding: 0 9px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.closing {
+  margin: 32px 0 0; background: var(--tc); color: var(--on-color); border-radius: 16px; padding: 18px 22px; text-align: center;
+  font-family: var(--serif); font-size: 20px; font-weight: 700; text-wrap: balance;
+}
+.pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+.pager a { text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; display: flex; flex-direction: column; line-height: 1.45; min-width: 0; }
+.pager a:hover { border-color: var(--tc-ink); }
+.pager small { color: var(--faint); font-size: 12.5px; }
+.pager .next { text-align: right; grid-column: 2; }
+@media (max-width: 680px) {
+  .signs { grid-template-columns: minmax(0, 1fr); }
+  .beliefs { grid-template-columns: minmax(0, 1fr); }
+  .beliefs .arrow { justify-self: center; transform: rotate(90deg); }
+  .evrel { grid-template-columns: minmax(0, 1fr); }
+  .loop { gap: 28px 30px; }
+  .loop li { padding: 10px 10px 10px 40px; font-size: 14.5px; }
+  .loop li::before { left: 9px; width: 24px; height: 24px; font-size: 13px; }
+  .loop li:nth-child(1)::after { right: -24px; } .loop li:nth-child(3)::after { left: -24px; }
+}
+
+/* ---------- 使用說明、理論、量尺 ---------- */
+.howto { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; counter-reset: s; }
+.howto li { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px 12px 52px; position: relative; }
+.howto li::before { counter-increment: s; content: counter(s); position: absolute; left: 14px; top: 14px; width: 26px; height: 26px; border-radius: 50%; background: var(--brand); color: var(--surface); display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+.howto b { display: block; }
+.howto span { color: var(--muted); font-size: 15px; }
+.levels { display: flex; flex-direction: column; gap: 10px; }
+.levels div { display: flex; gap: 12px; align-items: baseline; }
+.help { border: 1.5px solid var(--hot); border-radius: 16px; padding: 18px 20px; background: var(--surface); }
+.help h2 { font-family: var(--serif); color: var(--hot); font-size: 20px; margin-bottom: 8px; }
+.help .dots li::before { background: var(--hot); }
+.hotlines { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.hotlines div { border: 1px solid var(--line); border-radius: 12px; padding: 8px; text-align: center; display: flex; flex-direction: column; }
+.hotlines b { font-size: 22px; color: var(--hot); font-variant-numeric: tabular-nums; user-select: all; }
+.hotlines span { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+.theories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.theory h3 { font-size: 17px; color: var(--brand); }
+.theory .en { font-family: Georgia, serif; font-style: italic; font-size: 13.5px; color: var(--faint); }
+.theory .people { font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
+.theory p { font-size: 15px; }
+.theory .used { font-size: 14px; margin-top: 8px; }
+.theory .refs { margin-top: 6px; }
+.bands { display: flex; flex-direction: column; gap: 8px; }
+.band { display: grid; grid-template-columns: 4.4em minmax(0, 1fr); gap: 4px 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px 10px 0; overflow: hidden; }
+.band .r {
+  align-self: stretch; display: grid; place-items: center; margin: -10px 0; font-weight: 700; font-size: 18px; color: var(--on-color);
+  background: color-mix(in oklab, var(--hot) var(--k), var(--calm)); font-variant-numeric: tabular-nums;
+}
+.band b { font-size: 16px; }
+.band .d { color: var(--muted); font-size: 14.5px; }
+.band .s { font-size: 13.5px; color: var(--faint); }
+.tip { margin-top: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
+.zones { display: flex; flex-direction: column; gap: 10px; }
+.zone { border-radius: 16px; padding: 14px 18px; background: var(--surface); border: 1.5px solid var(--zc); }
+.zone .zh { display: flex; gap: 10px; align-items: baseline; margin-bottom: 8px; }
+.zone .zh b { font-size: 18px; color: var(--zc); }
+.zone .zh span { font-size: 13px; color: var(--muted); }
+.zone .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; font-size: 15px; }
+.zone .cols h3 { font-size: 13.5px; color: var(--muted); margin-bottom: 2px; }
+.zone .dots li::before { background: var(--zc); }
+.zone.hyper { --zc: var(--hot); } .zone.window { --zc: var(--calm); } .zone.hypo { --zc: color-mix(in oklab, var(--brand) 80%, var(--muted)); }
+.families { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.family h3 { font-size: 16px; color: var(--tc-ink); margin-bottom: 8px; }
+.family .chips { gap: 6px; }
+.family .chip { font-size: 14px; padding: 2px 10px; }
+.ladders { display: flex; flex-direction: column; gap: 8px; }
+.ladders li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ladders li span:nth-child(odd) { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; }
+.ladders li span:nth-child(odd):nth-child(1) { opacity: .75; }
+.ladders li span:nth-child(5) { font-weight: 700; }
+.ladders .ar { color: var(--faint); }
+.reflist { display: flex; flex-direction: column; gap: 10px; font-size: 14.5px; line-height: 1.6; }
+.reflist p { padding-left: 2em; text-indent: -2em; overflow-wrap: anywhere; }
+@media (max-width: 680px) {
+  .howto, .theories, .families, .zone .cols { grid-template-columns: minmax(0, 1fr); }
+  .hotlines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
+</style>
+
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="#"><b>心的地圖</b><span>自我覺察手冊</span></a>
+  <button class="menu-btn" id="menu-btn" type="button" aria-controls="nav" aria-expanded="false">目錄</button>
+</div></header>
+<div class="backdrop" id="backdrop"></div>
+<div class="shell">
+  <nav class="nav" id="nav" aria-label="目錄">
+    <div class="search"><input id="q" type="search" placeholder="搜尋地圖，例如：拖延、界線" aria-label="搜尋地圖" autocomplete="off"></div>
+    <div id="nav-results" hidden></div>
+    <div id="nav-list"><p class="nav-empty">目錄載入中……</p></div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <p class="muted">內容載入中……</p>
+  </main>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const main = $('main');
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch { /* 沒有儲存空間時就不記 */ } },
+  };
+  const PDF_URL = 'https://github.com/PochaYu/self-awareness-maps/blob/main/dist/self-awareness-maps.pdf';
+  let B, byNo, themeById, order;
+
+  const tv = (color) => `style="--tc:${color}"`;
+  const badge = (lv) => `<span class="badge ${lv}">${esc(B.front.evidenceLevels[lv].label)}</span>`;
+  const sec = (n, title) => `<h2 class="sec">${n ? `<span class="n">${n}</span>` : ''}${esc(title)}</h2>`;
+  const foot = () => `<footer class="foot">
+      <span>${esc(B.front.book.disclaimer)}。有立即危險請撥 119 或 110；需要有人聊聊，可以撥衛福部安心專線 1925（24 小時）。</span>
+      <span>${esc(B.front.book.edition)}・要列印或書寫，可以到 GitHub 下載 <a href="${PDF_URL}" target="_blank" rel="noopener">PDF 版</a>。</span></footer>`;
+
+  // ---------- 目錄 ----------
+  function buildNav() {
+    const sc = B.front.scales;
+    const fixed = [['howto', '怎麼使用這本手冊'], ['theory', '理論基礎'], ['scale-a', `${sc.intensity.no}　${sc.intensity.title}`],
+      ['scale-b', `${sc.window.no}　${sc.window.title}`], ['scale-c', `${sc.vocab.no}　${sc.vocab.title}`], ['refs', '參考文獻']];
+    $('nav-list').innerHTML = `
+      <div class="nav-group"><div class="nav-label">開始之前</div>
+        ${fixed.map(([id, t]) => `<a href="#${id}" data-route="${id}">${esc(t)}</a>`).join('')}</div>
+      <div class="nav-group"><div class="nav-label">12 個主題</div>
+        ${B.themes.map((t) => `<div class="nav-theme themed" ${tv(t.color)} data-theme-id="${t.id}">
+          <a href="#theme-${t.id}" data-route="theme-${t.id}"><span class="id">${t.id}</span><span>${esc(t.name)}</span></a>
+          <ol class="nav-maps">${t.maps.map((no) => `<li><a href="#map-${no}" data-route="map-${no}"><span class="no">${no}</span><span>${esc(byNo[no].title)}</span></a></li>`).join('')}</ol>
+        </div>`).join('')}</div>`;
+  }
+  function markNav(route, themeId) {
+    document.querySelectorAll('.nav [aria-current]').forEach((a) => a.removeAttribute('aria-current'));
+    document.querySelectorAll('.nav-theme').forEach((el) => el.classList.toggle('open', el.dataset.themeId === themeId));
+    const cur = document.querySelector(`#nav-list [data-route="${route}"]`);
+    if (cur) {
+      cur.setAttribute('aria-current', 'page');
+      const nav = $('nav'), r = cur.getBoundingClientRect(), n = nav.getBoundingClientRect();
+      if (r.top < n.top + 60 || r.bottom > n.bottom - 20) nav.scrollTop += r.top - n.top - n.height / 3;
+    }
+  }
+  function search() {
+    const q = $('q').value.trim().toLowerCase();
+    $('nav-results').hidden = !q;
+    $('nav-list').hidden = !!q;
+    if (!q) return;
+    const hits = B.maps.filter((m) => [m.no, m.title, m.en, m.tagline, themeById[m.theme].name, ...m.understand.points]
+      .join(' ').toLowerCase().includes(q)).slice(0, 40);
+    $('nav-results').innerHTML = hits.length
+      ? `<div class="nav-group"><div class="nav-label">找到 ${hits.length} 張地圖</div>${hits.map((m) => `<a class="nav-hit themed" ${tv(themeById[m.theme].color)} href="#map-${m.no}"><span class="no">${m.no}</span><span>${esc(m.title)}<small>${esc(themeById[m.theme].name)}</small></span></a>`).join('')}</div>`
+      : `<p class="nav-empty">找不到「${esc(q)}」。可以換個詞，例如「焦慮」「關係」「工作」。</p>`;
+  }
+
+  // ---------- 各頁 ----------
+  function contour(color) {
+    const rings = [];
+    for (let i = 0; i < 9; i++) {
+      const r = 20 + i * 13, pts = [];
+      for (let a = 0; a <= 360; a += 10) {
+        const rad = (a * Math.PI) / 180, w = 1 + 0.09 * Math.sin(3 * rad + i * 0.7) + 0.05 * Math.cos(5 * rad - i);
+        pts.push(`${(130 + r * w * Math.cos(rad)).toFixed(1)} ${(130 + r * 0.78 * w * Math.sin(rad)).toFixed(1)}`);
+      }
+      rings.push(`<path d="M ${pts.join(' L ')} Z" fill="none" stroke="${color}" stroke-opacity="${(0.5 - i * 0.045).toFixed(2)}" stroke-width="0.6"/>`);
+    }
+    return `<svg viewBox="0 0 260 260" aria-hidden="true">${rings.join('')}<circle cx="130" cy="130" r="2.6" fill="${color}"/></svg>`;
+  }
+
+  function viewHome() {
+    const bk = B.front.book, sc = B.front.scales;
+    const last = byNo[store.get('last-map')];
+    const quick = [['howto', '怎麼使用這本手冊', '六個步驟・證據等級'], ['theory', '理論基礎', '八個心理學取向'],
+      ['scale-a', sc.intensity.title, sc.intensity.no], ['scale-b', sc.window.title, sc.window.no],
+      ['scale-c', sc.vocab.title, sc.vocab.no], ['refs', '參考文獻', `${B.refs.length} 筆，APA 第 7 版`]];
+    return `
+      <section class="hero">${contour('var(--brand)')}
+        <div class="hero-in"><div class="kicker">Self-awareness maps</div>
+          <h1>${esc(bk.title)}</h1><div class="sub">${esc(bk.subtitle)}</div><div class="bar-line"></div>
+          <p class="desc">把看不見的情緒、想法和行為模式，畫成可以對照的地圖。每張地圖都標明理論來源和證據等級，給自己一個安靜整理的空間。</p>
+          <p class="ed">${esc(bk.edition.split('　')[0])}・${B.themes.length} 個主題、${B.maps.length} 張地圖</p></div>
+      </section>
+      ${last ? `<p class="resume themed" ${tv(themeById[last.theme].color)}><span class="muted">上次讀到</span><a href="#map-${last.no}">地圖 ${last.no}　${esc(last.title)}</a></p>` : ''}
+      <section class="block"><h2 class="sec">開始之前</h2><div class="quick">
+        ${quick.map(([id, t, s]) => `<a href="#${id}"><b>${esc(t)}</b><small>${esc(s)}</small></a>`).join('')}</div></section>
+      <section class="block"><h2 class="sec">${B.themes.length} 個主題</h2><div class="tgrid">
+        ${B.themes.map((t) => `<div class="tcard themed" ${tv(t.color)}>
+          <a href="#theme-${t.id}"><span class="id">${t.id}</span><span>${esc(t.name)}</span></a>
+          <ol>${t.maps.map((no) => `<li><a href="#map-${no}"><span class="no">${no}</span><span>${esc(byNo[no].title)}</span></a></li>`).join('')}</ol>
+        </div>`).join('')}</div></section>${foot()}`;
+  }
+
+  function viewHowto() {
+    const h = B.front.howToUse;
+    const notes = h.notes.map((n) => n.includes('第二頁下方')
+      ? '每張地圖最後的「依據與證據等級」，說明這張地圖的學術來源；完整書目在「參考文獻」。' : n);
+    return `<div class="page-head"><span class="kicker">How to use</span><h1>怎麼使用這本手冊</h1>
+        <p>一次只看一張地圖就好。慢慢讀、勾選、寫下來，比一次讀完更有幫助。</p></div>
+      <section>${sec('→', '使用一張地圖的六個步驟')}<ol class="howto">${h.steps.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol>
+        <p class="muted" style="margin-top:10px;font-size:15px">網頁版方便閱讀和查找；想勾選、書寫時，可以印出 PDF 版，或寫在自己的筆記本。</p></section>
+      <section class="block">${sec('i', '證據等級')}<div class="card levels">${Object.entries(B.front.evidenceLevels).map(([k, v]) => `<div>${badge(k)}<span>${esc(v.desc)}</span></div>`).join('')}</div></section>
+      <section class="block">${sec('i', '小提醒')}<ul class="dots">${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></section>
+      <section class="block help"><h2>什麼時候該找專業協助</h2>
+        <ul class="dots">${h.whenToSeekHelp.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
+        <div class="hotlines">${h.hotlines.map(([n, d]) => `<div><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join('')}</div></section>${foot()}`;
+  }
+
+  function viewTheory() {
+    return `<div class="page-head"><span class="kicker">Foundations</span><h1>理論基礎：八個心理學取向</h1>
+        <p>地圖的每個區塊都來自這些取向的核心概念。這裡用一段話介紹，完整書目在「參考文獻」。</p></div>
+      <div class="theories">${B.front.theories.map((t) => `<div class="card theory"><h3>${esc(t.name)}</h3><div class="en">${esc(t.en)}</div>
+        <div class="people">${esc(t.people)}</div><p>${esc(t.core)}</p><div class="used"><b>在地圖中：</b>${esc(t.usedIn)}</div><div class="refs">${esc(t.cite)}</div></div>`).join('')}</div>
+      <section class="block"><h2 class="sec">地圖的每一塊從哪裡來</h2>
+        <div class="table-wrap"><table><thead><tr><th>區塊</th><th>內容</th><th>理論依據</th></tr></thead>
+        <tbody>${B.front.blockMap.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>
+      <section class="block card"><h2 class="sec" style="margin-bottom:6px">為什麼要標出證據等級？</h2>
+        <p>網路上有很多心理學名詞，有些有扎實的研究，有些只是流行的說法。標出等級不是要否定任何感受，而是讓你知道：哪些內容可以放心參考，哪些比較適合當作反思的起點。即使是「實證支持」的概念，研究多半描述的是群體的平均情況，不一定完全符合你個人的經驗——你的感受永遠是最重要的資料。</p></section>
+      <section class="block card"><h2 class="sec" style="margin-bottom:6px">這本手冊不做的事</h2><ul class="dots">
+        <li>不做診斷，也不替你貼標籤。地圖描述的是常見的模式，不是疾病。</li>
+        <li>不取代治療。地圖可以帶去和諮商師或醫師討論，但不能代替他們。</li>
+        <li>不保證效果。練習是否適合你，需要你自己試、自己觀察。</li></ul></section>${foot()}`;
+  }
+
+  const scaleHead = (s) => `<div class="page-head"><span class="kicker">${esc(s.no)}・Visual scale</span><h1>${esc(s.title)}</h1>
+      <p class="en muted" style="font-family:Georgia,serif;font-style:italic;font-size:15px">${esc(s.en)}</p><p>${esc(s.lead)}</p></div>`;
+  const scaleNote = (s) => `<p class="refs block">${esc(s.note)}　依據：${esc(s.cite)}</p>`;
+
+  function viewScaleA() {
+    const s = B.front.scales.intensity, n = s.bands.length - 1;
+    return `${scaleHead(s)}<div class="bands">${s.bands.map((b, i) => `<div class="band" style="--k:${Math.round((i / n) * 100)}%">
+        <div class="r">${esc(b.range)}</div><div><b>${esc(b.name)}</b>　<span class="d">${esc(b.desc)}</span><div class="s">${esc(b.body)}</div></div></div>`).join('')}</div>
+      <p class="tip"><b>小提醒：</b>${esc(s.tip)}</p>${scaleNote(s)}${foot()}`;
+  }
+  function viewScaleB() {
+    const s = B.front.scales.window;
+    return `${scaleHead(s)}<div class="zones">${s.zones.map((z) => `<div class="zone ${z.key}">
+        <div class="zh"><b>${esc(z.name)}</b><span>${esc(z.tag)}</span></div>
+        <div class="cols"><div><h3>可能的樣子</h3><ul class="dots">${z.signs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div><h3>${z.key === 'window' ? '在這裡' : '可以試試'}</h3><ul class="dots">${z.helps.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div></div>`).join('')}</div>
+      ${scaleNote(s)}${foot()}`;
+  }
+  function viewScaleC() {
+    const s = B.front.scales.vocab;
+    return `${scaleHead(s)}<section>${sec('→', '三個步驟')}<ol class="steps">${s.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></section>
+      <section class="block"><h2 class="sec">七組情緒</h2><div class="families">${s.families.map((f) => `<div class="card family themed" ${tv(f.color)}>
+        <h3>${esc(f.name)}</h3><div class="chips">${f.words.map((w) => `<span class="chip">${esc(w)}</span>`).join('')}</div></div>`).join('')}</div></section>
+      <section class="block"><h2 class="sec">由弱到強</h2><ul class="ladders">${s.ladders.map((l) => `<li>${l.map((w) => `<span>${esc(w)}</span>`).join('<span class="ar">→</span>')}</li>`).join('')}</ul></section>
+      ${scaleNote(s)}${foot()}`;
+  }
+  function viewRefs() {
+    return `<div class="page-head"><span class="kicker">References</span><h1>參考文獻</h1>
+        <p>以下為本手冊引用的 ${B.refs.length} 筆文獻（APA 第 7 版格式），皆已核對作者、年份與出處。</p></div>
+      <div class="reflist">${B.refs.map((r) => `<p>${r}</p>`).join('')}</div>${foot()}`;
+  }
+
+  function viewTheme(t) {
+    return `<div class="themed" ${tv(t.color)}>
+      <section class="theme-hero"><div class="k">THEME ${t.id}</div><h1>${esc(t.name)}</h1><p>${esc(t.lead)}</p></section>
+      <h2 class="sec block">本主題的 10 張地圖</h2>
+      <div class="maplist">${t.maps.map((no) => { const m = byNo[no]; return `<a href="#map-${no}"><span class="no">${no}</span>
+        <b>${esc(m.title)}</b>${badge(m.evidence.level)}<span class="tag">${esc(m.tagline)}</span></a>`; }).join('')}</div>${foot()}</div>`;
+  }
+
+  function viewMap(m) {
+    const t = themeById[m.theme], i = order.indexOf(m.no);
+    const prev = byNo[order[i - 1]], next = byNo[order[i + 1]];
+    const col = (key, label) => `<div class="card"><h3>${label}</h3><ul>${m.signs[key].map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>`;
+    const rel = (r) => { const rm = byNo[r.no], rc = rm ? themeById[rm.theme].color : t.color;
+      return `<li class="themed" style="--tc:${rc};--rc-ink:var(--tc-ink)"><a href="#map-${r.no}"><span class="no">${r.no}</span><span>${esc(rm ? rm.title : r.name)}</span></a></li>`; };
+    return `<article class="themed" ${tv(t.color)}>
+      <header class="map-head"><div class="crumbs"><a href="#theme-${t.id}">主題 ${t.id}｜${esc(t.name)}</a><span>地圖 ${m.no}</span></div>
+        <h1>${esc(m.title)}</h1><div class="en">${esc(m.en)}</div><p class="tagline">${esc(m.tagline)}</p></header>
+      <section class="block">${sec(1, '理解')}<div class="understand"><p>${esc(m.understand.text)}</p>
+        <div class="chips">${m.understand.points.map((p) => `<span class="chip">${esc(p)}</span>`).join('')}</div></div></section>
+      <section class="block">${sec(2, '辨識：它在哪裡出現')}<div class="signs">${col('body', '身體')}${col('thoughts', '想法')}${col('actions', '行為')}</div></section>
+      <section class="block">${sec(3, '觀察循環')}<div class="cycle">
+        <div class="trigger"><span class="k">觸發點（例）</span><b>${esc(m.cycle.trigger)}</b></div>
+        <ol class="loop">${m.cycle.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+        <p class="why"><b>為什麼會一直重複？</b>${esc(m.cycle.why)}</p></div></section>
+      <section class="block example"><div class="k">情境範例（虛構）</div><p>${esc(m.example)}</p></section>
+      <section class="block">${sec(4, '探索：給自己的提問')}<ol class="qs">${m.questions.map((q, k) => `<li><span class="q">Q${k + 1}</span><span>${esc(q)}</span></li>`).join('')}</ol></section>
+      <section class="block">${sec(5, '深化：需要與信念')}
+        <div class="needs"><span>背後的需要</span>${m.needs.map((n) => `<span class="chip">${esc(n)}</span>`).join('')}</div>
+        <div class="beliefs"><div class="b"><div class="k">常見的核心信念</div><p>「${esc(m.belief.core)}」</p></div><div class="arrow" aria-hidden="true">→</div>
+          <div class="b alt"><div class="k">可以試試的替代信念</div><p>「${esc(m.belief.alt)}」</p></div></div></section>
+      <section class="block">${sec(6, '下一步：選一個試一週')}<ul class="steps">${m.nextSteps.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></section>
+      <div class="block evrel">
+        <section class="card evidence"><div class="top">依據與證據等級 ${badge(m.evidence.level)}</div><p>${esc(m.evidence.note)}</p><div class="refs">${esc(m.evidence.cite)}</div></section>
+        <section class="card related"><div class="k">延伸閱讀的地圖</div><ul>${m.related.map(rel).join('')}</ul></section></div>
+      <p class="closing">「${esc(m.closing)}」</p>
+      <nav class="pager" aria-label="上一張、下一張地圖">
+        ${prev ? `<a href="#map-${prev.no}"><small>← 上一張・${prev.no}</small><span>${esc(prev.title)}</span></a>` : '<span></span>'}
+        ${next ? `<a class="next" href="#map-${next.no}"><small>${next.no}・下一張 →</small><span>${esc(next.title)}</span></a>` : ''}</nav>
+      ${foot()}</article>`;
+  }
+
+  // ---------- 路由 ----------
+  const views = { howto: viewHowto, theory: viewTheory, 'scale-a': viewScaleA, 'scale-b': viewScaleB, 'scale-c': viewScaleC, refs: viewRefs };
+  function route() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    let html, r = h, themeId = null;
+    if (/^map-\d{3}$/.test(h) && byNo[h.slice(4)]) {
+      const m = byNo[h.slice(4)];
+      html = viewMap(m); themeId = m.theme; store.set('last-map', m.no);
+    } else if (/^theme-\d\d$/.test(h) && themeById[h.slice(6)]) {
+      html = viewTheme(themeById[h.slice(6)]); themeId = h.slice(6);
+    } else if (views[h]) html = views[h]();
+    else { html = viewHome(); r = ''; }
+    main.innerHTML = html;
+    window.scrollTo(0, 0);
+    markNav(r, themeId);
+    closeNav();
+  }
+
+  // ---------- 手機目錄抽屜 ----------
+  function openNav() { document.body.classList.add('nav-open'); $('menu-btn').setAttribute('aria-expanded', 'true'); }
+  function closeNav() { document.body.classList.remove('nav-open'); $('menu-btn').setAttribute('aria-expanded', 'false'); }
+  $('menu-btn').addEventListener('click', () => (document.body.classList.contains('nav-open') ? closeNav() : openNav()));
+  $('backdrop').addEventListener('click', closeNav);
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeNav(); });
+  $('nav').addEventListener('click', (ev) => {
+    const a = ev.target.closest('a[href^="#"]');
+    if (a && a.getAttribute('href') === location.hash) closeNav();
+  });
+
+  fetch('book.json')
+    .then((res) => { if (!res.ok) throw new Error(res.status); return res.json(); })
+    .then((data) => {
+      B = data;
+      byNo = Object.fromEntries(B.maps.map((m) => [m.no, m]));
+      themeById = Object.fromEntries(B.themes.map((t) => [t.id, t]));
+      order = B.maps.map((m) => m.no);
+      buildNav();
+      $('q').addEventListener('input', search);
+      window.addEventListener('hashchange', route);
+      route();
+    })
+    .catch(() => {
+      main.innerHTML = '<p class="error">內容沒有載入成功。請重新整理頁面再試一次。</p>';
+      $('nav-list').innerHTML = '';
+    });
+})();
+</script>

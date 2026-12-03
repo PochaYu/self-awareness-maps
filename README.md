@@ -12,6 +12,7 @@
 - 目錄：封面後兩頁，列出章節、12 個主題和 120 張地圖；電子檔中目錄、主題首頁和「延伸閱讀」都可以點選跳頁，頁尾左邊的書名可回到目錄，PDF 也附側邊書籤
 - 視覺量尺：A 情緒強度、B 容納之窗、C 情緒詞彙表
 - PDF：`dist/self-awareness-maps.pdf`
+- 網頁版：放在 claude.ai 的私人頁面（Artifact），只有擁有者和被分享的人能開。內容和 PDF 用同一份 `content/*.mjs`
 
 ## 內容在哪裡
 
@@ -37,6 +38,14 @@ npm install
 npx playwright install chromium
 npm run build
 ```
+
+## 重新產生網頁版
+
+```bash
+npm run build:web
+```
+
+會產生 `dist/web/index.html`（頁面）和 `dist/web/book.json`（全部內容），兩個檔案一起發布成 claude.ai 的 Artifact。這兩個檔案是產生出來的，不放進 git；頁面本身的原始檔是 `src/web/index.html`。
 
 加上 `-- --png` 會另外在 `dist/png/` 輸出每一頁的圖片，方便檢查版面。
 

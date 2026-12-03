@@ -248,4 +248,109 @@ export const references = {
     short: 'Pennebaker (1997)',
     apa: 'Pennebaker, J. W. (1997). Writing about emotional experiences as a therapeutic process. <i>Psychological Science, 8</i>(3), 162–166.',
   },
+  // ── 主題 03 自尊與自我認同 ──
+  Gilbert2004: {
+    short: 'Gilbert et al. (2004)',
+    apa: 'Gilbert, P., Clarke, M., Hempel, S., Miles, J. N. V., & Irons, C. (2004). Criticizing and reassuring oneself: An exploration of forms, styles and reasons in female students. <i>British Journal of Clinical Psychology, 43</i>(1), 31–50. https://doi.org/10.1348/014466504772812959',
+  },
+  Wood1989: {
+    short: 'Wood (1989)',
+    apa: 'Wood, J. V. (1989). Theory and research concerning social comparisons of personal attributes. <i>Psychological Bulletin, 106</i>(2), 231–248. https://doi.org/10.1037/0033-2909.106.2.231',
+  },
+  Vogel2014: {
+    short: 'Vogel et al. (2014)',
+    apa: 'Vogel, E. A., Rose, J. P., Roberts, L. R., & Eckles, K. (2014). Social comparison, social media, and self-esteem. <i>Psychology of Popular Media Culture, 3</i>(4), 206–222. https://doi.org/10.1037/ppm0000047',
+  },
+  Clance1978: {
+    short: 'Clance & Imes (1978)',
+    apa: 'Clance, P. R., & Imes, S. A. (1978). The imposter phenomenon in high achieving women: Dynamics and therapeutic intervention. <i>Psychotherapy: Theory, Research & Practice, 15</i>(3), 241–247. https://doi.org/10.1037/h0086006',
+  },
+  Bravata2020: {
+    short: 'Bravata et al. (2020)',
+    apa: 'Bravata, D. M., Watts, S. A., Keefer, A. L., Madhusudhan, D. K., Taylor, K. T., Clark, D. M., Nelson, R. S., Cokley, K. O., & Hagg, H. K. (2020). Prevalence, predictors, and treatment of impostor syndrome: A systematic review. <i>Journal of General Internal Medicine, 35</i>(4), 1252–1275. https://doi.org/10.1007/s11606-019-05364-1',
+  },
+  Leary1995: {
+    short: 'Leary et al. (1995)',
+    apa: 'Leary, M. R., Tambor, E. S., Terdal, S. K., & Downs, D. L. (1995). Self-esteem as an interpersonal monitor: The sociometer hypothesis. <i>Journal of Personality and Social Psychology, 68</i>(3), 518–530. https://doi.org/10.1037/0022-3514.68.3.518',
+  },
+  CrockerWolfe2001: {
+    short: 'Crocker & Wolfe (2001)',
+    apa: 'Crocker, J., & Wolfe, C. T. (2001). Contingencies of self-worth. <i>Psychological Review, 108</i>(3), 593–623. https://doi.org/10.1037/0033-295X.108.3.593',
+  },
+  CrockerPark2004: {
+    short: 'Crocker & Park (2004)',
+    apa: 'Crocker, J., & Park, L. E. (2004). The costly pursuit of self-esteem. <i>Psychological Bulletin, 130</i>(3), 392–414. https://doi.org/10.1037/0033-2909.130.3.392',
+  },
+  Rosenberg1965: {
+    short: 'Rosenberg (1965)',
+    apa: 'Rosenberg, M. (1965). <i>Society and the adolescent self-image</i>. Princeton University Press.',
+  },
+  Fennell1997: {
+    short: 'Fennell (1997)',
+    apa: 'Fennell, M. J. V. (1997). Low self-esteem: A cognitive perspective. <i>Behavioural and Cognitive Psychotherapy, 25</i>(1), 1–26. https://doi.org/10.1017/S1352465800015368',
+  },
+  Sowislo2013: {
+    short: 'Sowislo & Orth (2013)',
+    apa: 'Sowislo, J. F., & Orth, U. (2013). Does low self-esteem predict depression and anxiety? A meta-analysis of longitudinal studies. <i>Psychological Bulletin, 139</i>(1), 213–240. https://doi.org/10.1037/a0028931',
+  },
+  OrthRobins2014: {
+    short: 'Orth & Robins (2014)',
+    apa: 'Orth, U., & Robins, R. W. (2014). The development of self-esteem. <i>Current Directions in Psychological Science, 23</i>(5), 381–387. https://doi.org/10.1177/0963721414547414',
+  },
+  Markus1977: {
+    short: 'Markus (1977)',
+    apa: 'Markus, H. (1977). Self-schemata and processing information about the self. <i>Journal of Personality and Social Psychology, 35</i>(2), 63–78. https://doi.org/10.1037/0022-3514.35.2.63',
+  },
+  Higgins1987: {
+    short: 'Higgins (1987)',
+    apa: 'Higgins, E. T. (1987). Self-discrepancy: A theory relating self and affect. <i>Psychological Review, 94</i>(3), 319–340. https://doi.org/10.1037/0033-295X.94.3.319',
+  },
+  Campbell1996: {
+    short: 'Campbell et al. (1996)',
+    apa: 'Campbell, J. D., Trapnell, P. D., Heine, S. J., Katz, I. M., Lavallee, L. F., & Lehman, D. R. (1996). Self-concept clarity: Measurement, personality correlates, and cultural boundaries. <i>Journal of Personality and Social Psychology, 70</i>(1), 141–156. https://doi.org/10.1037/0022-3514.70.1.141',
+  },
+  HewittFlett1991: {
+    short: 'Hewitt & Flett (1991)',
+    apa: 'Hewitt, P. L., & Flett, G. L. (1991). Perfectionism in the self and social contexts: Conceptualization, assessment, and association with psychopathology. <i>Journal of Personality and Social Psychology, 60</i>(3), 456–470. https://doi.org/10.1037/0022-3514.60.3.456',
+  },
+  Limburg2017: {
+    short: 'Limburg et al. (2017)',
+    apa: 'Limburg, K., Watson, H. J., Hagger, M. S., & Egan, S. J. (2017). The relationship between perfectionism and psychopathology: A meta-analysis. <i>Journal of Clinical Psychology, 73</i>(10), 1301–1326. https://doi.org/10.1002/jclp.22435',
+  },
+  CurranHill2019: {
+    short: 'Curran & Hill (2019)',
+    apa: 'Curran, T., & Hill, A. P. (2019). Perfectionism is increasing over time: A meta-analysis of birth cohort differences from 1989 to 2016. <i>Psychological Bulletin, 145</i>(4), 410–429. https://doi.org/10.1037/bul0000138',
+  },
+  Kernis2003: {
+    short: 'Kernis (2003)',
+    apa: 'Kernis, M. H. (2003). Toward a conceptualization of optimal self-esteem. <i>Psychological Inquiry, 14</i>(1), 1–26. https://doi.org/10.1207/S15327965PLI1401_01',
+  },
+  Rogers1959: {
+    short: 'Rogers (1959)',
+    apa: 'Rogers, C. R. (1959). A theory of therapy, personality, and interpersonal relationships, as developed in the client-centered framework. In S. Koch (Ed.), <i>Psychology: A study of a science: Vol. 3. Formulations of the person and the social context</i> (pp. 184–256). McGraw-Hill.',
+  },
+  WoodAuth2008: {
+    short: 'Wood et al. (2008)',
+    apa: 'Wood, A. M., Linley, P. A., Maltby, J., Baliousis, M., & Joseph, S. (2008). The authentic personality: A theoretical and empirical conceptualization and the development of the Authenticity Scale. <i>Journal of Counseling Psychology, 55</i>(3), 385–399. https://doi.org/10.1037/0022-0167.55.3.385',
+  },
+  DeciRyan2000: {
+    short: 'Deci & Ryan (2000)',
+    apa: 'Deci, E. L., & Ryan, R. M. (2000). The "what" and "why" of goal pursuits: Human needs and the self-determination of behavior. <i>Psychological Inquiry, 11</i>(4), 227–268. https://doi.org/10.1207/S15327965PLI1104_01',
+  },
+  Neff2003: {
+    short: 'Neff (2003)',
+    apa: 'Neff, K. D. (2003). Self-compassion: An alternative conceptualization of a healthy attitude toward oneself. <i>Self and Identity, 2</i>(2), 85–101.',
+  },
+  NeffVonk2009: {
+    short: 'Neff & Vonk (2009)',
+    apa: 'Neff, K. D., & Vonk, R. (2009). Self-compassion versus global self-esteem: Two different ways of relating to oneself. <i>Journal of Personality, 77</i>(1), 23–50. https://doi.org/10.1111/j.1467-6494.2008.00537.x',
+  },
+  MacBeth2012: {
+    short: 'MacBeth & Gumley (2012)',
+    apa: 'MacBeth, A., & Gumley, A. (2012). Exploring compassion: A meta-analysis of the association between self-compassion and psychopathology. <i>Clinical Psychology Review, 32</i>(6), 545–552. https://doi.org/10.1016/j.cpr.2012.06.003',
+  },
+  NeffGermer2013: {
+    short: 'Neff & Germer (2013)',
+    apa: 'Neff, K. D., & Germer, C. K. (2013). A pilot study and randomized controlled trial of the mindful self-compassion program. <i>Journal of Clinical Psychology, 69</i>(1), 28–44. https://doi.org/10.1002/jclp.21923',
+  },
 };

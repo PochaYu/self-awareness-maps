@@ -14,7 +14,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: #e9e9ee; }
-body { font-family: var(--sans); color: var(--ink); font-size: 9.4pt; line-height: 1.55; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: var(--sans); color: var(--ink); font-size: 9.4pt; line-height: 1.55; -webkit-print-color-adjust: exact; print-color-adjust: exact; text-wrap: pretty; }
 i { font-style: italic; }
 
 .page {

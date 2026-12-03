@@ -20,7 +20,6 @@
   --hot: #bd4f3a;
   --lift: #000000;
   --lift-amt: 0%;
-  --tint: 15%;
   --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
   --sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
   --latin: 'Iowan Old Style', Georgia, 'Times New Roman', serif;
@@ -30,13 +29,13 @@
   :root:not([data-theme="light"]) {
     --bg: #16171c; --fg: #e4e5ea; --muted: #a2a5b0; --faint: #747785; --line: #2b2d35; --field: #202128;
     --brand: #a9b0ea; --ev-a: #5fae80; --ev-b: #d1a043; --ev-c: #8a8d99; --calm: #6cb5a5; --hot: #dc7460;
-    --lift: #ffffff; --lift-amt: 45%; --tint: 30%; color-scheme: dark;
+    --lift: #ffffff; --lift-amt: 45%; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #16171c; --fg: #e4e5ea; --muted: #a2a5b0; --faint: #747785; --line: #2b2d35; --field: #202128;
   --brand: #a9b0ea; --ev-a: #5fae80; --ev-b: #d1a043; --ev-c: #8a8d99; --calm: #6cb5a5; --hot: #dc7460;
-  --lift: #ffffff; --lift-amt: 45%; --tint: 30%; color-scheme: dark;
+  --lift: #ffffff; --lift-amt: 45%; color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -311,7 +310,10 @@ td:last-child { color: var(--muted); }
 .family { padding: 4px 0 18px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
 .family h3 { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; letter-spacing: .08em; margin-bottom: 8px; }
 .family h3::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--tc-ink); }
-.family .words { display: flex; flex-wrap: wrap; gap: 2px 16px; color: var(--muted); font-size: 15.5px; }
+.family h3 small { margin-left: auto; font-size: 12px; font-weight: 400; letter-spacing: .1em; color: var(--faint); }
+.family .words { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 15.5px; }
+.family .words li { color: color-mix(in oklab, var(--tc-ink) var(--k), var(--muted)); }
+.family .words .w2 { font-weight: 500; } .family .words .w3 { font-weight: 700; }
 .ladders li { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .ladders span:nth-child(1) { color: var(--muted); }
 .ladders span:nth-child(3) { font-weight: 500; }
@@ -326,71 +328,7 @@ td:last-child { color: var(--muted); }
   .hotlines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .levels li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
-/* ---------- 情緒輪 ---------- */
-.tool section + section { margin-top: 48px; }
-.tool .hint { color: var(--muted); font-size: 15px; margin: 4px 0 18px; }
-.toggles { display: flex; flex-wrap: wrap; gap: 8px; }
-.toggle {
-  font: inherit; font-size: 14.5px; line-height: 1.6; color: var(--muted); background: none; cursor: pointer;
-  border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px;
-}
-.toggle:hover { color: var(--fg); }
-.toggle[aria-pressed="true"] { color: var(--bg); background: var(--fg); border-color: var(--fg); }
-.wheel-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.wheel { width: 100%; max-width: 440px; height: auto; overflow: visible; font-family: var(--sans); }
-.wheel .lvl { animation: wheel-in .22s ease; transform-origin: center; }
-@keyframes wheel-in { from { opacity: 0; transform: scale(.96); } }
-.wheel .wedge { cursor: pointer; outline: none; }
-.wheel .wedge path { fill: color-mix(in oklab, var(--tc) var(--tint), var(--bg)); stroke: var(--bg); stroke-width: 2.5; transition: fill .15s; }
-.wheel .wedge:hover path { fill: color-mix(in oklab, var(--tc) calc(var(--tint) + 15%), var(--bg)); }
-.wheel .wedge[aria-pressed="true"] path { fill: var(--tc); }
-.wheel .wedge:focus-visible path { stroke: var(--fg); stroke-width: 2.5; }
-.wheel .wedge text { fill: var(--tc-ink); font-size: 15px; font-weight: 500; pointer-events: none; }
-.wheel .wedge[aria-pressed="true"] text { fill: #ffffff; font-weight: 700; }
-.wheel .hub circle { fill: var(--bg); stroke: var(--line); stroke-width: 1; }
-.wheel .hub text { fill: var(--muted); font-size: 13px; pointer-events: none; }
-.wheel .hub.on { cursor: pointer; outline: none; }
-.wheel .hub.on circle { fill: var(--tc); stroke: none; }
-.wheel .hub.on text { fill: #ffffff; }
-.wheel .hub.on .big { font-size: 17px; font-weight: 700; }
-.wheel .hub.on:focus-visible circle { stroke: var(--fg); stroke-width: 2.5; }
-.wheel-note { font-size: 14px; color: var(--faint); text-align: center; }
-.wheel-note a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
-.picked > li {
-  display: grid; grid-template-columns: 6.5em minmax(0, 1fr) 5.5em 32px; grid-template-areas: "w r v x";
-  gap: 4px 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line);
-}
-.picked .w { grid-area: w; font-weight: 700; color: var(--tc-ink); }
-.picked input { grid-area: r; width: 100%; accent-color: var(--tc-ink); }
-.picked .v { grid-area: v; text-align: right; line-height: 1.3; font-variant-numeric: tabular-nums; }
-.picked .v small { display: block; font-size: 12.5px; color: var(--faint); }
-.picked .rm { grid-area: x; font: inherit; font-size: 18px; line-height: 1; color: var(--faint); background: none; border: 0; cursor: pointer; padding: 6px; }
-.picked .rm:hover { color: var(--fg); }
-.picked > li.picked-empty { display: block; color: var(--faint); font-size: 15px; padding: 12px 0; border-block: 1px dashed var(--line); }
-.result { margin-top: 56px; border-top: 2px solid var(--fg); padding-top: 18px; }
-.sentence { font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.85; margin: 10px 0 18px; }
-.sentence.empty { font-family: var(--sans); font-size: 16px; color: var(--faint); }
-.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.btn { font: inherit; font-size: 14.5px; line-height: 1.6; border-radius: 999px; padding: 5px 18px; cursor: pointer; border: 1px solid var(--fg); background: var(--fg); color: var(--bg); }
-.btn.ghost { background: none; color: var(--fg); border-color: var(--line); }
-.btn:disabled { opacity: .4; cursor: default; }
-.status { font-size: 13.5px; color: var(--muted); }
-.privacy { font-size: 13.5px; color: var(--faint); margin-top: 14px; }
-.care { margin-top: 24px; border-left: 2px solid var(--hot); padding-left: 18px; font-size: 15.5px; }
-.care b { color: var(--hot); }
-.care a, .next-maps .more a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
-.next-maps { margin-top: 28px; }
-.next-maps ul { display: flex; flex-direction: column; margin-top: 6px; }
-.next-maps li a { display: flex; gap: 12px; align-items: baseline; padding: 5px 0; }
-.next-maps li a:hover span:last-child { color: var(--tc-ink); }
-.next-maps .no { font-family: var(--serif); font-size: 14px; color: var(--tc-ink); font-variant-numeric: tabular-nums; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-@media (max-width: 680px) {
-  .picked > li { grid-template-columns: minmax(0, 1fr) auto 32px; grid-template-areas: "w v x" "r r r"; }
-  .sentence { font-size: 18px; }
-}
-
-@media (prefers-reduced-motion: reduce) { .nav { transition: none; } .wheel .lvl { animation: none; } .wheel .wedge path { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
 </style>
 
 <header class="bar"><div class="bar-in">
@@ -550,158 +488,14 @@ td:last-child { color: var(--muted); }
         <div><span class="label">${z.key === 'window' ? '在這裡' : '可以試試'}</span><ul class="dash">${z.helps.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div></div>`).join('')}</div>
       ${scaleNote(s)}${foot()}`;
   }
-  // 情緒輪：身體 → 大類 → 細詞 → 強度，組成一句描述。內容只留在這個頁面，不儲存。
-  const tool = { body: new Set(), picked: [], fam: null };
-  const MAX_PICK = 3;
   function viewScaleC() {
     const s = B.front.scales.vocab;
-    return `${scaleHead(s)}<div class="tool">
-      <section>${h2(1, '先感覺身體')}<p class="hint">哪裡緊、哪裡熱、哪裡沉？可以選好幾個，也可以跳過。</p>
-        <div class="toggles" id="body-cues">${s.bodyCues.map((c) => `<button type="button" class="toggle" data-cue="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('')}</div></section>
-      <section>${h2(2, '在情緒輪上找到它')}<p class="hint">先點比較接近的一組，再挑最貼近的詞。混在一起的感受很常見，最多可以挑三個。</p>
-        <div class="wheel-wrap"><svg class="wheel" id="wheel" viewBox="-205 -205 410 410" role="group" aria-label="情緒輪"></svg>
-          <p class="wheel-note" id="wheel-note"></p></div></section>
-      <section>${h2(3, '給每個詞一個強度')}<p class="hint">0 是完全平靜，10 是經歷過最強烈的程度。分數沒有對錯，<a href="#scale-a" style="text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)">量尺 A</a> 有每一段的說明。</p>
-        <ul class="picked" id="picked"></ul></section>
-      <section class="result" aria-live="polite"><span class="label">我的描述</span>
-        <p class="sentence" id="sentence"></p>
-        <div class="actions"><button type="button" class="btn" id="copy">複製這段文字</button><button type="button" class="btn ghost" id="reset">重新開始</button><span class="status" id="copy-status"></span></div>
-        <p class="privacy">這裡選的內容不會被儲存，離開或重新整理頁面就會清空。想留下來，可以複製到自己的筆記。</p>
-        <div id="care"></div><div class="next-maps" id="next-maps"></div></section>
-    </div>
-    <section class="s">${h2('', '七組情緒詞彙')}<div class="families">${s.families.map((f) => `<div class="family themed" ${tv(f.color)}>
-        <h3>${esc(f.name)}</h3><div class="words">${f.words.map((w) => `<span>${esc(w)}</span>`).join('')}</div></div>`).join('')}</div></section>
-    <section class="s">${h2('', '由弱到強')}<ul class="ladders">${s.ladders.map((l) => `<li>${l.map((w) => `<span>${esc(w)}</span>`).join('<span class="ar">→</span>')}</li>`).join('')}</ul></section>
-    ${scaleNote(s)}${foot()}`;
-  }
-
-  function wedgePath(r0, r1, a0, a1) {
-    const pt = (r, a) => `${(r * Math.sin(a)).toFixed(2)} ${(-r * Math.cos(a)).toFixed(2)}`;
-    const big = a1 - a0 > Math.PI ? 1 : 0;
-    return `M${pt(r1, a0)}A${r1} ${r1} 0 ${big} 1 ${pt(r1, a1)}L${pt(r0, a1)}A${r0} ${r0} 0 ${big} 0 ${pt(r0, a0)}Z`;
-  }
-  function wedgeLabel(text, r, a) {
-    const x = r * Math.sin(a), y = -r * Math.cos(a);
-    const lines = text.length > 4 && text.includes('與') ? [text.slice(0, text.indexOf('與')), text.slice(text.indexOf('與'))] : [text];
-    return `<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" text-anchor="middle" dominant-baseline="central">${lines.map((l, i) =>
-      `<tspan x="${x.toFixed(2)}" dy="${i === 0 ? (lines.length - 1) * -0.6 : 1.2}em">${esc(l)}</tspan>`).join('')}</text>`;
-  }
-  function drawWheel() {
-    const fams = B.front.scales.vocab.families, R0 = 64, R1 = 200, RM = (R0 + R1) / 2 + 4;
-    const svg = $('wheel');
-    if (!svg) return;
-    let html;
-    if (tool.fam === null) {
-      const step = (2 * Math.PI) / fams.length;
-      html = `<g class="lvl">${fams.map((f, i) => {
-        const has = tool.picked.some((p) => p.fam === i);
-        return `<g class="wedge themed" style="--tc:${f.color}" data-fam="${i}" role="button" tabindex="0" aria-pressed="${has}" aria-label="${esc(f.name)}${has ? '（已選詞）' : ''}">
-          <path d="${wedgePath(R0, R1, i * step, (i + 1) * step)}"/>${wedgeLabel(f.name, RM, (i + 0.5) * step)}</g>`;
-      }).join('')}
-        <g class="hub"><circle r="${R0 - 4}"/><text y="-9" text-anchor="middle" dominant-baseline="central">先選比較</text><text y="11" text-anchor="middle" dominant-baseline="central">接近的一組</text></g></g>`;
-      $('wheel-note').innerHTML = '找不到合適的詞也沒關係，可以先讀 <a href="#map-020">020 難以辨識與表達情緒</a>。';
-    } else {
-      const f = fams[tool.fam], step = (2 * Math.PI) / f.words.length;
-      const hub = `<g class="hub on themed" style="--tc:${f.color}" data-back="1" role="button" tabindex="0" aria-label="回到全部七組">
-          <circle r="${R0 - 4}"/><text class="big" y="-8" text-anchor="middle" dominant-baseline="central">${esc(f.name)}</text>
-          <text y="16" text-anchor="middle" dominant-baseline="central">← 回到全部</text></g>`;
-      html = `<g class="lvl">${hub}${f.words.map((w, i) => {
-        const on = tool.picked.some((p) => p.word === w);
-        return `<g class="wedge themed" style="--tc:${f.color}" data-word="${esc(w)}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${esc(w)}">
-          <path d="${wedgePath(R0, R1, i * step, (i + 1) * step)}"/>${wedgeLabel(w, RM, (i + 0.5) * step)}</g>`;
-      }).join('')}</g>`;
-      $('wheel-note').textContent = '點中間可以回到全部七組，換一組再找。';
-    }
-    svg.innerHTML = html;
-  }
-  function bandOf(v) {
-    return B.front.scales.intensity.bands.find((b) => { const [lo, hi = lo] = b.range.split('–').map(Number); return v >= lo && v <= hi; });
-  }
-  function describe() {
-    const fams = B.front.scales.vocab.families;
-    const words = tool.picked.map((p) => `${p.word}（${p.v} 分，${bandOf(p.v).name}）`);
-    const body = [...tool.body];
-    let text = '';
-    if (words.length) text += `此刻我感到${words.join('、')}。`;
-    if (body.length) text += `身體上：${body.join('、')}。`;
-    return { text, fams: [...new Set(tool.picked.map((p) => p.fam))].map((i) => fams[i]) };
-  }
-  function drawPicked() {
-    const fams = B.front.scales.vocab.families;
-    $('picked').innerHTML = tool.picked.length
-      ? tool.picked.map((p, i) => { const b = bandOf(p.v); return `<li class="themed" style="--tc:${fams[p.fam].color}">
-          <label class="w" for="v-${i}">${esc(p.word)}</label>
-          <input type="range" id="v-${i}" min="0" max="10" step="1" value="${p.v}" data-i="${i}" aria-valuetext="${p.v} 分，${esc(b.name)}">
-          <span class="v"><b>${p.v}</b> 分<small>${esc(b.name)}</small></span>
-          <button type="button" class="rm" data-rm="${i}" aria-label="移除「${esc(p.word)}」">×</button></li>`; }).join('')
-      : '<li class="picked-empty">在情緒輪上挑好詞以後，會出現在這裡。</li>';
-  }
-  function drawResult() {
-    const { text, fams } = describe();
-    const el = $('sentence');
-    el.textContent = text || '選好以後，這裡會組成一句完整的描述，例如：「此刻我感到委屈（7 分，強烈）。身體上：胸口緊。」';
-    el.classList.toggle('empty', !text);
-    $('copy').disabled = !text;
-    $('copy-status').textContent = '';
-    const hi = tool.picked.some((p) => p.v >= 8);
-    $('care').innerHTML = hi ? `<p class="care"><b>分數到 8 以上了。</b>${esc(B.front.scales.intensity.tip)}也可以看看 <a href="#scale-b">量尺 B 容納之窗</a>。</p>` : '';
-    const nos = [...new Set(fams.flatMap((f) => f.maps))].filter((no) => byNo[no]);
-    $('next-maps').innerHTML = nos.length ? `<span class="label">可以接著讀</span><ul>${nos.map((no) => {
-      const m = byNo[no]; return `<li class="themed" ${tv(themeById[m.theme].color)}><a href="#map-${no}"><span class="no">${no}</span><span>${esc(m.title)}</span></a></li>`; }).join('')}</ul>` : '';
-  }
-  function refreshTool() { drawWheel(); drawPicked(); drawResult(); }
-  function initTool() {
-    document.querySelectorAll('#body-cues .toggle').forEach((b) => b.setAttribute('aria-pressed', String(tool.body.has(b.dataset.cue))));
-    refreshTool();
-    $('body-cues').addEventListener('click', (e) => {
-      const b = e.target.closest('.toggle'); if (!b) return;
-      const c = b.dataset.cue;
-      tool.body.has(c) ? tool.body.delete(c) : tool.body.add(c);
-      b.setAttribute('aria-pressed', String(tool.body.has(c)));
-      drawResult();
-    });
-    const act = (g) => {
-      if (g.dataset.back) { tool.fam = null; drawWheel(); return; }
-      if (g.dataset.fam !== undefined) { tool.fam = Number(g.dataset.fam); drawWheel(); $('wheel').querySelector('.hub')?.focus(); return; }
-      const w = g.dataset.word, at = tool.picked.findIndex((p) => p.word === w);
-      if (at >= 0) tool.picked.splice(at, 1);
-      else if (tool.picked.length >= MAX_PICK) { $('wheel-note').textContent = `最多挑 ${MAX_PICK} 個詞。想換的話，先在下面移除一個。`; return; }
-      else tool.picked.push({ word: w, fam: tool.fam, v: 5 });
-      refreshTool();
-      $('wheel').querySelector(`[data-word="${CSS.escape(w)}"]`)?.focus();
-    };
-    $('wheel').addEventListener('click', (e) => { const g = e.target.closest('[role="button"]'); if (g) act(g); });
-    $('wheel').addEventListener('keydown', (e) => {
-      if (e.key !== 'Enter' && e.key !== ' ') return;
-      const g = e.target.closest('[role="button"]'); if (g) { e.preventDefault(); act(g); }
-    });
-    $('picked').addEventListener('input', (e) => {
-      const i = e.target.dataset.i; if (i === undefined) return;
-      tool.picked[i].v = Number(e.target.value);
-      const b = bandOf(tool.picked[i].v), li = e.target.closest('li');
-      li.querySelector('.v').innerHTML = `<b>${tool.picked[i].v}</b> 分<small>${esc(b.name)}</small>`;
-      e.target.setAttribute('aria-valuetext', `${tool.picked[i].v} 分，${b.name}`);
-      drawResult();
-    });
-    $('picked').addEventListener('click', (e) => {
-      const b = e.target.closest('[data-rm]'); if (!b) return;
-      tool.picked.splice(Number(b.dataset.rm), 1); refreshTool();
-    });
-    $('reset').addEventListener('click', () => {
-      tool.body.clear(); tool.picked = []; tool.fam = null;
-      document.querySelectorAll('#body-cues .toggle').forEach((x) => x.setAttribute('aria-pressed', 'false'));
-      refreshTool();
-    });
-    $('copy').addEventListener('click', () => {
-      const { text } = describe(); if (!text) return;
-      const ok = () => { $('copy-status').textContent = '已複製'; };
-      const fallback = () => {
-        const r = document.createRange(); r.selectNodeContents($('sentence'));
-        const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
-        $('copy-status').textContent = '已選取文字，請用鍵盤或長按複製';
-      };
-      try { navigator.clipboard.writeText(text).then(ok, fallback); } catch { fallback(); }
-    });
+    return `${scaleHead(s)}<section>${h2('', '三個步驟')}<ol class="howto" style="grid-template-columns:minmax(0,1fr)">${s.steps.map((x) => `<li><span>${esc(x)}</span></li>`).join('')}</ol></section>
+      <section class="s">${h2('', '七組情緒詞彙')}<p class="muted" style="margin:-8px 0 22px;font-size:15px">每組的詞由弱到強排列，顏色越深、字越粗，代表越強烈。</p>
+        <div class="families">${s.families.map((f) => { const n = f.words.length - 1; return `<div class="family themed" ${tv(f.color)}>
+        <h3><span>${esc(f.name)}</span><small>弱 → 強</small></h3><ol class="words">${f.words.map((w, i) =>
+          `<li class="w${i < n / 3 ? 1 : i < (2 * n) / 3 ? 2 : 3}" style="--k:${Math.round((i / n) * 100)}%">${esc(w)}</li>`).join('')}</ol></div>`; }).join('')}</div></section>
+      ${scaleNote(s)}${foot()}`;
   }
   function viewRefs() {
     return `<header class="page-head"><span class="eyebrow">References</span><h1>參考文獻</h1>
@@ -763,7 +557,6 @@ td:last-child { color: var(--muted); }
     } else if (views[h]) html = views[h]();
     else { html = viewHome(); r = ''; }
     main.innerHTML = html;
-    if (h === 'scale-c') initTool();
     window.scrollTo(0, 0);
     markNav(r, themeId);
     closeNav();

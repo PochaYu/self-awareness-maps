@@ -1027,4 +1027,84 @@ export const references = {
     short: 'Wrzesniewski & Dutton (2001)',
     apa: 'Wrzesniewski, A., & Dutton, J. E. (2001). Crafting a job: Revisioning employees as active crafters of their work. <i>Academy of Management Review, 26</i>(2), 179–201. https://doi.org/10.5465/amr.2001.4378011',
   },
+  Schwartz2012: {
+    short: 'Schwartz (2012)',
+    apa: 'Schwartz, S. H. (2012). An overview of the Schwartz theory of basic values. <i>Online Readings in Psychology and Culture, 2</i>(1). https://doi.org/10.9707/2307-0919.1116',
+  },
+  CohenSherman2014: {
+    short: 'Cohen & Sherman (2014)',
+    apa: 'Cohen, G. L., & Sherman, D. K. (2014). The psychology of change: Self-affirmation and social psychological intervention. <i>Annual Review of Psychology, 65</i>, 333–371. https://doi.org/10.1146/annurev-psych-010213-115137',
+  },
+  Hofmann2012: {
+    short: 'Hofmann et al. (2012)',
+    apa: 'Hofmann, S. G., Asnaani, A., Vonk, I. J. J., Sawyer, A. T., & Fang, A. (2012). The efficacy of cognitive behavioral therapy: A review of meta-analyses. <i>Cognitive Therapy and Research, 36</i>(5), 427–440. https://doi.org/10.1007/s10608-012-9476-1',
+  },
+  WitkiewitzMarlatt2004: {
+    short: 'Witkiewitz & Marlatt (2004)',
+    apa: 'Witkiewitz, K., & Marlatt, G. A. (2004). Relapse prevention for alcohol and drug problems: That was Zen, this is Tao. <i>American Psychologist, 59</i>(4), 224–235. https://doi.org/10.1037/0003-066X.59.4.224',
+  },
+  Korotitsch1999: {
+    short: 'Korotitsch & Nelson-Gray (1999)',
+    apa: 'Korotitsch, W. J., & Nelson-Gray, R. O. (1999). An overview of self-monitoring research in assessment and treatment. <i>Psychological Assessment, 11</i>(4), 415–425.',
+  },
+  CohenWills1985: {
+    short: 'Cohen & Wills (1985)',
+    apa: 'Cohen, S., & Wills, T. A. (1985). Stress, social support, and the buffering hypothesis. <i>Psychological Bulletin, 98</i>(2), 310–357. https://doi.org/10.1037/0033-2909.98.2.310',
+  },
+  HoltLunstad2010: {
+    short: 'Holt-Lunstad et al. (2010)',
+    apa: 'Holt-Lunstad, J., Smith, T. B., & Layton, J. B. (2010). Social relationships and mortality risk: A meta-analytic review. <i>PLoS Medicine, 7</i>(7), Article e1000316. https://doi.org/10.1371/journal.pmed.1000316',
+  },
+  LazarusFolkman1984: {
+    short: 'Lazarus & Folkman (1984)',
+    apa: 'Lazarus, R. S., & Folkman, S. (1984). <i>Stress, appraisal, and coping</i>. Springer.',
+  },
+  Aldao2010: {
+    short: 'Aldao et al. (2010)',
+    apa: 'Aldao, A., Nolen-Hoeksema, S., & Schweizer, S. (2010). Emotion-regulation strategies across psychopathology: A meta-analytic review. <i>Clinical Psychology Review, 30</i>(2), 217–237. https://doi.org/10.1016/j.cpr.2009.11.004',
+  },
+  Cheng2014: {
+    short: 'Cheng et al. (2014)',
+    apa: 'Cheng, C., Lau, H.-P. B., & Chan, M.-P. S. (2014). Coping flexibility and psychological adjustment to stressful life changes: A meta-analytic review. <i>Psychological Bulletin, 140</i>(6), 1582–1607. https://doi.org/10.1037/a0037913',
+  },
+  Masten2001: {
+    short: 'Masten (2001)',
+    apa: 'Masten, A. S. (2001). Ordinary magic: Resilience processes in development. <i>American Psychologist, 56</i>(3), 227–238. https://doi.org/10.1037/0003-066X.56.3.227',
+  },
+  Bandura1977: {
+    short: 'Bandura (1977)',
+    apa: 'Bandura, A. (1977). Self-efficacy: Toward a unifying theory of behavioral change. <i>Psychological Review, 84</i>(2), 191–215. https://doi.org/10.1037/0033-295X.84.2.191',
+  },
+  Seligman2005: {
+    short: 'Seligman et al. (2005)',
+    apa: 'Seligman, M. E. P., Steen, T. A., Park, N., & Peterson, C. (2005). Positive psychology progress: Empirical validation of interventions. <i>American Psychologist, 60</i>(5), 410–421. https://doi.org/10.1037/0003-066X.60.5.410',
+  },
+  Bordin1979: {
+    short: 'Bordin (1979)',
+    apa: 'Bordin, E. S. (1979). The generalizability of the psychoanalytic concept of the working alliance. <i>Psychotherapy: Theory, Research & Practice, 16</i>(3), 252–260. https://doi.org/10.1037/h0085885',
+  },
+  TryonWinograd2011: {
+    short: 'Tryon & Winograd (2011)',
+    apa: 'Tryon, G. S., & Winograd, G. (2011). Goal consensus and collaboration. <i>Psychotherapy, 48</i>(1), 50–57. https://doi.org/10.1037/a0022061',
+  },
+  Fluckiger2018: {
+    short: 'Flückiger et al. (2018)',
+    apa: 'Flückiger, C., Del Re, A. C., Wampold, B. E., & Horvath, A. O. (2018). The alliance in adult psychotherapy: A meta-analytic synthesis. <i>Psychotherapy, 55</i>(4), 316–340. https://doi.org/10.1037/pst0000172',
+  },
+  Harkin2016: {
+    short: 'Harkin et al. (2016)',
+    apa: 'Harkin, B., Webb, T. L., Chang, B. P. I., Prestwich, A., Conner, M., Kellar, I., Benn, Y., & Sheeran, P. (2016). Does monitoring goal progress promote goal attainment? A meta-analysis of the experimental evidence. <i>Psychological Bulletin, 142</i>(2), 198–229. https://doi.org/10.1037/bul0000025',
+  },
+  Lambert2018: {
+    short: 'Lambert et al. (2018)',
+    apa: 'Lambert, M. J., Whipple, J. L., & Kleinstäuber, M. (2018). Collecting and delivering progress feedback: A meta-analysis of routine outcome monitoring. <i>Psychotherapy, 55</i>(4), 520–537. https://doi.org/10.1037/pst0000167',
+  },
+  Baumeister2001: {
+    short: 'Baumeister et al. (2001)',
+    apa: 'Baumeister, R. F., Bratslavsky, E., Finkenauer, C., & Vohs, K. D. (2001). Bad is stronger than good. <i>Review of General Psychology, 5</i>(4), 323–370. https://doi.org/10.1037/1089-2680.5.4.323',
+  },
+  Bockting2015: {
+    short: 'Bockting et al. (2015)',
+    apa: 'Bockting, C. L., Hollon, S. D., Jarrett, R. B., Kuyken, W., & Dobson, K. (2015). A lifetime approach to major depressive disorder: The contributions of psychological interventions in preventing relapse and recurrence. <i>Clinical Psychology Review, 41</i>, 16–26. https://doi.org/10.1016/j.cpr.2015.02.003',
+  },
 };

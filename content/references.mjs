@@ -847,4 +847,88 @@ export const references = {
     short: 'Neimeyer (2001)',
     apa: 'Neimeyer, R. A. (Ed.). (2001). <i>Meaning reconstruction and the experience of loss</i>. American Psychological Association.',
   },
+  Cash2004: {
+    short: 'Cash (2004)',
+    apa: 'Cash, T. F. (2004). Body image: Past, present, and future. <i>Body Image, 1</i>(1), 1–5. https://doi.org/10.1016/S1740-1445(03)00011-1',
+  },
+  Tylka2015: {
+    short: 'Tylka & Wood-Barcalow (2015)',
+    apa: 'Tylka, T. L., & Wood-Barcalow, N. L. (2015). What is and what is not positive body image? Conceptual foundations and construct definition. <i>Body Image, 14</i>, 118–129. https://doi.org/10.1016/j.bodyim.2015.04.001',
+  },
+  Alleva2015a: {
+    short: 'Alleva, Sheeran et al. (2015)',
+    apa: 'Alleva, J. M., Sheeran, P., Webb, T. L., Martijn, C., & Miles, E. (2015). A meta-analytic review of stand-alone interventions to improve body image. <i>PLoS ONE, 10</i>(9), Article e0139177. https://doi.org/10.1371/journal.pone.0139177',
+  },
+  Alleva2015b: {
+    short: 'Alleva, Martijn et al. (2015)',
+    apa: 'Alleva, J. M., Martijn, C., Van Breukelen, G. J. P., Jansen, A., & Karos, K. (2015). Expand Your Horizon: A programme that improves body image and reduces self-objectification by training women to focus on body functionality. <i>Body Image, 15</i>, 81–89.',
+  },
+  FredricksonRoberts1997: {
+    short: 'Fredrickson & Roberts (1997)',
+    apa: 'Fredrickson, B. L., & Roberts, T.-A. (1997). Objectification theory: Toward understanding women’s lived experiences and mental health risks. <i>Psychology of Women Quarterly, 21</i>(2), 173–206. https://doi.org/10.1111/j.1471-6402.1997.tb00108.x',
+  },
+  MoradiHuang2008: {
+    short: 'Moradi & Huang (2008)',
+    apa: 'Moradi, B., & Huang, Y.-P. (2008). Objectification theory and psychology of women: A decade of advances and future directions. <i>Psychology of Women Quarterly, 32</i>(4), 377–398. https://doi.org/10.1111/j.1471-6402.2008.00452.x',
+  },
+  Albertson2015: {
+    short: 'Albertson et al. (2015)',
+    apa: 'Albertson, E. R., Neff, K. D., & Dill-Shackleford, K. E. (2015). Self-compassion and body dissatisfaction in women: A randomized controlled trial of a brief meditation intervention. <i>Mindfulness, 6</i>(3). https://doi.org/10.1007/s12671-014-0277-3',
+  },
+  MyersCrowther2009: {
+    short: 'Myers & Crowther (2009)',
+    apa: 'Myers, T. A., & Crowther, J. H. (2009). Social comparison as a predictor of body dissatisfaction: A meta-analytic review. <i>Journal of Abnormal Psychology, 118</i>, 683–698. https://doi.org/10.1037/a0016763',
+  },
+  Fardouly2015: {
+    short: 'Fardouly et al. (2015)',
+    apa: 'Fardouly, J., Diedrichs, P. C., Vartanian, L. R., & Halliwell, E. (2015). Social comparisons on social media: The impact of Facebook on young women’s body image concerns and mood. <i>Body Image, 13</i>, 38–45. https://doi.org/10.1016/j.bodyim.2014.12.002',
+  },
+  HollandTiggemann2016: {
+    short: 'Holland & Tiggemann (2016)',
+    apa: 'Holland, G., & Tiggemann, M. (2016). A systematic review of the impact of the use of social networking sites on body image and disordered eating outcomes. <i>Body Image, 17</i>, 100–110. https://doi.org/10.1016/j.bodyim.2016.02.008',
+  },
+  McEwen1998: {
+    short: 'McEwen (1998)',
+    apa: 'McEwen, B. S. (1998). Protective and damaging effects of stress mediators. <i>New England Journal of Medicine, 338</i>(3), 171–179. https://doi.org/10.1056/NEJM199801153380307',
+  },
+  SegerstromMiller2004: {
+    short: 'Segerstrom & Miller (2004)',
+    apa: 'Segerstrom, S. C., & Miller, G. E. (2004). Psychological stress and the human immune system: A meta-analytic study of 30 years of inquiry. <i>Psychological Bulletin, 130</i>(4), 601–630. https://doi.org/10.1037/0033-2909.130.4.601',
+  },
+  Craig2002: {
+    short: 'Craig (2002)',
+    apa: 'Craig, A. D. (2002). How do you feel? Interoception: The sense of the physiological condition of the body. <i>Nature Reviews Neuroscience, 3</i>(8), 655–666. https://doi.org/10.1038/nrn894',
+  },
+  Mehling2012: {
+    short: 'Mehling et al. (2012)',
+    apa: 'Mehling, W. E., Price, C., Daubenmier, J. J., Acree, M., Bartmess, E., & Stewart, A. (2012). The Multidimensional Assessment of Interoceptive Awareness (MAIA). <i>PLoS ONE, 7</i>(11), Article e48230. https://doi.org/10.1371/journal.pone.0048230',
+  },
+  PaulusStein2010: {
+    short: 'Paulus & Stein (2010)',
+    apa: 'Paulus, M. P., & Stein, M. B. (2010). Interoception in anxiety and depression. <i>Brain Structure and Function, 214</i>(5–6), 451–463. https://doi.org/10.1007/s00429-010-0258-9',
+  },
+  Jacobson1938: {
+    short: 'Jacobson (1938)',
+    apa: 'Jacobson, E. (1938). <i>Progressive relaxation</i>. University of Chicago Press.',
+  },
+  Manzoni2008: {
+    short: 'Manzoni et al. (2008)',
+    apa: 'Manzoni, G. M., Pagnini, F., Castelnuovo, G., & Molinari, E. (2008). Relaxation training for anxiety: A ten-years systematic review with meta-analysis. <i>BMC Psychiatry, 8</i>, Article 41. https://doi.org/10.1186/1471-244X-8-41',
+  },
+  Aron1997: {
+    short: 'Aron et al. (1997)',
+    apa: 'Aron, A., Melinat, E., Aron, E. N., Vallone, R. D., & Bator, R. J. (1997). The experimental generation of interpersonal closeness: A procedure and some preliminary findings. <i>Personality and Social Psychology Bulletin, 23</i>(4), 363–377. https://doi.org/10.1177/0146167297234003',
+  },
+  Bruk2018: {
+    short: 'Bruk et al. (2018)',
+    apa: 'Bruk, A., Scholl, S. G., & Bless, H. (2018). Beautiful mess effect: Self–other differences in evaluation of showing vulnerability. <i>Journal of Personality and Social Psychology, 115</i>(2), 192–205. https://doi.org/10.1037/pspa0000120',
+  },
+  SanchezKiefer2007: {
+    short: 'Sanchez & Kiefer (2007)',
+    apa: 'Sanchez, D. T., & Kiefer, A. K. (2007). Body concerns in and out of the bedroom: Implications for sexual pleasure and problems. <i>Archives of Sexual Behavior, 36</i>, 808–820. https://doi.org/10.1007/s10508-007-9205-0',
+  },
+  Nummenmaa2014: {
+    short: 'Nummenmaa et al. (2014)',
+    apa: 'Nummenmaa, L., Glerean, E., Hari, R., & Hietanen, J. K. (2014). Bodily maps of emotions. <i>Proceedings of the National Academy of Sciences, 111</i>(2), 646–651. https://doi.org/10.1073/pnas.1321664111',
+  },
 };

@@ -13,9 +13,10 @@ import { book, evidenceLevels, howToUse, theories, blockMap, scales } from '../c
 import * as theme01 from '../content/theme01.mjs';
 import * as theme02 from '../content/theme02.mjs';
 import * as theme03 from '../content/theme03.mjs';
+import * as theme04 from '../content/theme04.mjs';
 
 // 已完成的主題，依序放進手冊
-const parts = [theme01, theme02, theme03];
+const parts = [theme01, theme02, theme03, theme04];
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');

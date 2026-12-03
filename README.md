@@ -8,7 +8,7 @@
 
 ## 目前進度
 
-- v0.3：主題 01「焦慮、恐懼與擔憂」、主題 02「情緒與情緒調節」、主題 03「自尊與自我認同」，共 30 張地圖（74 頁）
+- v0.4：主題 01「焦慮、恐懼與擔憂」、主題 02「情緒與情緒調節」、主題 03「自尊與自我認同」、主題 04「關係與依附」，共 40 張地圖（96 頁）
 - 視覺量尺：A 情緒強度、B 容納之窗、C 情緒詞彙表
 - PDF：`dist/self-awareness-maps.pdf`
 
@@ -18,7 +18,7 @@
 |---|---|
 | `content/catalog.mjs` | 12 大主題、120 個主題的編號總表 |
 | `content/front.mjs` | 封面、使用說明、八個理論取向、證據等級、三個視覺量尺 |
-| `content/theme01.mjs`–`theme03.mjs` | 各主題的 10 張地圖（新主題加一個檔案，再放進 `src/build.mjs` 的 `parts`） |
+| `content/theme01.mjs`–`theme04.mjs` | 各主題的 10 張地圖（新主題加一個檔案，再放進 `src/build.mjs` 的 `parts`） |
 | `content/references.mjs` | 參考文獻（APA 7；每條都已查證，查不到的不收） |
 | `src/build.mjs`, `src/styles.css` | 排版與 PDF 產生 |
 

@@ -353,4 +353,97 @@ export const references = {
     short: 'Neff & Germer (2013)',
     apa: 'Neff, K. D., & Germer, C. K. (2013). A pilot study and randomized controlled trial of the mindful self-compassion program. <i>Journal of Clinical Psychology, 69</i>(1), 28–44. https://doi.org/10.1002/jclp.21923',
   },
+  // ── 主題 04 關係與依附 ──
+  Bartholomew1991: {
+    short: 'Bartholomew & Horowitz (1991)',
+    apa: 'Bartholomew, K., & Horowitz, L. M. (1991). Attachment styles among young adults: A test of a four-category model. <i>Journal of Personality and Social Psychology, 61</i>(2), 226–244. https://doi.org/10.1037/0022-3514.61.2.226',
+  },
+  Brennan1998: {
+    short: 'Brennan et al. (1998)',
+    apa: 'Brennan, K. A., Clark, C. L., & Shaver, P. R. (1998). Self-report measurement of adult romantic attachment: An integrative overview. In J. A. Simpson & W. S. Rholes (Eds.), <i>Attachment theory and close relationships</i> (pp. 46–76). Guilford Press.',
+  },
+  Fraley2002: {
+    short: 'Fraley (2002)',
+    apa: 'Fraley, R. C. (2002). Attachment stability from infancy to adulthood: Meta-analysis and dynamic modeling of developmental mechanisms. <i>Personality and Social Psychology Review, 6</i>(2), 123–151. https://doi.org/10.1207/S15327957PSPR0602_03',
+  },
+  MikulincerShaver2003: {
+    short: 'Mikulincer & Shaver (2003)',
+    apa: 'Mikulincer, M., & Shaver, P. R. (2003). The attachment behavioral system in adulthood: Activation, psychodynamics, and interpersonal processes. In M. P. Zanna (Ed.), <i>Advances in experimental social psychology</i> (Vol. 35, pp. 53–152). Academic Press.',
+  },
+  Feeney2007: {
+    short: 'Feeney (2007)',
+    apa: 'Feeney, B. C. (2007). The dependency paradox in close relationships: Accepting dependence promotes independence. <i>Journal of Personality and Social Psychology, 92</i>(2), 268–285. https://doi.org/10.1037/0022-3514.92.2.268',
+  },
+  Bornstein1992: {
+    short: 'Bornstein (1992)',
+    apa: 'Bornstein, R. F. (1992). The dependent personality: Developmental, social, and clinical perspectives. <i>Psychological Bulletin, 112</i>(1), 3–23. https://doi.org/10.1037/0033-2909.112.1.3',
+  },
+  DearRoberts2005: {
+    short: 'Dear & Roberts (2005)',
+    apa: 'Dear, G. E., & Roberts, C. M. (2005). Validation of the Holyoake Codependency Index. <i>The Journal of Psychology, 139</i>(4), 293–314. https://doi.org/10.3200/JRLP.139.4.293-314',
+  },
+  HelgesonFritz1998: {
+    short: 'Helgeson & Fritz (1998)',
+    apa: 'Helgeson, V. S., & Fritz, H. L. (1998). A theory of unmitigated communion. <i>Personality and Social Psychology Review, 2</i>(3), 173–183. https://doi.org/10.1207/s15327957pspr0203_2',
+  },
+  DowneyFeldman1996: {
+    short: 'Downey & Feldman (1996)',
+    apa: 'Downey, G., & Feldman, S. I. (1996). Implications of rejection sensitivity for intimate relationships. <i>Journal of Personality and Social Psychology, 70</i>(6), 1327–1343. https://doi.org/10.1037/0022-3514.70.6.1327',
+  },
+  Downey1998: {
+    short: 'Downey et al. (1998)',
+    apa: 'Downey, G., Freitas, A. L., Michaelis, B., & Khouri, H. (1998). The self-fulfilling prophecy in close relationships: Rejection sensitivity and rejection by romantic partners. <i>Journal of Personality and Social Psychology, 75</i>(2), 545–560.',
+  },
+  Gao2017: {
+    short: 'Gao et al. (2017)',
+    apa: 'Gao, S., Assink, M., Cipriani, A., & Lin, K. (2017). Associations between rejection sensitivity and mental health outcomes: A meta-analytic review. <i>Clinical Psychology Review, 57</i>, 59–74. https://doi.org/10.1016/j.cpr.2017.08.007',
+  },
+  PfeifferWong1989: {
+    short: 'Pfeiffer & Wong (1989)',
+    apa: 'Pfeiffer, S. M., & Wong, P. T. P. (1989). Multidimensional jealousy. <i>Journal of Social and Personal Relationships, 6</i>(2), 181–196. https://doi.org/10.1177/026540758900600203',
+  },
+  Guerrero1998: {
+    short: 'Guerrero (1998)',
+    apa: 'Guerrero, L. K. (1998). Attachment-style differences in the experience and expression of romantic jealousy. <i>Personal Relationships, 5</i>, 273–291. https://doi.org/10.1111/j.1475-6811.1998.tb00172.x',
+  },
+  Muise2009: {
+    short: 'Muise et al. (2009)',
+    apa: 'Muise, A., Christofides, E., & Desmarais, S. (2009). More information than you ever wanted: Does Facebook bring out the green-eyed monster of jealousy? <i>CyberPsychology & Behavior, 12</i>(4), 441–444. https://doi.org/10.1089/cpb.2008.0263',
+  },
+  Rempel1985: {
+    short: 'Rempel et al. (1985)',
+    apa: 'Rempel, J. K., Holmes, J. G., & Zanna, M. P. (1985). Trust in close relationships. <i>Journal of Personality and Social Psychology, 49</i>, 95–112.',
+  },
+  Murray2006: {
+    short: 'Murray et al. (2006)',
+    apa: 'Murray, S. L., Holmes, J. G., & Collins, N. L. (2006). Optimizing assurance: The risk regulation system in relationships. <i>Psychological Bulletin, 132</i>(5), 641–666. https://doi.org/10.1037/0033-2909.132.5.641',
+  },
+  Simpson2007: {
+    short: 'Simpson (2007)',
+    apa: 'Simpson, J. A. (2007). Psychological foundations of trust. <i>Current Directions in Psychological Science, 16</i>(5), 264–268. https://doi.org/10.1111/j.1467-8721.2007.00517.x',
+  },
+  AndersenChen2002: {
+    short: 'Andersen & Chen (2002)',
+    apa: 'Andersen, S. M., & Chen, S. (2002). The relational self: An interpersonal social-cognitive theory. <i>Psychological Review, 109</i>(4), 619–645. https://doi.org/10.1037/0033-295X.109.4.619',
+  },
+  Brumbaugh2006: {
+    short: 'Brumbaugh & Fraley (2006)',
+    apa: 'Brumbaugh, C. C., & Fraley, R. C. (2006). Transference and attachment: How do attachment patterns get carried forward from one relationship to the next? <i>Personality and Social Psychology Bulletin, 32</i>, 552–560. https://doi.org/10.1177/0146167205282740',
+  },
+  FraleyShaver1997: {
+    short: 'Fraley & Shaver (1997)',
+    apa: 'Fraley, R. C., & Shaver, P. R. (1997). Adult attachment and the suppression of unwanted thoughts. <i>Journal of Personality and Social Psychology, 73</i>(5), 1080–1091. https://doi.org/10.1037/0022-3514.73.5.1080',
+  },
+  Christensen1990: {
+    short: 'Christensen & Heavey (1990)',
+    apa: 'Christensen, A., & Heavey, C. L. (1990). Gender and social structure in the demand/withdraw pattern of marital conflict. <i>Journal of Personality and Social Psychology, 59</i>, 73–81.',
+  },
+  Descutner1991: {
+    short: 'Descutner & Thelen (1991)',
+    apa: 'Descutner, C. J., & Thelen, M. H. (1991). Development and validation of a Fear-of-Intimacy Scale. <i>Psychological Assessment, 3</i>(2), 218–225. https://doi.org/10.1037/1040-3590.3.2.218',
+  },
+  Laurenceau1998: {
+    short: 'Laurenceau et al. (1998)',
+    apa: 'Laurenceau, J.-P., Barrett, L. F., & Pietromonaco, P. R. (1998). Intimacy as an interpersonal process: The importance of self-disclosure, partner disclosure, and perceived partner responsiveness in interpersonal exchanges. <i>Journal of Personality and Social Psychology, 74</i>(5), 1238–1251. https://doi.org/10.1037/0022-3514.74.5.1238',
+  },
 };

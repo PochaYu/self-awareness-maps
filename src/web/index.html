@@ -1,4 +1,5 @@
-<title>心的地圖</title>
+<title>心之書</title>
+<meta name="color-scheme" content="light only">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,25 +19,13 @@
   --ev-c: #9a9da8;
   --calm: #5a9e8f;
   --hot: #bd4f3a;
-  --lift: #000000;
-  --lift-amt: 0%;
   --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
   --sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
   --latin: 'Iowan Old Style', Georgia, 'Times New Roman', serif;
   --bar-h: 56px;
+  color-scheme: light only;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #16171c; --fg: #e4e5ea; --muted: #a2a5b0; --faint: #747785; --line: #2b2d35; --field: #202128;
-    --brand: #a9b0ea; --ev-a: #5fae80; --ev-b: #d1a043; --ev-c: #8a8d99; --calm: #6cb5a5; --hot: #dc7460;
-    --lift: #ffffff; --lift-amt: 45%; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #16171c; --fg: #e4e5ea; --muted: #a2a5b0; --faint: #747785; --line: #2b2d35; --field: #202128;
-  --brand: #a9b0ea; --ev-a: #5fae80; --ev-b: #d1a043; --ev-c: #8a8d99; --calm: #6cb5a5; --hot: #dc7460;
-  --lift: #ffffff; --lift-amt: 45%; color-scheme: dark;
-}
+/* 只有淺色版面：深色模式不好閱讀，所以不跟著系統或外框切換 */
 
 * { box-sizing: border-box; }
 html { scroll-padding-top: calc(var(--bar-h) + 12px); }
@@ -52,8 +41,8 @@ p { margin: 0; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 3px; }
 
-/* 主題色：深色模式往白色調亮，維持對比 */
-.themed { --tc-ink: color-mix(in oklab, var(--tc), var(--lift) var(--lift-amt)); }
+/* 主題色 */
+.themed { --tc-ink: var(--tc); }
 .ink { color: var(--tc-ink, var(--brand)); }
 
 /* ---------- 頂列 ---------- */
@@ -327,7 +316,7 @@ td:last-child { color: var(--muted); }
 </style>
 
 <header class="bar"><div class="bar-in">
-  <a class="brand" href="#"><b>心的地圖</b><span>自我覺察手冊</span></a>
+  <a class="brand" href="#"><b>心之書</b><span>自我覺察手冊</span></a>
   <button class="menu-btn" id="menu-btn" type="button" aria-controls="nav" aria-expanded="false"><span aria-hidden="true"></span>目錄</button>
 </div></header>
 <div class="backdrop" id="backdrop"></div>

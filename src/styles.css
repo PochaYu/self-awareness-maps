@@ -216,11 +216,11 @@ table.log td { border-bottom: 0.3mm solid var(--line); height: 8.4mm; }
 .vocab-steps div { background: var(--c-soft); border-radius: 2.4mm; padding: 2mm 3mm; font-size: 8.6pt; display: flex; gap: 2mm; align-items: flex-start; }
 .vocab-steps b { width: 5mm; height: 5mm; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; flex: none; font-size: 8pt; }
 .fams { display: grid; grid-template-columns: 1fr 1fr; gap: 3.6mm; }
-.fam { border: 0.3mm solid var(--line); border-left: 1.6mm solid var(--f); border-radius: 2.4mm; padding: 3.6mm 3.4mm 4mm 3.8mm; }
+.fam { border: 0.3mm solid var(--line); border-left: 1.6mm solid var(--f); border-radius: 2.4mm; padding: 3.6mm 3mm 4mm 3.4mm; }
 .fam-name { display: flex; align-items: baseline; font-family: var(--serif); font-weight: 700; color: var(--f); font-size: 12pt; margin-bottom: 2.4mm; }
 .fam-name small { margin-left: auto; font-family: var(--sans); font-weight: 400; font-size: 7.4pt; color: var(--faint); letter-spacing: .08em; }
-.words { display: flex; flex-wrap: wrap; gap: 3mm 1.5mm; }
-.words span { border: 0.3mm solid var(--line); border-radius: 3mm; padding: 0.8mm 2.1mm; font-size: 9.6pt; color: color-mix(in oklab, var(--f) var(--k, 0%), var(--muted)); }
+.words { display: flex; flex-wrap: wrap; gap: 3mm 1.4mm; }
+.words span { border: 0.3mm solid var(--line); border-radius: 3mm; padding: 0.8mm 1.9mm; font-size: 9.6pt; color: color-mix(in oklab, var(--f) var(--k, 0%), var(--muted)); }
 .words .w2 { font-weight: 500; } .words .w3 { font-weight: 700; border-color: color-mix(in oklab, var(--f) 35%, var(--line)); }
 
 /* ---------- 目錄與頁內連結 ---------- */

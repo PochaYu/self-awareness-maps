@@ -4,7 +4,8 @@
   "type": "module",
   "description": "自我覺察用的心理主題地圖，產生可列印 PDF",
   "scripts": {
-    "build": "node src/build.mjs"
+    "build": "node src/build.mjs",
+    "build:web": "node src/build-web.mjs"
   },
   "dependencies": {
     "@fontsource/noto-sans-tc": "^5.1.0",

@@ -5,50 +5,59 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
 <style>
-/* 版面：書本的閱讀版──單欄文字、細線分隔、大量留白，少用框和色塊；主題色只出現在編號和細線上。 */
+/* 版面：淺灰底上排白色模組卡片，一個段落一張卡；卡內用主題色淡底分區。標籤加深、字級放大，方便掃讀。 */
 :root {
-  --bg: #fafafb;
-  --fg: #23252d;
-  --muted: #666975;
-  --faint: #9b9da7;
-  --line: #e6e6ea;
-  --field: #f0f0f3;
+  --bg: #f1f2f6;
+  --surface: #ffffff;
+  --soft: #f3f4f8;
+  --fg: #1f2129;
+  --muted: #545766;
+  --faint: #858896;
+  --line: #e0e2e9;
+  --field: #e7e9ef;
   --brand: #4a55a2;
   --ev-a: #3f8a5c;
   --ev-b: #b8841f;
   --ev-c: #9a9da8;
   --calm: #5a9e8f;
   --hot: #bd4f3a;
+  --radius: 16px;
+  --pad: 28px;
   --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
   --sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
   --latin: 'Iowan Old Style', Georgia, 'Times New Roman', serif;
   --bar-h: 56px;
   color-scheme: light only;
 }
+@media (max-width: 680px) { :root { --radius: 14px; --pad: 18px; } }
 /* 只有淺色版面：深色模式不好閱讀，所以不跟著系統或外框切換 */
 
 * { box-sizing: border-box; }
 html { scroll-padding-top: calc(var(--bar-h) + 12px); }
 body {
   margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans);
-  font-size: 17px; line-height: 1.9; letter-spacing: .01em; -webkit-text-size-adjust: 100%;
+  font-size: 17px; line-height: 1.85; letter-spacing: .01em; -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
 }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3 { text-wrap: balance; margin: 0; font-weight: 600; line-height: 1.35; }
 p { margin: 0; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 3px; }
 
-/* 主題色 */
-.themed { --tc-ink: var(--tc); }
+/* 主題色：文字用加深的主題色，淡底和細線從主題色混出來 */
+.themed {
+  --tc-ink: color-mix(in oklab, var(--tc) 86%, #000);
+  --tc-soft: color-mix(in oklab, var(--tc) 7%, var(--surface));
+  --tc-line: color-mix(in oklab, var(--tc) 24%, var(--surface));
+}
 .ink { color: var(--tc-ink, var(--brand)); }
 
 /* ---------- 頂列 ---------- */
 .bar {
   position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; height: var(--bar-h);
-  background: color-mix(in oklab, var(--bg) 92%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  background: color-mix(in oklab, var(--surface) 90%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
 .bar-in {
@@ -83,7 +92,7 @@ main { min-width: 0; max-width: 680px; padding-block: 56px 80px; }
   .menu-btn { display: inline-block; }
   .nav {
     position: fixed; z-index: 40; top: 0; left: 0; bottom: 0; height: auto; width: min(320px, 86vw); scrollbar-width: thin;
-    background: var(--bg); border-right: 1px solid var(--line);
+    background: var(--surface); border-right: 1px solid var(--line);
     padding: calc(env(safe-area-inset-top, 0px) + 20px) 20px calc(env(safe-area-inset-bottom, 0px) + 28px) max(20px, env(safe-area-inset-left, 0px));
     transform: translateX(-105%); transition: transform .22s ease; visibility: hidden;
   }
@@ -98,7 +107,7 @@ main { min-width: 0; max-width: 680px; padding-block: 56px 80px; }
   border: 0; border-radius: 8px; padding: 8px 12px; margin-bottom: 24px;
 }
 .search input::placeholder { color: var(--faint); }
-.nav-label { font-size: 11.5px; letter-spacing: .2em; color: var(--faint); margin: 0 0 8px; }
+.nav-label { font-size: 12.5px; font-weight: 700; letter-spacing: .16em; color: var(--muted); margin: 0 0 8px; }
 .nav-group { display: flex; flex-direction: column; margin-bottom: 26px; }
 .nav a { display: flex; gap: 10px; align-items: baseline; padding: 4px 0 4px 12px; color: var(--muted); border-left: 1.5px solid transparent; }
 .nav a:hover { color: var(--fg); }
@@ -111,191 +120,243 @@ main { min-width: 0; max-width: 680px; padding-block: 56px 80px; }
 .nav-empty { color: var(--muted); padding-left: 12px; }
 .nav-hit small { color: var(--faint); display: block; font-size: 12px; }
 
-/* ---------- 共用 ---------- */
-.eyebrow { font-size: 12.5px; letter-spacing: .22em; color: var(--tc-ink, var(--brand)); text-transform: uppercase; }
-.page-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 48px; }
+/* ---------- 共用：模組 ---------- */
+.eyebrow { font-size: 13px; font-weight: 500; letter-spacing: .18em; color: var(--tc-ink, var(--brand)); text-transform: uppercase; }
+.page-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
 .page-head h1 { font-family: var(--serif); font-size: clamp(30px, 6vw, 40px); letter-spacing: .04em; }
 .page-head .en { font-family: var(--latin); font-style: italic; color: var(--faint); font-size: 16px; letter-spacing: 0; }
 .page-head .lead { color: var(--muted); }
-.s { margin-top: 56px; }
-main section > h2 {
-  display: flex; align-items: baseline; gap: 12px; font-family: var(--sans); font-size: 15px; font-weight: 700;
-  letter-spacing: .12em; padding-top: 18px; border-top: 1px solid var(--line); margin-bottom: 22px;
+.mods { display: flex; flex-direction: column; gap: 16px; }
+.mod { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--pad); }
+.mh { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; font-size: 17px; font-weight: 700; letter-spacing: .06em; line-height: 1.45; }
+.mh .n {
+  flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--tc, var(--brand)); color: #fff; font-family: var(--serif); font-size: 15px; font-weight: 600; letter-spacing: 0;
 }
-main section > h2 .n { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--tc-ink, var(--brand)); letter-spacing: 0; line-height: 1; }
-.label { font-size: 12.5px; letter-spacing: .16em; color: var(--faint); }
+.group-h { margin: 44px 0 14px; font-size: 14px; font-weight: 700; letter-spacing: .14em; color: var(--muted); }
+.label { font-size: 13.5px; font-weight: 700; letter-spacing: .08em; line-height: 1.5; color: var(--tc-ink, var(--muted)); }
+.tint { min-width: 0; background: var(--tc-soft, var(--soft)); border-radius: 12px; padding: 16px 18px; }
+.tint > .label, .meta2 .label, .needs > .label { display: block; margin-bottom: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; padding: 4px 14px; border-radius: 999px; line-height: 1.6; font-weight: 500;
+  background: var(--tc-soft, var(--soft)); border: 1px solid var(--tc-line, var(--line));
+}
+a.chip:hover { border-color: var(--tc, var(--brand)); color: var(--tc-ink, var(--brand)); }
 .ev { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; color: var(--muted); white-space: nowrap; letter-spacing: .04em; }
-.ev::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ev); }
+.ev::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ev); }
 .ev.A { --ev: var(--ev-a); } .ev.B { --ev: var(--ev-b); } .ev.C { --ev: var(--ev-c); }
-.list > li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.rows > li { padding: 13px 0; border-top: 1px solid var(--line); }
+.rows > li:first-child { padding-top: 0; border-top: 0; }
+.rows > li:last-child { padding-bottom: 0; }
+.dash { display: flex; flex-direction: column; gap: 8px; }
 .dash > li { position: relative; padding-left: 22px; }
-.dash > li::before { content: ""; position: absolute; left: 0; top: .95em; width: 10px; height: 1.5px; background: var(--tc-ink, var(--brand)); }
-.refs { font-size: 13.5px; color: var(--faint); line-height: 1.7; }
+.dash > li::before { content: ""; position: absolute; left: 0; top: .9em; width: 10px; height: 2px; border-radius: 1px; background: var(--tc, var(--brand)); }
+.refs { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+.note { margin-top: 24px; font-size: 13.5px; color: var(--muted); line-height: 1.75; }
 .muted { color: var(--muted); }
 .table-wrap { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 15px; line-height: 1.7; }
+table { border-collapse: collapse; width: 100%; min-width: 540px; font-size: 15px; line-height: 1.7; }
 th, td { text-align: left; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { font-size: 12.5px; font-weight: 400; letter-spacing: .16em; color: var(--faint); }
+th { font-size: 13.5px; font-weight: 700; letter-spacing: .08em; color: var(--muted); }
 td:first-child { font-weight: 500; white-space: nowrap; }
 td:last-child { color: var(--muted); }
+tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
 .foot {
-  margin-top: 96px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--faint); line-height: 1.8;
+  margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); line-height: 1.8;
   display: flex; flex-direction: column; gap: 6px;
 }
-.foot a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+.foot a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in oklab, var(--fg) 30%, transparent); }
 .error { color: var(--hot); }
+@media (max-width: 680px) { .tint { padding: 14px 16px; } }
 
 /* ---------- 首頁 ---------- */
-.hero { position: relative; padding-block: 24px 40px; overflow-x: clip; }
-.hero svg { position: absolute; right: -40px; top: -40px; width: 360px; max-width: none; height: auto; pointer-events: none; opacity: .55; }
+.hero { position: relative; padding-block: 8px 4px; overflow-x: clip; }
+.hero svg { position: absolute; right: -40px; top: -48px; width: 360px; max-width: none; height: auto; pointer-events: none; opacity: .55; }
 .hero-in { position: relative; display: flex; flex-direction: column; gap: 14px; }
 .hero h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(48px, 12vw, 72px); line-height: 1.1; letter-spacing: .08em; margin-top: 8px; }
 .hero .sub { font-family: var(--serif); font-weight: 500; font-size: 20px; color: var(--muted); letter-spacing: .2em; }
-.hero .desc { max-width: 25em; color: var(--muted); margin-top: 20px; }
-.hero .meta { font-size: 13px; color: var(--faint); letter-spacing: .08em; }
-.resume { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; margin-top: 8px; padding: 14px 0; border-block: 1px solid var(--line); }
-.resume a { font-weight: 500; }
-.resume a:hover { color: var(--tc-ink); }
-.quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; }
-.quick a { display: flex; flex-direction: column; padding: 12px 0; border-bottom: 1px solid var(--line); line-height: 1.5; }
-.quick a:hover b { color: var(--brand); }
-.quick b { font-weight: 500; }
-.quick small { color: var(--faint); font-size: 12.5px; }
-.tindex > li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 8px; padding: 26px 0 24px; border-bottom: 1px solid var(--line); }
-.tindex .tn { font-family: var(--serif); font-size: 26px; font-weight: 600; color: var(--tc-ink); line-height: 1.1; font-variant-numeric: tabular-nums; }
-.tindex .tt { font-family: var(--serif); font-size: 20px; font-weight: 600; letter-spacing: .04em; line-height: 1.3; }
-.tindex .tt:hover { color: var(--tc-ink); }
-.tindex ol { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin-top: 10px; font-size: 14.5px; line-height: 1.55; }
-.tindex ol a { display: flex; gap: 10px; padding: 4px 0; color: var(--muted); min-width: 0; }
-.tindex ol a:hover { color: var(--fg); }
-.tindex .no { flex: none; color: var(--faint); font-variant-numeric: tabular-nums; font-size: 12.5px; padding-top: 2px; }
+.hero .desc { max-width: 25em; color: var(--muted); margin-top: 16px; }
+.hero .meta { font-size: 13px; color: var(--muted); letter-spacing: .08em; }
+.resume { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; margin-top: 32px; padding-block: 16px; }
+.resume .rt { font-weight: 700; }
+.resume .go { margin-left: auto; font-size: 14px; color: var(--tc-ink); }
+.resume:hover { border-color: var(--tc); }
+.quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.quick a {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 16px 18px; line-height: 1.5;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+}
+.quick a:hover { border-color: var(--brand); }
+.quick b { font-weight: 700; }
+.quick small { color: var(--muted); font-size: 13px; }
+.tgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tcard { display: flex; flex-direction: column; gap: 14px; }
+.tcard .th { display: flex; align-items: baseline; gap: 12px; }
+.tcard .tn { font-family: var(--serif); font-size: 22px; font-weight: 600; line-height: 1.2; color: var(--tc-ink); font-variant-numeric: tabular-nums; }
+.tcard .tt { font-family: var(--serif); font-size: 19px; font-weight: 600; line-height: 1.35; letter-spacing: .04em; }
+.tcard .tt:hover { color: var(--tc-ink); }
+.tcard .chips { gap: 6px; }
+.tcard .chip { padding: 2px 11px; font-size: 14px; font-weight: 400; }
 @media (max-width: 680px) {
-  .quick { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 20px; }
-  .tindex > li { grid-template-columns: 40px minmax(0, 1fr); }
-  .tindex .tn { font-size: 22px; }
-  .tindex ol { grid-template-columns: minmax(0, 1fr); }
+  .quick { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tgrid { grid-template-columns: minmax(0, 1fr); }
   .hero svg { width: 260px; right: -80px; top: -30px; opacity: .4; }
 }
 
 /* ---------- 主題頁 ---------- */
-.theme-head { border-left: 2px solid var(--tc-ink); padding-left: 22px; }
-.maplist > li > a { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 2px 12px; align-items: baseline; padding: 18px 0; }
-.maplist .no { font-family: var(--serif); font-size: 18px; color: var(--tc-ink); font-variant-numeric: tabular-nums; }
-.maplist b { font-weight: 500; font-size: 18px; }
-.maplist a:hover b { color: var(--tc-ink); }
+.theme-head { display: flex; flex-direction: column; gap: 10px; background: var(--tc-soft); border-color: var(--tc-line); }
+.theme-head h1 { font-family: var(--serif); font-size: clamp(28px, 6vw, 38px); letter-spacing: .04em; }
+.maplist { display: flex; flex-direction: column; gap: 10px; }
+.maplist a {
+  display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline;
+  padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+}
+.maplist a:hover { border-color: var(--tc); }
+.maplist .no { font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--tc-ink); font-variant-numeric: tabular-nums; }
+.maplist b { font-size: 17.5px; font-weight: 700; }
 .maplist .tag { grid-column: 2 / 4; color: var(--muted); font-size: 15px; line-height: 1.7; }
-.maplist > li { padding: 0; }
+@media (max-width: 680px) {
+  .maplist a { grid-template-columns: 40px minmax(0, 1fr); padding: 14px 16px; }
+  .maplist .ev, .maplist .tag { grid-column: 2; }
+}
 
 /* ---------- 地圖頁 ---------- */
-.map-head { display: flex; flex-direction: column; gap: 6px; }
-.crumbs { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; letter-spacing: .14em; color: var(--tc-ink); }
+.map-head { background: var(--tc-soft); border-color: var(--tc-line); }
+.crumbs { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; font-size: 13.5px; font-weight: 500; letter-spacing: .1em; color: var(--tc-ink); }
 .crumbs a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.map-head h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(34px, 8vw, 48px); letter-spacing: .06em; margin-top: 14px; }
-.map-head .en { font-family: var(--latin); font-style: italic; color: var(--faint); font-size: 16px; letter-spacing: 0; }
-.map-head .tagline { font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.7; margin-top: 22px; padding-left: 20px; border-left: 2px solid var(--tc-ink); }
-.points { margin-top: 22px; display: flex; flex-direction: column; gap: 6px; }
-.points li { font-weight: 500; }
-.signs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-.signs h3 { font-size: 12.5px; font-weight: 400; letter-spacing: .2em; color: var(--faint); margin-bottom: 6px; }
-.signs li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 15.5px; line-height: 1.6; }
-.trigger { display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; margin-bottom: 22px; }
-.trigger b { font-weight: 500; }
+.map-head h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(32px, 7.5vw, 44px); line-height: 1.3; letter-spacing: .05em; margin-top: 14px; }
+.map-head .en { font-family: var(--latin); font-style: italic; color: var(--muted); font-size: 16px; letter-spacing: 0; }
+.map-head .tagline { font-family: var(--serif); font-weight: 500; font-size: 19px; line-height: 1.75; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--tc-line); }
+.keypoints { margin-top: 18px; }
+.points { display: flex; flex-direction: column; gap: 6px; }
+.points li { position: relative; padding-left: 20px; font-weight: 500; line-height: 1.65; }
+.points li::before { content: ""; position: absolute; left: 1px; top: .64em; width: 8px; height: 8px; border-radius: 50%; background: var(--tc); }
+.signs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.signs li { padding: 8px 0; border-top: 1px solid var(--tc-line); font-size: 16px; line-height: 1.6; }
+.signs li:first-child { padding-top: 2px; border-top: 0; }
+.signs li:last-child { padding-bottom: 0; }
+.trigger { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 22px; }
+.trigger .chip { border-radius: 10px; }
 .loop { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "a b" "d c"; gap: 28px 40px; counter-reset: step; }
 .loop li {
-  position: relative; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-height: 72px;
-  display: flex; gap: 12px; align-items: baseline; line-height: 1.55; font-size: 15.5px;
+  position: relative; display: flex; gap: 12px; align-items: baseline; min-height: 72px; padding: 14px 16px;
+  border: 1px solid var(--tc-line); border-radius: 12px; line-height: 1.55; font-size: 15.5px;
 }
 .loop li::before { counter-increment: step; content: counter(step); flex: none; font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--tc-ink); line-height: 1; }
-.loop li::after { position: absolute; color: var(--faint); font-size: 16px; line-height: 1; }
+.loop li::after { position: absolute; color: var(--muted); font-size: 16px; line-height: 1; }
 .loop li:nth-child(1) { grid-area: a; } .loop li:nth-child(1)::after { content: "→"; right: -28px; top: 50%; transform: translateY(-50%); }
 .loop li:nth-child(2) { grid-area: b; } .loop li:nth-child(2)::after { content: "↓"; bottom: -24px; left: 50%; transform: translateX(-50%); }
 .loop li:nth-child(3) { grid-area: c; } .loop li:nth-child(3)::after { content: "←"; left: -28px; top: 50%; transform: translateY(-50%); }
 .loop li:nth-child(4) { grid-area: d; } .loop li:nth-child(4)::after { content: "↑"; top: -24px; left: 50%; transform: translateX(-50%); }
-.why { margin-top: 26px; color: var(--muted); }
-.why b { color: var(--fg); font-weight: 700; margin-right: 8px; }
-.example { margin: 40px 0 0; padding: 4px 0 4px 22px; border-left: 2px solid var(--line); }
-.example figcaption { margin-bottom: 6px; }
-.example p { color: var(--muted); }
-.qs li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; }
-.qs .q { font-family: var(--latin); font-style: italic; color: var(--tc-ink); font-size: 15px; padding-top: 2px; }
-.needs { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; margin-bottom: 30px; }
-.needs b { font-weight: 500; }
-.beliefs { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); gap: 12px; align-items: start; }
-.beliefs p { font-family: var(--serif); font-weight: 500; font-size: 18px; line-height: 1.75; margin-top: 6px; }
+.why { margin-top: 24px; }
+.example { margin: 12px 0 0; padding: 16px 18px; border-radius: 12px; background: var(--soft); }
+.example .label { display: block; margin-bottom: 6px; color: var(--muted); }
+.qs li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; line-height: 1.75; }
+.qs .q {
+  display: grid; place-items: center; height: 28px; margin-top: 1px; border-radius: 8px;
+  background: var(--tc-soft); color: var(--tc-ink); font-size: 13.5px; font-weight: 700; letter-spacing: .04em;
+}
+.needs { margin-bottom: 18px; }
+.beliefs { display: grid; grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr); gap: 10px; align-items: stretch; }
+.beliefs .core { background: var(--soft); }
+.beliefs .core .label { color: var(--muted); }
+.beliefs .alt { box-shadow: inset 0 0 0 1px var(--tc-line); }
+.beliefs p { font-family: var(--serif); font-weight: 500; font-size: 18px; line-height: 1.75; }
 .beliefs .core p { color: var(--muted); }
-.beliefs .alt { border-left: 2px solid var(--tc-ink); padding-left: 18px; }
-.beliefs .arrow { color: var(--faint); text-align: center; padding-top: 34px; }
+.beliefs .arrow {
+  align-self: center; justify-self: center; display: grid; place-items: center; width: 32px; height: 32px;
+  border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 15px; line-height: 1;
+}
 .steps li { display: grid; grid-template-columns: 30px minmax(0, 1fr); line-height: 1.7; }
-.steps li::before { content: ""; width: 12px; height: 12px; margin-top: .55em; border: 1.5px solid var(--tc-ink, var(--brand)); border-radius: 3px; }
-.meta2 { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 40px; }
-.meta2 .label { display: block; margin-bottom: 10px; }
+.steps li::before { content: ""; width: 14px; height: 14px; margin-top: .45em; border: 1.5px solid var(--tc); border-radius: 4px; }
+.meta2 { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 28px; }
 .evidence p { font-size: 15px; line-height: 1.8; color: var(--muted); margin: 8px 0; }
 .related a { display: flex; gap: 12px; align-items: baseline; padding: 5px 0; }
 .related a:hover span:last-child { color: var(--tc-ink); }
-.related .no { font-family: var(--serif); font-size: 14px; color: var(--rc, var(--tc-ink)); font-variant-numeric: tabular-nums; }
+.related .no { font-family: var(--serif); font-size: 14px; font-weight: 600; color: var(--rc, var(--tc-ink)); font-variant-numeric: tabular-nums; }
 .closing {
-  margin: 88px 0 0; text-align: center; font-family: var(--serif); font-weight: 500; font-size: clamp(20px, 4.6vw, 24px);
+  margin: 32px 0 16px; text-align: center; font-family: var(--serif); font-weight: 500; font-size: clamp(20px, 4.6vw, 24px);
   line-height: 1.8; letter-spacing: .06em; text-wrap: balance;
 }
-.closing::before { content: ""; display: block; width: 28px; height: 2px; margin: 0 auto 26px; background: var(--tc-ink); }
-.pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 88px; border-top: 1px solid var(--line); }
-.pager a { display: flex; flex-direction: column; padding-top: 16px; line-height: 1.5; min-width: 0; }
-.pager a:hover span { color: var(--tc-ink); }
-.pager small { color: var(--faint); font-size: 12.5px; letter-spacing: .1em; margin-bottom: 4px; }
-.pager .next { text-align: right; grid-column: 2; }
+.closing::before { content: ""; display: block; width: 28px; height: 2px; margin: 0 auto 22px; background: var(--tc); }
+.pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pager a {
+  display: flex; flex-direction: column; min-width: 0; padding: 14px 18px; line-height: 1.5;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+}
+.pager a:hover { border-color: var(--tc); }
+.pager small { margin-bottom: 2px; font-size: 13px; letter-spacing: .06em; color: var(--muted); }
+.pager span { font-weight: 700; }
+.pager .next { grid-column: 2; text-align: right; }
 @media (max-width: 680px) {
-  .signs { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-  .beliefs { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .beliefs .arrow { text-align: left; padding: 0 0 0 4px; transform: rotate(90deg); width: 20px; }
-  .meta2 { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .signs { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .beliefs { grid-template-columns: minmax(0, 1fr); }
+  .beliefs .arrow { transform: rotate(90deg); }
+  .meta2 { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .loop { gap: 26px 30px; }
   .loop li { padding: 12px; font-size: 15px; gap: 10px; }
   .loop li:nth-child(1)::after { right: -23px; } .loop li:nth-child(3)::after { left: -23px; }
+  .qs li { grid-template-columns: 40px minmax(0, 1fr); gap: 10px; }
 }
 
 /* ---------- 使用說明、理論、量尺 ---------- */
-.howto { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 36px; counter-reset: s; }
-.howto li { display: grid; grid-template-columns: 30px minmax(0, 1fr); padding: 14px 0; border-bottom: 1px solid var(--line); line-height: 1.7; }
-.howto li::before { counter-increment: s; content: counter(s); font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--brand); }
-.howto b { display: block; font-weight: 500; }
+.howto { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; counter-reset: s; }
+.howto li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 4px; padding: 14px 16px; border-radius: 12px; background: var(--soft); line-height: 1.65; }
+.howto li::before { counter-increment: s; content: counter(s); font-family: var(--serif); font-size: 19px; font-weight: 600; line-height: 1.4; color: var(--brand); }
+.howto b { display: block; font-weight: 700; }
 .howto span { color: var(--muted); font-size: 15px; }
-.levels li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.howto.one { grid-template-columns: minmax(0, 1fr); }
+.howto.one span { color: var(--fg); font-size: 16px; }
+.levels li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; align-items: baseline; }
 .levels li span:last-child { color: var(--muted); font-size: 15.5px; }
-.help { margin-top: 56px; border: 1px solid color-mix(in oklab, var(--hot) 45%, var(--line)); border-radius: 12px; padding: 22px 24px; }
-.help > h2 { display: block; border: 0; padding-top: 0; font-family: var(--serif); font-weight: 600; color: var(--hot); font-size: 19px; margin-bottom: 12px; letter-spacing: .06em; }
+.help { border-color: color-mix(in oklab, var(--hot) 40%, var(--line)); }
+.help .mh { font-family: var(--serif); font-size: 19px; font-weight: 600; color: var(--hot); }
 .help .dash > li::before { background: var(--hot); }
 .hotlines { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
 .hotlines div { display: flex; flex-direction: column; line-height: 1.4; }
 .hotlines b { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--hot); font-variant-numeric: tabular-nums; user-select: all; }
-.hotlines span { font-size: 12.5px; color: var(--muted); }
-.theories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
-.theory { padding: 22px 0; border-top: 1px solid var(--line); }
+.hotlines span { font-size: 13px; color: var(--muted); }
+.theories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.theory { display: flex; flex-direction: column; }
 .theory h3 { font-family: var(--serif); font-size: 19px; letter-spacing: .04em; }
-.theory .en { font-family: var(--latin); font-style: italic; font-size: 14px; color: var(--faint); }
-.theory .people { font-size: 13.5px; color: var(--muted); margin: 4px 0 10px; }
+.theory .en { font-family: var(--latin); font-style: italic; font-size: 14px; color: var(--muted); }
+.theory .people { margin: 4px 0 10px; font-size: 13.5px; color: var(--muted); }
 .theory p { font-size: 15.5px; line-height: 1.8; }
-.theory .used { font-size: 14px; margin-top: 10px; color: var(--muted); }
-.theory .used b { color: var(--fg); font-weight: 500; }
-.theory .refs { margin-top: 6px; }
-.prose p { color: var(--muted); }
-.bands li { display: grid; grid-template-columns: 4px 56px minmax(0, 1fr); gap: 0 16px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
-.bands li:first-child { border-top: 1px solid var(--line); }
+.theory .used { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--soft); font-size: 14px; color: var(--muted); }
+.theory .used b { color: var(--fg); font-weight: 700; }
+.theory .refs { margin-top: auto; padding-top: 12px; }
+.bands li { display: grid; grid-template-columns: 4px 56px minmax(0, 1fr); gap: 0 16px; padding: 14px 0; border-top: 1px solid var(--line); align-items: baseline; }
+.bands li:first-child { padding-top: 0; border-top: 0; }
+.bands li:last-child { padding-bottom: 0; }
 .bands .sw { align-self: stretch; border-radius: 2px; background: color-mix(in oklab, var(--hot) var(--k), var(--calm)); }
 .bands .r { font-family: var(--serif); font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.bands b { font-weight: 500; margin-right: 10px; }
+.bands b { font-weight: 700; margin-right: 10px; }
 .bands .d { color: var(--muted); font-size: 15.5px; }
-.bands .x { display: block; font-size: 13.5px; color: var(--faint); }
-.tip { margin-top: 32px; color: var(--muted); }
-.tip b { color: var(--fg); }
-.zones { display: flex; flex-direction: column; gap: 36px; }
-.wot-fig { margin: 0 0 48px; }
+.bands .x { display: block; font-size: 14px; color: var(--muted); }
+.tipcard { background: var(--soft); border-color: transparent; }
+.tipcard .label { display: block; margin-bottom: 4px; }
+.zones { display: flex; flex-direction: column; gap: 12px; }
+.zone {
+  --zbg: color-mix(in oklab, var(--zc) 8%, var(--surface)); --zline: color-mix(in oklab, var(--zc) 28%, var(--surface));
+  padding: var(--pad); border-radius: var(--radius); background: var(--zbg); border: 1px solid var(--zline);
+}
+.zone.hyper { --zc: var(--hot); } .zone.window { --zc: var(--calm); } .zone.hypo { --zc: color-mix(in oklab, var(--brand) 70%, var(--faint)); }
+.zone .zh { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; margin-bottom: 12px; }
+.zone .zh b { font-family: var(--serif); font-size: 21px; font-weight: 600; color: color-mix(in oklab, var(--zc) 75%, #000); }
+.zone .zh .label { color: var(--muted); }
+.zone .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; font-size: 16px; line-height: 1.75; }
+.zone .cols .label { display: block; margin-bottom: 6px; color: var(--fg); }
+.zone .dash > li::before { background: var(--zc); }
+.wot-fig { margin: 0; }
+.figmod { padding: 18px; }
 .wot-fig figcaption { margin-top: 14px; font-size: 14.5px; line-height: 1.75; color: var(--muted); }
 .wot { display: block; width: 100%; height: auto; --hypo: color-mix(in oklab, var(--brand) 70%, var(--faint)); --calm-ink: color-mix(in oklab, var(--calm) 72%, #000); }
 .wot.narrow { display: none; max-width: 440px; }
 @media (max-width: 680px) { .wot.wide { display: none; } .wot.narrow { display: block; } }
-.wot .band.hyper { fill: color-mix(in oklab, var(--hot) 9%, var(--bg)); }
-.wot .band.window { fill: color-mix(in oklab, var(--calm) 13%, var(--bg)); }
-.wot .band.hypo { fill: color-mix(in oklab, var(--hypo) 11%, var(--bg)); }
+.wot .band.hyper { fill: color-mix(in oklab, var(--hot) 10%, var(--surface)); }
+.wot .band.window { fill: color-mix(in oklab, var(--calm) 14%, var(--surface)); }
+.wot .band.hypo { fill: color-mix(in oklab, var(--hypo) 12%, var(--surface)); }
 .wot .edge { stroke: var(--calm); stroke-width: 1.3; stroke-dasharray: 5 4; }
 .wot .name { font-family: var(--serif); font-weight: 600; fill: var(--fg); }
 .wot .sub, .wot .trig { fill: var(--muted); }
@@ -304,21 +365,13 @@ td:last-child { color: var(--muted); }
 .wot .dot { fill: var(--fg); }
 .wot .back { stroke: var(--calm-ink); stroke-width: 1.6; } .wot .back-head { fill: var(--calm-ink); }
 .wot .act { fill: var(--calm-ink); font-weight: 700; }
-.zone { border-left: 2px solid var(--zc); padding-left: 22px; }
-.zone .zh { display: flex; gap: 14px; align-items: baseline; margin-bottom: 10px; }
-.zone .zh b { font-family: var(--serif); font-weight: 600; font-size: 20px; }
-.zone .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; font-size: 15.5px; line-height: 1.8; }
-.zone .cols .label { display: block; margin-bottom: 4px; }
-.zone .dash > li::before { background: var(--zc); }
-.zone.hyper { --zc: var(--hot); } .zone.window { --zc: var(--calm); } .zone.hypo { --zc: color-mix(in oklab, var(--brand) 70%, var(--faint)); }
-.families { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
-.family { padding: 4px 0 18px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
-.family h3 { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; letter-spacing: .08em; margin-bottom: 8px; }
-.family h3::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--tc-ink); }
-.family h3 small { margin-left: auto; font-size: 12px; font-weight: 400; letter-spacing: .1em; color: var(--faint); }
-.family .words { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 15.5px; }
+.families { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.family h3 { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; font-size: 16px; font-weight: 700; letter-spacing: .08em; color: var(--tc-ink); }
+.family h3 small { margin-left: auto; font-size: 12.5px; font-weight: 500; letter-spacing: .08em; color: var(--muted); }
+.family .words { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 16px; }
 .family .words li { color: color-mix(in oklab, var(--tc-ink) var(--k), var(--muted)); }
 .family .words .w2 { font-weight: 500; } .family .words .w3 { font-weight: 700; }
+.hint { margin: -6px 0 16px; font-size: 15px; }
 .reflist { display: flex; flex-direction: column; gap: 14px; font-size: 14.5px; line-height: 1.7; color: var(--muted); }
 .reflist p { padding-left: 2em; text-indent: -2em; overflow-wrap: anywhere; }
 .reflist i { color: var(--fg); }
@@ -361,7 +414,7 @@ td:last-child { color: var(--muted); }
 
   const tv = (color) => `style="--tc:${color}"`;
   const ev = (lv) => `<span class="ev ${lv}">${esc(B.front.evidenceLevels[lv].label)}</span>`;
-  const h2 = (n, title) => `<h2>${n ? `<span class="n">${n}</span>` : ''}<span>${esc(title)}</span></h2>`;
+  const mh = (n, title) => `<h2 class="mh">${n ? `<span class="n">${n}</span>` : ''}<span>${esc(title)}</span></h2>`;
   const foot = () => `<footer class="foot">
       <span>${esc(B.front.book.disclaimer)}。有立即危險請撥 119 或 110；需要有人聊聊，可以撥衛福部安心專線 1925（24 小時）。</span>
       <span>${esc(B.front.book.edition.split('　')[0])}・要列印或書寫，可以到 GitHub 下載 <a href="${PDF_URL}" target="_blank" rel="noopener">PDF 版</a>。</span></footer>`;
@@ -429,14 +482,14 @@ td:last-child { color: var(--muted); }
           <p class="desc">把看不見的情緒、想法和行為模式，畫成可以對照的地圖。每張地圖都標明理論來源和證據等級，給自己一個安靜整理的空間。</p>
           <p class="meta">${esc(bk.edition.split('　')[0])}・${B.themes.length} 個主題・${B.maps.length} 張地圖</p></div>
       </section>
-      ${last ? `<p class="resume themed" ${tv(themeById[last.theme].color)}><span class="label">上次讀到</span><a href="#map-${last.no}">${last.no}　${esc(last.title)}</a></p>` : ''}
-      <section class="s">${h2('', '開始之前')}<div class="quick">
-        ${quick.map(([id, t, s]) => `<a href="#${id}"><b>${esc(t)}</b><small>${esc(s)}</small></a>`).join('')}</div></section>
-      <section class="s">${h2('', '十二個主題')}<ol class="tindex">
-        ${B.themes.map((t) => `<li class="themed" ${tv(t.color)}><span class="tn">${t.id}</span>
-          <a class="tt" href="#theme-${t.id}">${esc(t.name)}</a>
-          <ol>${t.maps.map((no) => `<li><a href="#map-${no}"><span class="no">${no}</span><span>${esc(byNo[no].title)}</span></a></li>`).join('')}</ol>
-        </li>`).join('')}</ol></section>${foot()}`;
+      ${last ? `<a class="mod resume themed" ${tv(themeById[last.theme].color)} href="#map-${last.no}"><span class="label">上次讀到</span>
+        <span class="rt">${last.no}　${esc(last.title)}</span><span class="go">繼續閱讀 →</span></a>` : ''}
+      <h2 class="group-h">開始之前</h2>
+      <div class="quick">${quick.map(([id, t, s]) => `<a href="#${id}"><b>${esc(t)}</b><small>${esc(s)}</small></a>`).join('')}</div>
+      <h2 class="group-h">十二個主題</h2>
+      <div class="tgrid">${B.themes.map((t) => `<section class="mod tcard themed" ${tv(t.color)}>
+          <h3 class="th"><span class="tn">${t.id}</span><a class="tt" href="#theme-${t.id}">${esc(t.name)}</a></h3>
+          <ul class="chips">${t.maps.map((no) => `<li><a class="chip" href="#map-${no}">${esc(byNo[no].title)}</a></li>`).join('')}</ul></section>`).join('')}</div>${foot()}`;
   }
 
   function viewHowto() {
@@ -445,97 +498,105 @@ td:last-child { color: var(--muted); }
       ? '每張地圖最後的「依據與證據等級」，說明這張地圖的學術來源；完整書目在「參考文獻」。' : n);
     return `<header class="page-head"><span class="eyebrow">How to use</span><h1>怎麼使用這本手冊</h1>
         <p class="lead">一次只看一張地圖就好。慢慢讀、勾選、寫下來，比一次讀完更有幫助。</p></header>
-      <section>${h2('', '使用一張地圖的六個步驟')}<ol class="howto">${h.steps.map(([t, d]) => `<li><div><b>${esc(t)}</b><span>${esc(d)}</span></div></li>`).join('')}</ol>
-        <p class="muted" style="margin-top:18px;font-size:15px">網頁版方便閱讀和查找；想勾選、書寫時，可以印出 PDF 版，或寫在自己的筆記本。</p></section>
-      <section class="s">${h2('', '證據等級')}<ul class="list levels">${Object.entries(B.front.evidenceLevels).map(([k, v]) => `<li>${ev(k)}<span>${esc(v.desc)}</span></li>`).join('')}</ul></section>
-      <section class="s">${h2('', '小提醒')}<ul class="dash" style="display:flex;flex-direction:column;gap:8px">${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></section>
-      <section class="help"><h2>什麼時候該找專業協助</h2>
-        <ul class="dash" style="display:flex;flex-direction:column;gap:4px">${h.whenToSeekHelp.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
-        <div class="hotlines">${h.hotlines.map(([n, d]) => `<div><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join('')}</div></section>${foot()}`;
+      <div class="mods">
+        <section class="mod">${mh('', '使用一張地圖的六個步驟')}<ol class="howto">${h.steps.map(([t, d]) => `<li><div><b>${esc(t)}</b><span>${esc(d)}</span></div></li>`).join('')}</ol>
+          <p class="note" style="margin-top:16px">網頁版方便閱讀和查找；想勾選、書寫時，可以印出 PDF 版，或寫在自己的筆記本。</p></section>
+        <section class="mod">${mh('', '證據等級')}<ul class="rows levels">${Object.entries(B.front.evidenceLevels).map(([k, v]) => `<li>${ev(k)}<span>${esc(v.desc)}</span></li>`).join('')}</ul></section>
+        <section class="mod">${mh('', '小提醒')}<ul class="dash">${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></section>
+        <section class="mod help">${mh('', '什麼時候該找專業協助')}
+          <ul class="dash">${h.whenToSeekHelp.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
+          <div class="hotlines">${h.hotlines.map(([n, d]) => `<div><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join('')}</div></section>
+      </div>${foot()}`;
   }
 
   function viewTheory() {
     return `<header class="page-head"><span class="eyebrow">Foundations</span><h1>理論基礎</h1>
         <p class="lead">地圖的每個區塊都來自這八個心理學取向的核心概念。這裡用一段話介紹，完整書目在「參考文獻」。</p></header>
-      <div class="theories">${B.front.theories.map((t) => `<div class="theory"><h3>${esc(t.name)}</h3><div class="en">${esc(t.en)}</div>
-        <div class="people">${esc(t.people)}</div><p>${esc(t.core)}</p><div class="used"><b>在地圖中：</b>${esc(t.usedIn)}</div><div class="refs">${esc(t.cite)}</div></div>`).join('')}</div>
-      <section class="s">${h2('', '地圖的每一塊從哪裡來')}
-        <div class="table-wrap"><table><thead><tr><th>區塊</th><th>內容</th><th>理論依據</th></tr></thead>
-        <tbody>${B.front.blockMap.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>
-      <section class="s prose">${h2('', '為什麼要標出證據等級？')}
-        <p>網路上有很多心理學名詞，有些有扎實的研究，有些只是流行的說法。標出等級不是要否定任何感受，而是讓你知道：哪些內容可以放心參考，哪些比較適合當作反思的起點。即使是「實證支持」的概念，研究多半描述的是群體的平均情況，不一定完全符合你個人的經驗——你的感受永遠是最重要的資料。</p></section>
-      <section class="s">${h2('', '這本手冊不做的事')}<ul class="dash" style="display:flex;flex-direction:column;gap:8px">
-        <li>不做診斷，也不替你貼標籤。地圖描述的是常見的模式，不是疾病。</li>
-        <li>不取代治療。地圖可以帶去和諮商師或醫師討論，但不能代替他們。</li>
-        <li>不保證效果。練習是否適合你，需要你自己試、自己觀察。</li></ul></section>${foot()}`;
+      <div class="theories">${B.front.theories.map((t) => `<section class="mod theory"><h3>${esc(t.name)}</h3><div class="en">${esc(t.en)}</div>
+        <div class="people">${esc(t.people)}</div><p>${esc(t.core)}</p><div class="used"><b>在地圖中：</b>${esc(t.usedIn)}</div><div class="refs">${esc(t.cite)}</div></section>`).join('')}</div>
+      <div class="mods" style="margin-top:16px">
+        <section class="mod">${mh('', '地圖的每一塊從哪裡來')}
+          <div class="table-wrap"><table><thead><tr><th>區塊</th><th>內容</th><th>理論依據</th></tr></thead>
+          <tbody>${B.front.blockMap.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>
+        <section class="mod">${mh('', '為什麼要標出證據等級？')}
+          <p>網路上有很多心理學名詞，有些有扎實的研究，有些只是流行的說法。標出等級不是要否定任何感受，而是讓你知道：哪些內容可以放心參考，哪些比較適合當作反思的起點。即使是「實證支持」的概念，研究多半描述的是群體的平均情況，不一定完全符合你個人的經驗——你的感受永遠是最重要的資料。</p></section>
+        <section class="mod">${mh('', '這本手冊不做的事')}<ul class="dash">
+          <li>不做診斷，也不替你貼標籤。地圖描述的是常見的模式，不是疾病。</li>
+          <li>不取代治療。地圖可以帶去和諮商師或醫師討論，但不能代替他們。</li>
+          <li>不保證效果。練習是否適合你，需要你自己試、自己觀察。</li></ul></section>
+      </div>${foot()}`;
   }
 
   const scaleHead = (s) => `<header class="page-head"><span class="eyebrow">${esc(s.no)}・Visual scale</span><h1>${esc(s.title)}</h1>
       <div class="en">${esc(s.en)}</div><p class="lead">${esc(s.lead)}</p></header>`;
-  const scaleNote = (s) => `<p class="refs" style="margin-top:48px">${esc(s.note)}　依據：${esc(s.cite)}</p>`;
+  const scaleNote = (s) => `<p class="note">${esc(s.note)}　依據：${esc(s.cite)}</p>`;
 
   function viewScaleA() {
     const s = B.front.scales.intensity, n = s.bands.length - 1;
-    return `${scaleHead(s)}<ol class="bands">${s.bands.map((b, i) => `<li style="--k:${Math.round((i / n) * 100)}%">
-        <span class="sw"></span><span class="r">${esc(b.range)}</span><div><b>${esc(b.name)}</b><span class="d">${esc(b.desc)}</span><span class="x">${esc(b.body)}</span></div></li>`).join('')}</ol>
-      <p class="tip"><b>小提醒　</b>${esc(s.tip)}</p>${scaleNote(s)}${foot()}`;
+    return `${scaleHead(s)}<div class="mods">
+      <section class="mod"><ol class="bands">${s.bands.map((b, i) => `<li style="--k:${Math.round((i / n) * 100)}%">
+        <span class="sw"></span><span class="r">${esc(b.range)}</span><div><b>${esc(b.name)}</b><span class="d">${esc(b.desc)}</span><span class="x">${esc(b.body)}</span></div></li>`).join('')}</ol></section>
+      <section class="mod tipcard"><span class="label">小提醒</span><p>${esc(s.tip)}</p></section></div>
+      ${scaleNote(s)}${foot()}`;
   }
   function viewScaleB() {
     const s = B.front.scales.window;
-    return `${scaleHead(s)}<figure class="wot-fig">${s.svg.wide}${s.svg.narrow}<figcaption>${esc(s.figure.caption)}</figcaption></figure>
-      <div class="zones">${s.zones.map((z) => `<div class="zone ${z.key}">
-        <div class="zh"><b>${esc(z.name)}</b><span class="label">${esc(z.tag)}</span></div>
+    return `${scaleHead(s)}<div class="mods">
+      <section class="mod figmod"><figure class="wot-fig">${s.svg.wide}${s.svg.narrow}<figcaption>${esc(s.figure.caption)}</figcaption></figure></section>
+      <div class="zones">${s.zones.map((z) => `<section class="zone ${z.key}">
+        <h2 class="zh"><b>${esc(z.name)}</b><span class="label">${esc(z.tag)}</span></h2>
         <div class="cols"><div><span class="label">可能的樣子</span><ul class="dash">${z.signs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-        <div><span class="label">${z.key === 'window' ? '在這裡' : '可以試試'}</span><ul class="dash">${z.helps.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div></div>`).join('')}</div>
+        <div><span class="label">${z.key === 'window' ? '在這裡' : '可以試試'}</span><ul class="dash">${z.helps.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div></section>`).join('')}</div></div>
       ${scaleNote(s)}${foot()}`;
   }
   function viewScaleC() {
     const s = B.front.scales.vocab;
-    return `${scaleHead(s)}<section>${h2('', '三個步驟')}<ol class="howto" style="grid-template-columns:minmax(0,1fr)">${s.steps.map((x) => `<li><span>${esc(x)}</span></li>`).join('')}</ol></section>
-      <section class="s">${h2('', '六大類情緒詞彙')}<p class="muted" style="margin:-8px 0 22px;font-size:15px">每組的詞由弱到強排列，顏色越深、字越粗，代表越強烈。</p>
-        <div class="families">${s.families.map((f) => { const n = f.words.length - 1; return `<div class="family themed" ${tv(f.color)}>
+    return `${scaleHead(s)}<div class="mods">
+      <section class="mod">${mh('', '三個步驟')}<ol class="howto one">${s.steps.map((x) => `<li><span>${esc(x)}</span></li>`).join('')}</ol></section>
+      <section class="mod">${mh('', '六大類情緒詞彙')}<p class="muted hint">每組的詞由弱到強排列，顏色越深、字越粗，代表越強烈。</p>
+        <div class="families">${s.families.map((f) => { const n = f.words.length - 1; return `<div class="family tint themed" ${tv(f.color)}>
         <h3><span>${esc(f.name)}</span><small>弱 → 強</small></h3><ol class="words">${f.words.map((w, i) =>
-          `<li class="w${i < n / 3 ? 1 : i < (2 * n) / 3 ? 2 : 3}" style="--k:${Math.round((i / n) * 100)}%">${esc(w)}</li>`).join('')}</ol></div>`; }).join('')}</div></section>
+          `<li class="w${i < n / 3 ? 1 : i < (2 * n) / 3 ? 2 : 3}" style="--k:${Math.round((i / n) * 100)}%">${esc(w)}</li>`).join('')}</ol></div>`; }).join('')}</div></section></div>
       ${scaleNote(s)}${foot()}`;
   }
   function viewRefs() {
     return `<header class="page-head"><span class="eyebrow">References</span><h1>參考文獻</h1>
         <p class="lead">以下為本手冊引用的 ${B.refs.length} 筆文獻（APA 第 7 版格式），皆已核對作者、年份與出處。</p></header>
-      <div class="reflist">${B.refs.map((r) => `<p>${r}</p>`).join('')}</div>${foot()}`;
+      <section class="mod"><div class="reflist">${B.refs.map((r) => `<p>${r}</p>`).join('')}</div></section>${foot()}`;
   }
 
   function viewTheme(t) {
     return `<div class="themed" ${tv(t.color)}>
-      <header class="page-head theme-head"><span class="eyebrow">Theme ${t.id}</span><h1>${esc(t.name)}</h1><p class="lead">${esc(t.lead)}</p></header>
-      <section>${h2('', '本主題的 10 張地圖')}
-      <ol class="list maplist">${t.maps.map((no) => { const m = byNo[no]; return `<li><a href="#map-${no}"><span class="no">${no}</span>
-        <b>${esc(m.title)}</b>${ev(m.evidence.level)}<span class="tag">${esc(m.tagline)}</span></a></li>`; }).join('')}</ol></section>${foot()}</div>`;
+      <header class="mod theme-head"><span class="eyebrow">Theme ${t.id}</span><h1>${esc(t.name)}</h1><p class="lead">${esc(t.lead)}</p></header>
+      <h2 class="group-h">本主題的 ${t.maps.length} 張地圖</h2>
+      <ol class="maplist">${t.maps.map((no) => { const m = byNo[no]; return `<li><a href="#map-${no}"><span class="no">${no}</span>
+        <b>${esc(m.title)}</b>${ev(m.evidence.level)}<span class="tag">${esc(m.tagline)}</span></a></li>`; }).join('')}</ol>${foot()}</div>`;
   }
 
   function viewMap(m) {
     const t = themeById[m.theme], i = order.indexOf(m.no);
     const prev = byNo[order[i - 1]], next = byNo[order[i + 1]];
-    const col = (key, label) => `<div><h3>${label}</h3><ul>${m.signs[key].map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>`;
+    const col = (key, label) => `<div class="tint"><h3 class="label">${label}</h3><ul>${m.signs[key].map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>`;
     const rel = (r) => { const rm = byNo[r.no], rc = rm ? themeById[rm.theme].color : t.color;
       return `<li class="themed" style="--tc:${rc};--rc:var(--tc-ink)"><a href="#map-${r.no}"><span class="no">${r.no}</span><span>${esc(rm ? rm.title : r.name)}</span></a></li>`; };
-    return `<article class="themed" ${tv(t.color)}>
-      <header class="map-head"><div class="crumbs"><a href="#theme-${t.id}">主題 ${t.id}　${esc(t.name)}</a><span>地圖 ${m.no}</span></div>
+    return `<article class="themed mods" ${tv(t.color)}>
+      <header class="mod map-head"><div class="crumbs"><a href="#theme-${t.id}">主題 ${t.id}　${esc(t.name)}</a><span>地圖 ${m.no}</span></div>
         <h1>${esc(m.title)}</h1><div class="en">${esc(m.en)}</div><p class="tagline">${esc(m.tagline)}</p></header>
-      <section class="s">${h2(1, '理解')}<p>${esc(m.understand.text)}</p>
-        <ul class="points dash">${m.understand.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></section>
-      <section class="s">${h2(2, '辨識：它在哪裡出現')}<div class="signs">${col('body', '身體')}${col('thoughts', '想法')}${col('actions', '行為')}</div></section>
-      <section class="s">${h2(3, '觀察循環')}
-        <p class="trigger"><span class="label">觸發點（例）</span><b>${esc(m.cycle.trigger)}</b></p>
+      <section class="mod">${mh(1, '理解')}<p>${esc(m.understand.text)}</p>
+        <div class="tint keypoints"><span class="label">重點</span><ul class="points">${m.understand.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div></section>
+      <section class="mod">${mh(2, '辨識：它在哪裡出現')}<div class="signs">${col('body', '身體')}${col('thoughts', '想法')}${col('actions', '行為')}</div></section>
+      <section class="mod">${mh(3, '觀察循環')}
+        <p class="trigger"><span class="label">觸發點（例）</span><span class="chip">${esc(m.cycle.trigger)}</span></p>
         <ol class="loop">${m.cycle.steps.map((s) => `<li><span>${esc(s)}</span></li>`).join('')}</ol>
-        <p class="why"><b>為什麼會一直重複？</b>${esc(m.cycle.why)}</p>
+        <div class="tint why"><span class="label">為什麼會一直重複？</span><p>${esc(m.cycle.why)}</p></div>
         <figure class="example"><figcaption class="label">情境範例（虛構）</figcaption><p>${esc(m.example)}</p></figure></section>
-      <section class="s">${h2(4, '探索：給自己的提問')}<ol class="list qs">${m.questions.map((q, k) => `<li><span class="q">Q${k + 1}</span><span>${esc(q)}</span></li>`).join('')}</ol></section>
-      <section class="s">${h2(5, '深化：需要與信念')}
-        <p class="needs"><span class="label">背後的需要</span><b>${m.needs.map(esc).join('・')}</b></p>
-        <div class="beliefs"><div class="core"><span class="label">常見的核心信念</span><p>「${esc(m.belief.core)}」</p></div><div class="arrow" aria-hidden="true">→</div>
-          <div class="alt"><span class="label">可以試試的替代信念</span><p>「${esc(m.belief.alt)}」</p></div></div></section>
-      <section class="s">${h2(6, '下一步：選一個試一週')}<ul class="list steps">${m.nextSteps.map((s) => `<li><span>${esc(s)}</span></li>`).join('')}</ul></section>
-      <section class="s meta2">
+      <section class="mod">${mh(4, '探索：給自己的提問')}<ol class="rows qs">${m.questions.map((q, k) => `<li><span class="q">Q${k + 1}</span><span>${esc(q)}</span></li>`).join('')}</ol></section>
+      <section class="mod">${mh(5, '深化：需要與信念')}
+        <div class="needs"><span class="label">背後的需要</span><ul class="chips">${m.needs.map((x) => `<li class="chip">${esc(x)}</li>`).join('')}</ul></div>
+        <div class="beliefs"><div class="tint core"><span class="label">常見的核心信念</span><p>「${esc(m.belief.core)}」</p></div><div class="arrow" aria-hidden="true">→</div>
+          <div class="tint alt"><span class="label">可以試試的替代信念</span><p>「${esc(m.belief.alt)}」</p></div></div></section>
+      <section class="mod">${mh(6, '下一步：選一個試一週')}<ul class="rows steps">${m.nextSteps.map((s) => `<li><span>${esc(s)}</span></li>`).join('')}</ul></section>
+      <section class="mod meta2">
         <div class="evidence"><span class="label">依據與證據等級</span>${ev(m.evidence.level)}<p>${esc(m.evidence.note)}</p><div class="refs">${esc(m.evidence.cite)}</div></div>
         <div class="related"><span class="label">延伸閱讀的地圖</span><ul>${m.related.map(rel).join('')}</ul></div></section>
       <p class="closing">「${esc(m.closing)}」</p>

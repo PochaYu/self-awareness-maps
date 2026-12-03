@@ -10,6 +10,7 @@ import { chromium } from 'playwright';
 import { references } from '../content/references.mjs';
 import { themes, topic } from '../content/catalog.mjs';
 import { book, evidenceLevels, howToUse, theories, blockMap, scales } from '../content/front.mjs';
+import { windowFigure } from './figures.mjs';
 import * as theme01 from '../content/theme01.mjs';
 import * as theme02 from '../content/theme02.mjs';
 import * as theme03 from '../content/theme03.mjs';
@@ -203,6 +204,7 @@ function windowPage(theme) {
     </div>`).join('');
   const body = `
     <div class="page-title"><span class="k">${s.no}・VISUAL SCALE</span><h1>${s.title}</h1><p>${s.lead}</p></div>
+    <figure class="wot-fig">${windowFigure(s)}<figcaption>${s.figure.caption}</figcaption></figure>
     <div class="zones">${zones}</div>
     <div class="where"><b>我現在在哪裡？</b>
       <span><i class="box"></i>上方・過度激發</span><span><i class="box"></i>窗內</span><span><i class="box"></i>下方・低激發</span>
@@ -211,7 +213,7 @@ function windowPage(theme) {
       <p class="small muted" style="margin-top:0.8mm">足夠的睡眠、規律的活動、有可以說話的人，以及在窗內時練習本手冊的技巧，都有助於讓自己更常待在窗內。</p></div>
     <div class="sec plain">記錄表</div>
     <table class="log"><thead><tr><th style="width:17%">日期</th><th style="width:14%">我在哪一區</th><th style="width:31%">當時發生了什麼</th><th>我做了什麼讓自己回到窗內</th></tr></thead>
-      <tbody>${Array.from({ length: 6 }, () => '<tr><td></td><td></td><td></td><td></td></tr>').join('')}</tbody></table>
+      <tbody>${Array.from({ length: 5 }, () => '<tr><td></td><td></td><td></td><td></td></tr>').join('')}</tbody></table>
     <p class="refs" style="margin-top:auto">${s.note}　依據：${track(s.refs)}</p>`;
   return page('', themeVars(theme.color), s.title, body, { id: 'scale-b' });
 }

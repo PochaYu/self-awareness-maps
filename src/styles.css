@@ -181,7 +181,7 @@ table.log { width: 100%; border-collapse: collapse; font-size: 8.2pt; }
 table.log th { text-align: left; color: var(--c); border-bottom: 0.45mm solid var(--c); padding: 1mm 1.6mm; }
 table.log td { border-bottom: 0.3mm solid var(--line); height: 8.4mm; }
 
-.zones { display: flex; flex-direction: column; gap: 0; border-radius: 3mm; overflow: hidden; border: 0.3mm solid var(--line); }
+.zones { display: flex; flex-direction: column; gap: 0; border-radius: 3mm; overflow: hidden; border: 0.3mm solid var(--line); flex-shrink: 0; }
 .zone { display: grid; grid-template-columns: 36mm 1fr 1fr; gap: 3mm; padding: 3mm 4mm; }
 .zone .name b { font-family: var(--serif); font-size: 14pt; display: block; line-height: 1.2; }
 .zone .name span { font-size: 7.8pt; font-weight: 700; opacity: .8; }
@@ -189,7 +189,7 @@ table.log td { border-bottom: 0.3mm solid var(--line); height: 8.4mm; }
 .zone li { font-size: 8.6pt; list-style: none; padding-left: 3mm; position: relative; }
 .zone li::before { content: '・'; position: absolute; left: -0.6mm; }
 .zone.hyper { background: #fbe7df; } .zone.hyper .name { color: #a8402c; }
-.zone.window { background: #e4f2ea; border-top: 0.6mm dashed #2f7a55; border-bottom: 0.6mm dashed #2f7a55; padding: 6mm 4mm; } .zone.window .name { color: #2f7a55; }
+.zone.window { background: #e4f2ea; border-top: 0.6mm dashed #2f7a55; border-bottom: 0.6mm dashed #2f7a55; padding: 3.6mm 4mm; } .zone.window .name { color: #2f7a55; }
 .zone.hypo { background: #e6eaf2; } .zone.hypo .name { color: #3e5585; }
 .where { border: 0.3mm dashed var(--c); border-radius: 2.6mm; padding: 2.4mm 4mm; display: flex; flex-wrap: wrap; gap: 2mm 6mm; align-items: center; font-size: 9pt; }
 .where b { color: var(--c); }
@@ -238,3 +238,18 @@ a { color: inherit; text-decoration: none; }
 .th i { border-bottom-color: transparent; }
 .tm { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, auto); grid-auto-flow: column; column-gap: 10mm; }
 .vocab-hint { font-size: 8.6pt; color: var(--faint); margin: 0; }
+
+/* ---------- 容納之窗示意圖（src/figures.mjs） ---------- */
+.wot-fig { flex-shrink: 0; }
+.wot-fig figcaption { font-size: 8pt; color: var(--muted); margin-top: 1.4mm; }
+.wot { display: block; width: 100%; height: auto; }
+.wot .band.hyper { fill: #fbe7df; } .wot .band.window { fill: #e4f2ea; } .wot .band.hypo { fill: #e6eaf2; }
+.wot .edge { stroke: #2f7a55; stroke-width: 1.3; stroke-dasharray: 5 4; }
+.wot .name { font-family: var(--serif); font-weight: 700; }
+.wot .name.hyper { fill: #a8402c; } .wot .name.window { fill: #2f7a55; } .wot .name.hypo { fill: #3e5585; }
+.wot .sub, .wot .trig { fill: var(--muted); }
+.wot .time { fill: var(--faint); }
+.wot .curve { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.wot .dot { fill: var(--ink); }
+.wot .back { stroke: #2f7a55; stroke-width: 1.6; } .wot .back-head { fill: #2f7a55; }
+.wot .act { fill: #2f7a55; font-weight: 700; }

@@ -288,6 +288,22 @@ td:last-child { color: var(--muted); }
 .tip { margin-top: 32px; color: var(--muted); }
 .tip b { color: var(--fg); }
 .zones { display: flex; flex-direction: column; gap: 36px; }
+.wot-fig { margin: 0 0 48px; }
+.wot-fig figcaption { margin-top: 14px; font-size: 14.5px; line-height: 1.75; color: var(--muted); }
+.wot { display: block; width: 100%; height: auto; --hypo: color-mix(in oklab, var(--brand) 70%, var(--faint)); --calm-ink: color-mix(in oklab, var(--calm) 72%, #000); }
+.wot.narrow { display: none; max-width: 440px; }
+@media (max-width: 680px) { .wot.wide { display: none; } .wot.narrow { display: block; } }
+.wot .band.hyper { fill: color-mix(in oklab, var(--hot) 9%, var(--bg)); }
+.wot .band.window { fill: color-mix(in oklab, var(--calm) 13%, var(--bg)); }
+.wot .band.hypo { fill: color-mix(in oklab, var(--hypo) 11%, var(--bg)); }
+.wot .edge { stroke: var(--calm); stroke-width: 1.3; stroke-dasharray: 5 4; }
+.wot .name { font-family: var(--serif); font-weight: 600; fill: var(--fg); }
+.wot .sub, .wot .trig { fill: var(--muted); }
+.wot .time { fill: var(--faint); }
+.wot .curve { fill: none; stroke: var(--fg); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.wot .dot { fill: var(--fg); }
+.wot .back { stroke: var(--calm-ink); stroke-width: 1.6; } .wot .back-head { fill: var(--calm-ink); }
+.wot .act { fill: var(--calm-ink); font-weight: 700; }
 .zone { border-left: 2px solid var(--zc); padding-left: 22px; }
 .zone .zh { display: flex; gap: 14px; align-items: baseline; margin-bottom: 10px; }
 .zone .zh b { font-family: var(--serif); font-weight: 600; font-size: 20px; }
@@ -466,7 +482,8 @@ td:last-child { color: var(--muted); }
   }
   function viewScaleB() {
     const s = B.front.scales.window;
-    return `${scaleHead(s)}<div class="zones">${s.zones.map((z) => `<div class="zone ${z.key}">
+    return `${scaleHead(s)}<figure class="wot-fig">${s.svg.wide}${s.svg.narrow}<figcaption>${esc(s.figure.caption)}</figcaption></figure>
+      <div class="zones">${s.zones.map((z) => `<div class="zone ${z.key}">
         <div class="zh"><b>${esc(z.name)}</b><span class="label">${esc(z.tag)}</span></div>
         <div class="cols"><div><span class="label">可能的樣子</span><ul class="dash">${z.signs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
         <div><span class="label">${z.key === 'window' ? '在這裡' : '可以試試'}</span><ul class="dash">${z.helps.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div></div>`).join('')}</div>

@@ -9,6 +9,7 @@ import path from 'node:path';
 import { references } from '../content/references.mjs';
 import { themes, topic } from '../content/catalog.mjs';
 import { book, evidenceLevels, howToUse, theories, blockMap, scales } from '../content/front.mjs';
+import { windowFigure } from './figures.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'dist/web');
@@ -29,6 +30,8 @@ const front = {
   theories: theories.map((t) => ({ ...t, cite: cite(t.refs) })),
   scales: Object.fromEntries(Object.entries(scales).map(([k, s]) => [k, { ...s, cite: cite(s.refs) }])),
 };
+// 示意圖先在這裡畫好（和 PDF 同一支程式），網頁直接放進頁面
+front.scales.window.svg = { wide: windowFigure(scales.window, 'wide'), narrow: windowFigure(scales.window, 'narrow') };
 const themeList = parts.map(({ themeIntro, maps }) => {
   const t = themes.find((x) => x.id === themeIntro.id);
   return { id: t.id, name: t.name, color: t.color, lead: themeIntro.lead, maps: maps.map((m) => m.no) };

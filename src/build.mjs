@@ -72,18 +72,21 @@ const nodePos = [[50, 12.9], [84.9, 50], [50, 87.1], [15.1, 50]]; // % of 166×7
 
 // ---------- page builders ----------
 let pageNo = 0;
-const page = (cls, vars, label, body, { footer = true } = {}) => {
+const pageOf = {}; // 錨點 id → 頁碼（給目錄用）
+const page = (cls, vars, label, body, { footer = true, id = '' } = {}) => {
   pageNo += 1;
+  if (id) pageOf[id] = pageNo;
   const foot = footer
-    ? `<div class="footer"><span>${book.title}｜${label}</span><span>${book.disclaimer}　·　${pageNo}</span></div>`
+    ? `<div class="footer"><a href="#toc">${book.title}｜${label}</a><span>${book.disclaimer}　·　${pageNo}</span></div>`
     : '';
-  return `<section class="page ${cls}" style="${vars}">${body}${foot}</section>`;
+  return `<section class="page ${cls}"${id ? ` id="${id}"` : ''} style="${vars}">${body}${foot}</section>`;
 };
 
 const relatedHtml = (nos, built) => nos.map((no) => {
   const t = topic(no);
   const todo = built.has(no) ? '' : '<span class="todo">待製作</span>';
-  return `<div class="rel"><span class="no">${no}</span><span>${t.name}</span>${todo}</div>`;
+  const tag = built.has(no) ? 'a' : 'div';
+  return `<${tag} class="rel"${built.has(no) ? ` href="#map-${no}"` : ''}><span class="no">${no}</span><span>${t.name}</span>${todo}</${tag}>`;
 }).join('');
 
 function coverPage(theme) {
@@ -103,7 +106,7 @@ function coverPage(theme) {
     <circle cx="165" cy="245" r="2.4" fill="${theme.color}"/></svg>`;
   const body = `${art}<div class="inner">
     <div class="kicker">SELF-AWARENESS MAPS</div>
-    <h1>${book.title}</h1>
+    <h1 role="none">${book.title}</h1>
     <div class="sub">${book.subtitle}</div>
     <div class="bar"></div>
     <p class="desc">把看不見的情緒、想法和行為模式，畫成可以對照、可以寫下來的地圖。每張地圖都標明理論來源和證據等級，給自己一個安靜整理的空間。</p>
@@ -129,7 +132,7 @@ function howToPage(theme) {
       <ul class="dots small">${howToUse.whenToSeekHelp.map((n) => `<li>${n}</li>`).join('')}</ul>
       <div class="hotlines">${howToUse.hotlines.map(([n, d]) => `<div><b>${n}</b><span>${d}</span></div>`).join('')}</div>
     </div>`;
-  return page('', themeVars(theme.color), '使用說明', body);
+  return page('', themeVars(theme.color), '使用說明', body, { id: 'howto' });
 }
 
 function theoryPages(theme) {
@@ -142,10 +145,10 @@ function theoryPages(theme) {
   const p1 = page('', themeVars(theme.color), '理論基礎', `
     <div class="page-title"><span class="k">FOUNDATIONS</span><h1>理論基礎：八個心理學取向</h1>
       <p>地圖的每個區塊都來自這些取向的核心概念。這裡用一段話介紹，完整書目在手冊最後。</p></div>
-    <div class="theories">${cards}</div>`);
+    <div class="theories">${cards}</div>`, { id: 'theory' });
   const rows = blockMap.map(([b, w, src]) => `<tr><td>${b}</td><td>${w}</td><td>${src}</td></tr>`).join('');
   const p2 = page('', themeVars(theme.color), '理論基礎', `
-    <div class="page-title"><span class="k">FOUNDATIONS</span><h1>地圖的每一塊從哪裡來</h1>
+    <div class="page-title"><span class="k">FOUNDATIONS</span><h1 aria-level="2">地圖的每一塊從哪裡來</h1>
       <p>每張地圖都是同樣的結構。下表列出每個區塊的用途和理論依據。</p></div>
     <table class="map"><thead><tr><th>區塊</th><th>內容</th><th>理論依據</th></tr></thead><tbody>${rows}</tbody></table>
     <div class="card" style="margin-top:3mm">
@@ -188,7 +191,7 @@ function intensityPage(theme) {
     <div class="sec plain">記錄表</div>
     <table class="log"><thead><tr><th style="width:17%">日期</th><th style="width:33%">情境</th><th style="width:12%">當下分數</th><th style="width:13%">10 分鐘後</th><th>我做了什麼</th></tr></thead><tbody>${logRows}</tbody></table>
     <p class="refs">${s.note}　依據：${track(s.refs)}</p>`;
-  return page('', themeVars(theme.color), s.title, body);
+  return page('', themeVars(theme.color), s.title, body, { id: 'scale-a' });
 }
 
 function windowPage(theme) {
@@ -210,7 +213,7 @@ function windowPage(theme) {
     <table class="log"><thead><tr><th style="width:17%">日期</th><th style="width:14%">我在哪一區</th><th style="width:31%">當時發生了什麼</th><th>我做了什麼讓自己回到窗內</th></tr></thead>
       <tbody>${Array.from({ length: 6 }, () => '<tr><td></td><td></td><td></td><td></td></tr>').join('')}</tbody></table>
     <p class="refs" style="margin-top:auto">${s.note}　依據：${track(s.refs)}</p>`;
-  return page('', themeVars(theme.color), s.title, body);
+  return page('', themeVars(theme.color), s.title, body, { id: 'scale-b' });
 }
 
 function vocabPage(bookTheme) {
@@ -226,18 +229,18 @@ function vocabPage(bookTheme) {
     <div class="ladders">${ladders}</div>
     <div class="where"><b>此刻的我：</b><span>身體感覺 ____________</span><span>大類 ________</span><span>細詞 ________</span><span>強度 ____</span></div>
     <p class="refs" style="margin-top:auto">${s.note}　依據：${track(s.refs)}</p>`;
-  return page('', themeVars(bookTheme.color), s.title, body);
+  return page('', themeVars(bookTheme.color), s.title, body, { id: 'scale-c' });
 }
 
 function themeTitlePage(theme, { themeIntro, maps }, firstMapPage) {
-  const rows = maps.map((m, i) => `<div class="row"><span class="no">${m.no}</span><span class="t">${m.title}</span>
+  const rows = maps.map((m, i) => `<a class="row" href="#map-${m.no}"><span class="no">${m.no}</span><span class="t">${m.title}</span>
       <span class="tag">${m.tagline}</span><span><span class="badge ${m.evidence.level}">${evidenceLevels[m.evidence.level].label}</span></span>
-      <span class="pg">p.${firstMapPage + i * 2}</span></div>`).join('');
+      <span class="pg">p.${firstMapPage + i * 2}</span></a>`).join('');
   const body = `
     <div class="theme-hero"><div class="k">THEME ${theme.id}</div><h1>${theme.name}</h1><p>${themeIntro.lead}</p></div>
     <div class="sec plain">本主題的 10 張地圖</div>
     <div class="toc">${rows}</div>`;
-  return page('', themeVars(theme.color), `主題 ${theme.id}`, body);
+  return page('', themeVars(theme.color), `主題 ${theme.id}`, body, { id: `theme-${theme.id}` });
 }
 
 function mapPages(m, theme, built) {
@@ -246,7 +249,7 @@ function mapPages(m, theme, built) {
   const p1 = `
     <header class="map-head">
       <div class="meta"><span>主題 ${theme.id}｜${theme.name}</span><span>地圖 ${m.no}</span></div>
-      <h1>${m.title}</h1><div class="en">${m.en}</div>
+      <h1 aria-level="2">${m.title}</h1><div class="en">${m.en}</div>
       <div class="tagline">${m.tagline}</div>
     </header>
     <div class="sec"><span class="num">1</span>理解</div>
@@ -285,7 +288,7 @@ function mapPages(m, theme, built) {
       <span>日期 <i class="ln"></i></span><span>強度（0–10）<i class="ln" style="width:12mm"></i></span></div>
       <div class="lines"></div></div>
     <div class="closing">「${m.closing}」</div>`;
-  return page('map', themeVars(theme.color), m.title, p1) + page('map', themeVars(theme.color), m.title, p2);
+  return page('map', themeVars(theme.color), m.title, p1, { id: `map-${m.no}` }) + page('map', themeVars(theme.color), m.title, p2);
 }
 
 function referencesPages(theme) {
@@ -294,30 +297,63 @@ function referencesPages(theme) {
   const PER_PAGE = 22;
   const chunks = [];
   for (let i = 0; i < list.length; i += PER_PAGE) chunks.push(list.slice(i, i + PER_PAGE));
-  const head = (cont) => `<div class="page-title"><span class="k">REFERENCES</span><h1>參考文獻${cont ? '（續）' : ''}</h1>
-      ${cont ? '' : '<p>以下為本樣本版實際引用的文獻（APA 第 7 版格式），皆已核對作者、年份與出處。</p>'}</div>`;
+  const head = (cont) => `<div class="page-title"><span class="k">REFERENCES</span><h1${cont ? ' role="none"' : ''}>參考文獻${cont ? '（續）' : ''}</h1>
+      ${cont ? '' : '<p>以下為本手冊引用的文獻（APA 第 7 版格式），皆已核對作者、年份與出處。</p>'}</div>`;
   return chunks.map((part, i) =>
-    page('', themeVars(theme.color), '參考文獻', `${head(i > 0)}<div class="reflist">${part.map((r) => `<p>${r}</p>`).join('')}</div>`)).join('');
+    page('', themeVars(theme.color), '參考文獻', `${head(i > 0)}<div class="reflist">${part.map((r) => `<p>${r}</p>`).join('')}</div>`,
+      { id: i === 0 ? 'refs' : '' })).join('');
+}
+
+// 目錄：前面的章節、12 個主題和每張地圖都可以點，跳到那一頁
+const TOC_PAGES = 2;
+function tocPages(bookTheme, themeParts) {
+  const link = (id, label, cls = '') => `<a class="tl ${cls}" href="#${id}"><span class="lb">${label}</span><i></i><span class="pg">${pageOf[id]}</span></a>`;
+  const front = `<div class="toc-front">
+      ${link('howto', '怎麼使用這本手冊')}${link('theory', '理論基礎')}
+      ${link('scale-a', `${scales.intensity.no}　${scales.intensity.title}`)}${link('scale-b', `${scales.window.no}　${scales.window.title}`)}
+      ${link('scale-c', `${scales.vocab.no}　${scales.vocab.title}`)}${link('refs', '參考文獻')}</div>`;
+  const block = ({ theme, part }) => `<div class="toc-theme" style="${themeVars(theme.color)}">
+      <a class="th" href="#theme-${theme.id}"><span class="id">${theme.id}</span><span class="lb">${theme.name}</span><i></i><span class="pg">${pageOf[`theme-${theme.id}`]}</span></a>
+      <div class="tm">${part.maps.map((m) => link(`map-${m.no}`, `<b>${m.no}</b>${m.title}`)).join('')}</div></div>`;
+  const half = Math.ceil(themeParts.length / 2);
+  const head = (cont) => `<div class="page-title"><span class="k">CONTENTS</span><h1${cont ? ' role="none"' : ''}>目錄${cont ? '（續）' : ''}</h1>
+      ${cont ? '' : '<p>在電子檔中，點一下標題或頁碼，就會跳到那一頁；每頁頁尾左邊的書名可以帶你回到這裡。</p>'}</div>`;
+  return page('toc-page', themeVars(bookTheme.color), '目錄', `${head(false)}${front}
+      <div class="toc-themes">${themeParts.slice(0, half).map(block).join('')}</div>`, { id: 'toc' })
+    + page('toc-page', themeVars(bookTheme.color), '目錄', `${head(true)}
+      <div class="toc-themes">${themeParts.slice(half).map(block).join('')}</div>`);
 }
 
 // ---------- assemble ----------
 const bookTheme = { color: book.color };
 const built = new Set(parts.flatMap((p) => p.maps.map((m) => m.no)));
+const themeParts = parts.map((part) => ({ part, theme: themes.find((t) => t.id === part.themeIntro.id) }));
 
-let sections = [coverPage(bookTheme), howToPage(bookTheme), theoryPages(bookTheme),
+const cover = coverPage(bookTheme);
+const tocAfter = pageNo; // 目錄放在封面之後；先保留頁碼，等其他頁面排好再回填
+pageNo += TOC_PAGES;
+let rest = [howToPage(bookTheme), theoryPages(bookTheme),
   intensityPage(bookTheme), windowPage(bookTheme), vocabPage(bookTheme)].join('');
-for (const part of parts) {
-  const theme = themes.find((t) => t.id === part.themeIntro.id);
-  sections += themeTitlePage(theme, part, pageNo + 2);
-  sections += part.maps.map((m) => mapPages(m, theme, built)).join('');
+for (const { part, theme } of themeParts) {
+  rest += themeTitlePage(theme, part, pageNo + 2);
+  rest += part.maps.map((m) => mapPages(m, theme, built)).join('');
 }
-sections += referencesPages(bookTheme);
+rest += referencesPages(bookTheme);
+const lastPage = pageNo;
+pageNo = tocAfter;
+const toc = tocPages(bookTheme, themeParts);
+if (pageNo !== tocAfter + TOC_PAGES) throw new Error(`TOC_PAGES should be ${pageNo - tocAfter}`);
+pageNo = lastPage;
+let sections = cover + toc + rest;
 
 const css = await readFile(path.join(root, 'src/styles.css'), 'utf8');
 const fontCss = [
   'noto-sans-tc/400.css', 'noto-sans-tc/500.css', 'noto-sans-tc/700.css',
   'noto-serif-tc/600.css', 'noto-serif-tc/700.css',
 ].map((f) => `<link rel="stylesheet" href="../node_modules/@fontsource/${f}">`).join('\n');
+
+// PDF 書籤只收章節、主題和地圖：其他小標題不進書籤
+sections = sections.replace(/<h([2-6])(?=[\s>])/g, '<h$1 role="none"');
 
 const html = `<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
 <title>${book.title}｜${book.subtitle}（${book.edition}）</title>
@@ -343,7 +379,7 @@ const overflow = await pg.evaluate(() => [...document.querySelectorAll('.page')]
 }));
 if (overflow.length) console.warn('⚠ overflow\n' + overflow.join('\n'));
 
-await pg.pdf({ path: path.join(dist, PDF_NAME), format: 'A4', printBackground: true, preferCSSPageSize: true });
+await pg.pdf({ path: path.join(dist, PDF_NAME), format: 'A4', printBackground: true, preferCSSPageSize: true, outline: true, tagged: true });
 
 if (process.argv.includes('--png')) {
   await mkdir(path.join(dist, 'png'), { recursive: true });

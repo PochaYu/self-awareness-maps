@@ -3,7 +3,7 @@
 export const book = {
   title: '心的地圖',
   subtitle: '自我覺察手冊',
-  edition: 'v0.10　主題 01–10',
+  edition: 'v0.11　主題 01–11',
   color: '#4A55A2',
   date: '2026 年 12 月',
   disclaimer: '僅供個人自我覺察，不能取代專業診斷或治療',

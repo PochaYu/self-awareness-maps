@@ -931,4 +931,100 @@ export const references = {
     short: 'Nummenmaa et al. (2014)',
     apa: 'Nummenmaa, L., Glerean, E., Hari, R., & Hietanen, J. K. (2014). Bodily maps of emotions. <i>Proceedings of the National Academy of Sciences, 111</i>(2), 646–651. https://doi.org/10.1073/pnas.1321664111',
   },
+  MaslachLeiter2016: {
+    short: 'Maslach & Leiter (2016)',
+    apa: 'Maslach, C., & Leiter, M. P. (2016). Understanding the burnout experience: Recent research and its implications for psychiatry. <i>World Psychiatry, 15</i>(2), 103–111. https://doi.org/10.1002/wps.20311',
+  },
+  Demerouti2001: {
+    short: 'Demerouti et al. (2001)',
+    apa: 'Demerouti, E., Bakker, A. B., Nachreiner, F., & Schaufeli, W. B. (2001). The job demands-resources model of burnout. <i>Journal of Applied Psychology, 86</i>(3), 499–512.',
+  },
+  WHO2019: {
+    short: 'World Health Organization (2019)',
+    apa: 'World Health Organization. (2019, May 28). <i>Burn-out an “occupational phenomenon”: International Classification of Diseases</i>. https://www.who.int/news-room/detail/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases',
+  },
+  SonnentagFritz2015: {
+    short: 'Sonnentag & Fritz (2015)',
+    apa: 'Sonnentag, S., & Fritz, C. (2015). Recovery from job stress: The stressor-detachment model as an integrative framework. <i>Journal of Organizational Behavior, 36</i>(S1), S72–S103. https://doi.org/10.1002/job.1924',
+  },
+  Wendsche2017: {
+    short: 'Wendsche & Lohmann-Haislah (2017)',
+    apa: 'Wendsche, J., & Lohmann-Haislah, A. (2017). A meta-analysis on antecedents and outcomes of detachment from work. <i>Frontiers in Psychology, 7</i>, Article 2072. https://doi.org/10.3389/fpsyg.2016.02072',
+  },
+  Tonietto2021: {
+    short: 'Tonietto et al. (2021)',
+    apa: 'Tonietto, G. N., Malkoc, S. A., Reczek, R. W., & Norton, M. I. (2021). Viewing leisure as wasteful undermines enjoyment. <i>Journal of Experimental Social Psychology, 97</i>, Article 104198. https://doi.org/10.1016/j.jesp.2021.104198',
+  },
+  Clark2016: {
+    short: 'Clark et al. (2016)',
+    apa: 'Clark, M. A., Michel, J. S., Zhdanova, L., Pui, S. Y., & Baltes, B. B. (2016). All work and no play? A meta-analytic examination of the correlates and outcomes of workaholism. <i>Journal of Management, 42</i>(7), 1836–1873.',
+  },
+  Schaufeli2008: {
+    short: 'Schaufeli et al. (2008)',
+    apa: 'Schaufeli, W. B., Taris, T. W., & van Rhenen, W. (2008). Workaholism, burnout, and work engagement: Three of a kind or three different kinds of employee well-being? <i>Applied Psychology, 57</i>(2), 173–203. https://doi.org/10.1111/j.1464-0597.2007.00285.x',
+  },
+  Ashforth2000: {
+    short: 'Ashforth et al. (2000)',
+    apa: 'Ashforth, B. E., Kreiner, G. E., & Fugate, M. (2000). All in a day’s work: Boundaries and micro role transitions. <i>Academy of Management Review, 25</i>(3), 472–491.',
+  },
+  BarberSantuzzi2015: {
+    short: 'Barber & Santuzzi (2015)',
+    apa: 'Barber, L. K., & Santuzzi, A. M. (2015). Please respond ASAP: Workplace telepressure and employee recovery. <i>Journal of Occupational Health Psychology, 20</i>(2), 172–189. https://doi.org/10.1037/a0038278',
+  },
+  DerksBakker2014: {
+    short: 'Derks & Bakker (2014)',
+    apa: 'Derks, D., & Bakker, A. B. (2014). Smartphone use, work–home interference, and burnout: A diary study on the role of recovery. <i>Applied Psychology, 63</i>(3). https://doi.org/10.1111/j.1464-0597.2012.00530.x',
+  },
+  Vergauwe2015: {
+    short: 'Vergauwe et al. (2015)',
+    apa: 'Vergauwe, J., Wille, B., Feys, M., De Fruyt, F., & Anseel, F. (2015). Fear of being exposed: The trait-relatedness of the impostor phenomenon and its relevance in the work context. <i>Journal of Business and Psychology, 30</i>, 565–581. https://doi.org/10.1007/s10869-014-9382-5',
+  },
+  Trachtman1999: {
+    short: 'Trachtman (1999)',
+    apa: 'Trachtman, R. (1999). The money taboo: Its effects in everyday life and in the practice of psychotherapy. <i>Clinical Social Work Journal, 27</i>(3), 275–288.',
+  },
+  Papp2009: {
+    short: 'Papp et al. (2009)',
+    apa: 'Papp, L. M., Cummings, E. M., & Goeke-Morey, M. C. (2009). For richer, for poorer: Money as a topic of marital conflict in the home. <i>Family Relations, 58</i>(1), 91–103. https://doi.org/10.1111/j.1741-3729.2008.00537.x',
+  },
+  Bowles2007: {
+    short: 'Bowles et al. (2007)',
+    apa: 'Bowles, H. R., Babcock, L., & Lai, L. (2007). Social incentives for gender differences in the propensity to initiate negotiations: Sometimes it does hurt to ask. <i>Organizational Behavior and Human Decision Processes, 103</i>(1), 84–103. https://doi.org/10.1016/j.obhdp.2006.09.001',
+  },
+  Klontz2011: {
+    short: 'Klontz et al. (2011)',
+    apa: 'Klontz, B., Britt, S. L., Mentzer, J., & Klontz, T. (2011). Money beliefs and financial behaviors: Development of the Klontz Money Script Inventory. <i>Journal of Financial Therapy, 2</i>(1). https://doi.org/10.4148/jft.v2i1.451',
+  },
+  Richardson2013: {
+    short: 'Richardson et al. (2013)',
+    apa: 'Richardson, T., Elliott, P., & Roberts, R. (2013). The relationship between personal unsecured debt and mental and physical health: A systematic review and meta-analysis. <i>Clinical Psychology Review, 33</i>(8), 1148–1162. https://doi.org/10.1016/j.cpr.2013.08.009',
+  },
+  ShapiroBurchell2012: {
+    short: 'Shapiro & Burchell (2012)',
+    apa: 'Shapiro, G. K., & Burchell, B. J. (2012). Measuring financial anxiety. <i>Journal of Neuroscience, Psychology, and Economics, 5</i>(2). https://doi.org/10.1037/a0027647',
+  },
+  Karlsson2009: {
+    short: 'Karlsson et al. (2009)',
+    apa: 'Karlsson, N., Loewenstein, G., & Seppi, D. (2009). The ostrich effect: Selective attention to information. <i>Journal of Risk and Uncertainty, 38</i>(2), 95–115. https://doi.org/10.1007/s11166-009-9060-6',
+  },
+  SamuelsonZeckhauser1988: {
+    short: 'Samuelson & Zeckhauser (1988)',
+    apa: 'Samuelson, W., & Zeckhauser, R. (1988). Status quo bias in decision making. <i>Journal of Risk and Uncertainty, 1</i>(1), 7–59. https://doi.org/10.1007/BF00055564',
+  },
+  RudolphCA2017: {
+    short: 'Rudolph, Lavigne et al. (2017)',
+    apa: 'Rudolph, C. W., Lavigne, K. N., & Zacher, H. (2017). Career adaptability: A meta-analysis of relationships with measures of adaptivity, adapting responses, and adaptation results. <i>Journal of Vocational Behavior, 98</i>, 17–34.',
+  },
+  RudolphJC2017: {
+    short: 'Rudolph, Katz et al. (2017)',
+    apa: 'Rudolph, C. W., Katz, I. M., Lavigne, K. N., & Zacher, H. (2017). Job crafting: A meta-analysis of relationships with individual differences, job characteristics, and work outcomes. <i>Journal of Vocational Behavior, 102</i>, 112–138. https://doi.org/10.1016/j.jvb.2017.05.008',
+  },
+  SheldonElliot1999: {
+    short: 'Sheldon & Elliot (1999)',
+    apa: 'Sheldon, K. M., & Elliot, A. J. (1999). Goal striving, need satisfaction, and longitudinal well-being: The self-concordance model. <i>Journal of Personality and Social Psychology, 76</i>(3), 482–497. https://doi.org/10.1037/0022-3514.76.3.482',
+  },
+  WrzesniewskiDutton2001: {
+    short: 'Wrzesniewski & Dutton (2001)',
+    apa: 'Wrzesniewski, A., & Dutton, J. E. (2001). Crafting a job: Revisioning employees as active crafters of their work. <i>Academy of Management Review, 26</i>(2), 179–201. https://doi.org/10.5465/amr.2001.4378011',
+  },
 };

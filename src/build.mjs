@@ -20,9 +20,10 @@ import * as theme07 from '../content/theme07.mjs';
 import * as theme08 from '../content/theme08.mjs';
 import * as theme09 from '../content/theme09.mjs';
 import * as theme10 from '../content/theme10.mjs';
+import * as theme11 from '../content/theme11.mjs';
 
 // 已完成的主題，依序放進手冊
-const parts = [theme01, theme02, theme03, theme04, theme05, theme06, theme07, theme08, theme09, theme10];
+const parts = [theme01, theme02, theme03, theme04, theme05, theme06, theme07, theme08, theme09, theme10, theme11];
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');

@@ -611,4 +611,84 @@ export const references = {
     short: 'Brewin et al. (2000)',
     apa: 'Brewin, C. R., Andrews, B., & Valentine, J. D. (2000). Meta-analysis of risk factors for posttraumatic stress disorder in trauma-exposed adults. <i>Journal of Consulting and Clinical Psychology, 68</i>(5), 748–766. https://doi.org/10.1037/0022-006X.68.5.748',
   },
+  Steel2007: {
+    short: 'Steel (2007)',
+    apa: 'Steel, P. (2007). The nature of procrastination: A meta-analytic and theoretical review of quintessential self-regulatory failure. <i>Psychological Bulletin, 133</i>(1), 65–94.',
+  },
+  SiroisPychyl2013: {
+    short: 'Sirois & Pychyl (2013)',
+    apa: 'Sirois, F., & Pychyl, T. (2013). Procrastination and the priority of short-term mood regulation: Consequences for future self. <i>Social and Personality Psychology Compass, 7</i>(2), 115–127. https://doi.org/10.1111/spc3.12011',
+  },
+  Wohl2010: {
+    short: 'Wohl et al. (2010)',
+    apa: 'Wohl, M. J. A., Pychyl, T. A., & Bennett, S. H. (2010). I forgive myself, now I can study: How self-forgiveness for procrastinating can reduce future procrastination. <i>Personality and Individual Differences, 48</i>(7), 803–808. https://doi.org/10.1016/j.paid.2010.01.029',
+  },
+  JonesBerglas1978: {
+    short: 'Jones & Berglas (1978)',
+    apa: 'Jones, E. E., & Berglas, S. (1978). Control of attributions about the self through self-handicapping strategies: The appeal of alcohol and the role of underachievement. <i>Personality and Social Psychology Bulletin, 4</i>, 200–206.',
+  },
+  Schwinger2014: {
+    short: 'Schwinger et al. (2014)',
+    apa: 'Schwinger, M., Wirthwein, L., Lemmer, G., & Steinmayr, R. (2014). Academic self-handicapping and achievement: A meta-analysis. <i>Journal of Educational Psychology, 106</i>(3), 744–761. https://doi.org/10.1037/a0035832',
+  },
+  FrostShows1993: {
+    short: 'Frost & Shows (1993)',
+    apa: 'Frost, R. O., & Shows, D. L. (1993). The nature and measurement of compulsive indecisiveness. <i>Behaviour Research and Therapy, 31</i>(7), 683–692. https://doi.org/10.1016/0005-7967(93)90121-A',
+  },
+  Rassin2007: {
+    short: 'Rassin (2007)',
+    apa: 'Rassin, E. (2007). A psychological theory of indecisiveness. <i>Netherlands Journal of Psychology, 63</i>, 1–11. https://doi.org/10.1007/BF03061056',
+  },
+  Schwartz2002: {
+    short: 'Schwartz et al. (2002)',
+    apa: 'Schwartz, B., Ward, A., Monterosso, J., Lyubomirsky, S., White, K., & Lehman, D. R. (2002). Maximizing versus satisficing: Happiness is a matter of choice. <i>Journal of Personality and Social Psychology, 83</i>(5), 1178–1197. https://doi.org/10.1037/0022-3514.83.5.1178',
+  },
+  Martell2001: {
+    short: 'Martell et al. (2001)',
+    apa: 'Martell, C. R., Addis, M. E., & Jacobson, N. S. (2001). <i>Depression in context: Strategies for guided action</i>. W. W. Norton.',
+  },
+  KoboriSalkovskis2013: {
+    short: 'Kobori & Salkovskis (2013)',
+    apa: 'Kobori, O., & Salkovskis, P. M. (2013). Patterns of reassurance seeking and reassurance-related behaviours in OCD and anxiety disorders. <i>Behavioural and Cognitive Psychotherapy, 41</i>(1), 1–23. https://doi.org/10.1017/S1352465812000665',
+  },
+  StarrDavila2008: {
+    short: 'Starr & Davila (2008)',
+    apa: 'Starr, L. R., & Davila, J. (2008). Excessive reassurance seeking, depression, and interpersonal rejection: A meta-analytic review. <i>Journal of Abnormal Psychology, 117</i>(4), 762–775. https://doi.org/10.1037/a0013866',
+  },
+  WhitesideLynam2001: {
+    short: 'Whiteside & Lynam (2001)',
+    apa: 'Whiteside, S. P., & Lynam, D. R. (2001). The Five Factor Model and impulsivity: Using a structural model of personality to understand impulsivity. <i>Personality and Individual Differences, 30</i>(4), 669–689.',
+  },
+  CydersSmith2008: {
+    short: 'Cyders & Smith (2008)',
+    apa: 'Cyders, M. A., & Smith, G. T. (2008). Emotion-based dispositions to rash action: Positive and negative urgency. <i>Psychological Bulletin, 134</i>(6), 807–828.',
+  },
+  WoodNeal2007: {
+    short: 'Wood & Neal (2007)',
+    apa: 'Wood, W., & Neal, D. T. (2007). A new look at habits and the habit–goal interface. <i>Psychological Review, 114</i>(4), 843–863. https://doi.org/10.1037/0033-295X.114.4.843',
+  },
+  Lally2010: {
+    short: 'Lally et al. (2010)',
+    apa: 'Lally, P., van Jaarsveld, C. H. M., Potts, H. W. W., & Wardle, J. (2010). How are habits formed: Modelling habit formation in the real world. <i>European Journal of Social Psychology, 40</i>(6), 998–1009. https://doi.org/10.1002/ejsp.674',
+  },
+  GollwitzerSheeran2006: {
+    short: 'Gollwitzer & Sheeran (2006)',
+    apa: 'Gollwitzer, P. M., & Sheeran, P. (2006). Implementation intentions and goal achievement: A meta-analysis of effects and processes. <i>Advances in Experimental Social Psychology, 38</i>, 69–119. https://doi.org/10.1016/S0065-2601(06)38002-1',
+  },
+  JackDill1992: {
+    short: 'Jack & Dill (1992)',
+    apa: 'Jack, D. C., & Dill, D. (1992). The Silencing the Self Scale: Schemas of intimacy associated with depression in women. <i>Psychology of Women Quarterly, 16</i>(1), 97–106. https://doi.org/10.1111/j.1471-6402.1992.tb00242.x',
+  },
+  StoeberOtto2006: {
+    short: 'Stoeber & Otto (2006)',
+    apa: 'Stoeber, J., & Otto, K. (2006). Positive conceptions of perfectionism: Approaches, evidence, challenges. <i>Personality and Social Psychology Review, 10</i>(4), 295–319. https://doi.org/10.1207/s15327957pspr1004_2',
+  },
+  Tice2001: {
+    short: 'Tice et al. (2001)',
+    apa: 'Tice, D. M., Bratslavsky, E., & Baumeister, R. F. (2001). Emotional distress regulation takes precedence over impulse control: If you feel bad, do it! <i>Journal of Personality and Social Psychology, 80</i>(1), 53–67.',
+  },
+  Baker2004: {
+    short: 'Baker et al. (2004)',
+    apa: 'Baker, T. B., Piper, M. E., McCarthy, D. E., Majeskie, M. R., & Fiore, M. C. (2004). Addiction motivation reformulated: An affective processing model of negative reinforcement. <i>Psychological Review, 111</i>(1), 33–51. https://doi.org/10.1037/0033-295X.111.1.33',
+  },
 };

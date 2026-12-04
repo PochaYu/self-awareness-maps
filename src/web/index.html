@@ -90,8 +90,9 @@ main { min-width: 0; max-width: 680px; padding-block: 56px 80px; }
 @media (max-width: 959px) {
   .shell { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .menu-btn { display: inline-block; }
+  /* align-self 要改回 stretch：沿用電腦版的 start 時，抽屜會長得和內容一樣高，超出螢幕的部分捲不到 */
   .nav {
-    position: fixed; z-index: 40; top: 0; left: 0; bottom: 0; height: auto; width: min(320px, 86vw); scrollbar-width: thin;
+    position: fixed; z-index: 40; top: 0; left: 0; bottom: 0; height: auto; align-self: stretch; width: min(320px, 86vw); scrollbar-width: thin;
     background: var(--surface); border-right: 1px solid var(--line);
     padding: calc(env(safe-area-inset-top, 0px) + 20px) 20px calc(env(safe-area-inset-bottom, 0px) + 28px) max(20px, env(safe-area-inset-left, 0px));
     transform: translateX(-105%); transition: transform .22s ease; visibility: hidden;
@@ -116,7 +117,14 @@ main { min-width: 0; max-width: 680px; padding-block: 56px 80px; }
 .nav-maps { display: none; margin: 2px 0 10px; }
 .nav-maps a { padding-left: 26px; font-size: 13.5px; }
 .nav-theme.open .nav-maps { display: block; }
-.nav-theme.open > a { color: var(--fg); }
+.nav-theme.here > a { color: var(--fg); }
+/* 主題右邊的小箭頭：子選單收起來時朝右，打開時朝下 */
+.nav-theme > a::after {
+  content: ''; flex: none; align-self: center; width: 6px; height: 6px; margin: 0 6px 0 auto;
+  border: solid var(--faint); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); transition: transform .15s ease;
+}
+.nav-theme > a:hover::after { border-color: var(--muted); }
+.nav-theme.open > a::after { transform: rotate(45deg); }
 .nav-empty { color: var(--muted); padding-left: 12px; }
 .nav-hit small { color: var(--faint); display: block; font-size: 12px; }
 
@@ -381,7 +389,7 @@ tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
   .hotlines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .levels li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
-@media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .nav, .nav-theme > a::after { transition: none; } }
 </style>
 
 <header class="bar"><div class="bar-in">
@@ -429,19 +437,32 @@ tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
         ${fixed.map(([id, t]) => `<a href="#${id}" data-route="${id}">${esc(t)}</a>`).join('')}</div>
       <div class="nav-group"><div class="nav-label">十二個主題</div>
         ${B.themes.map((t) => `<div class="nav-theme themed" ${tv(t.color)} data-theme-id="${t.id}">
-          <a href="#theme-${t.id}" data-route="theme-${t.id}"><span class="num">${t.id}</span><span>${esc(t.name)}</span></a>
-          <div class="nav-maps">${t.maps.map((no) => `<a href="#map-${no}" data-route="map-${no}"><span class="num">${no}</span><span>${esc(byNo[no].title)}</span></a>`).join('')}</div>
+          <a href="#theme-${t.id}" data-route="theme-${t.id}" aria-expanded="false" aria-controls="nav-maps-${t.id}"><span class="num">${t.id}</span><span>${esc(t.name)}</span></a>
+          <div class="nav-maps" id="nav-maps-${t.id}">${t.maps.map((no) => `<a href="#map-${no}" data-route="map-${no}"><span class="num">${no}</span><span>${esc(byNo[no].title)}</span></a>`).join('')}</div>
         </div>`).join('')}</div>`;
   }
+  // curTheme：目前所在的主題（主題頁或它的地圖）。folded：使用者把這個主題的子選單收起來了，換到別的主題時重設。
+  let curTheme = null, folded = false;
+  function setOpen(row, open) {
+    row.classList.toggle('open', open);
+    row.firstElementChild.setAttribute('aria-expanded', String(open));
+  }
   function markNav(route, themeId) {
+    if (themeId !== curTheme) { curTheme = themeId; folded = false; }
     document.querySelectorAll('.nav [aria-current]').forEach((a) => a.removeAttribute('aria-current'));
-    document.querySelectorAll('.nav-theme').forEach((el) => el.classList.toggle('open', el.dataset.themeId === themeId));
+    document.querySelectorAll('.nav-theme').forEach((row) => {
+      const here = row.dataset.themeId === themeId;
+      row.classList.toggle('here', here);
+      setOpen(row, here && !folded);
+    });
     const cur = document.querySelector(`#nav-list [data-route="${route}"]`);
-    if (cur) {
-      cur.setAttribute('aria-current', 'page');
-      const nav = $('nav'), r = cur.getBoundingClientRect(), n = nav.getBoundingClientRect();
-      if (r.top < n.top + 60 || r.bottom > n.bottom - 20) nav.scrollTop += r.top - n.top - n.height / 3;
-    }
+    if (!cur) return;
+    cur.setAttribute('aria-current', 'page');
+    // 子選單收起來時，改讓所屬主題那一行出現在目錄裡；目錄被搜尋結果取代時就不捲
+    const shown = [cur, cur.closest('.nav-theme')?.firstElementChild].find((el) => el && el.getClientRects().length);
+    if (!shown) return;
+    const nav = $('nav'), r = shown.getBoundingClientRect(), n = nav.getBoundingClientRect();
+    if (r.top < n.top + 60 || r.bottom > n.bottom - 20) nav.scrollTop += r.top - n.top - n.height / 3;
   }
   function search() {
     const q = $('q').value.trim().toLowerCase();
@@ -630,9 +651,18 @@ tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
   $('menu-btn').addEventListener('click', () => (document.body.classList.contains('nav-open') ? closeNav() : openNav()));
   $('backdrop').addEventListener('click', closeNav);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeNav(); });
+  // 點主題會打開主題頁和它的子選單；已經在這個主題裡（主題頁或它的地圖）時，再點一下只收合或展開子選單，不換頁
   $('nav').addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]');
-    if (a && a.getAttribute('href') === location.hash) closeNav();
+    if (!a) return;
+    const row = a.parentElement;
+    if (row.matches('.nav-theme') && row.dataset.themeId === curTheme) {
+      e.preventDefault();
+      folded = row.classList.contains('open');
+      setOpen(row, !folded);
+      return;
+    }
+    if (a.getAttribute('href') === location.hash) closeNav();
   });
 
   fetch('book.json')

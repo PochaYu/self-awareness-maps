@@ -390,38 +390,51 @@ tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
   .hotlines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .levels li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
-/* ---------- 調節工具箱（content/tools.mjs），顏色跟著容納之窗的區域 ---------- */
+/* ---------- 調節工具箱（content/tools.mjs）：全部用「回到窗內」的綠色，區域只用文字標示 ---------- */
 .sos { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin-top: 28px; background: var(--tc-soft); border-color: var(--tc-line); }
 .sos b { font-family: var(--serif); font-size: 20px; font-weight: 600; letter-spacing: .04em; color: var(--tc-ink); }
 .sos span { color: var(--muted); font-size: 15px; }
 .sos .go { margin-left: auto; color: var(--tc-ink); font-weight: 500; }
 .sos:hover { border-color: var(--tc); }
+.xref, .mod p a { color: var(--tc-ink, var(--brand)); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.howto.tool li::before { color: var(--tc-ink); }
 .tzones { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
-.tzone .zh { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 8px; }
+.tzone .zh { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
 .tzone .zh b { font-family: var(--serif); font-size: 21px; font-weight: 600; letter-spacing: .04em; color: var(--tc-ink); }
 .tzone .zh .label { color: var(--muted); font-weight: 500; }
+.tzone .zs { margin: 4px 0 6px; font-size: 15px; line-height: 1.7; color: var(--muted); }
 .tlist > li + li { border-top: 1px solid var(--line); }
-.tlist a, .tlist .soon { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 2px 12px; align-items: baseline; padding: 12px 0; }
+.tlist a { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 2px 12px; align-items: baseline; padding: 12px 0; }
+.tlist > li:last-child a { padding-bottom: 0; }
 .tlist .no { font-family: var(--serif); font-weight: 600; color: var(--tc-ink); font-variant-numeric: tabular-nums; }
 .tlist .tt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; font-weight: 700; }
 .tlist .when { grid-column: 2 / -1; color: var(--muted); font-size: 14.5px; line-height: 1.65; }
 .tlist .time { grid-row: 1; grid-column: 3; font-size: 13.5px; color: var(--muted); white-space: nowrap; }
 .tlist a:hover .tt > span:first-child { color: var(--tc-ink); }
-.tlist .soon .tt > span:first-child { color: var(--muted); font-weight: 500; }
-.tlist .todo { font-size: 12.5px; font-weight: 500; color: var(--faint); border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; }
 .tool-meta { margin-top: 18px; }
 .tool-meta .chip { background: var(--surface); }
+.tool-how > * + * { margin-top: 20px; }
+.tool-how .label { display: block; margin-bottom: 8px; }
+/* 一行一項；電腦上用 subgrid 讓說明文字對齊同一欄 */
+.strip { display: grid; grid-template-columns: max-content minmax(0, 1fr); row-gap: 6px; }
+.strip li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: 20px; align-items: baseline; min-width: 0; padding: 11px 16px; border-radius: 12px; background: var(--tc-soft); line-height: 1.55; }
+@supports not (grid-template-columns: subgrid) { .strip li { display: flex; flex-wrap: wrap; gap: 2px 12px; } }
+.strip .hd { display: flex; align-items: baseline; gap: 6px; font-weight: 700; color: var(--tc-ink); }
+.strip .big { font-family: var(--serif); font-size: 24px; font-weight: 600; line-height: 1; }
+.strip .tx { font-size: 14.5px; color: var(--muted); }
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.split .label { color: var(--tc-ink); }
 .rhythm { display: grid; gap: 6px; }
 .rhythm .lab { display: block; margin-bottom: 6px; font-size: 13.5px; font-weight: 700; letter-spacing: .06em; color: var(--tc-ink); }
 .rhythm .cells { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); height: 44px; border-radius: 10px; overflow: hidden; }
 .rhythm .cells i { display: grid; place-items: center; font-style: normal; font-size: 14px; font-weight: 700; transition: background .3s ease, color .3s ease; }
 .rhythm .cells i + i { border-left: 1px solid color-mix(in oklab, currentColor 25%, transparent); }
-.rhythm .in .cells { background: var(--tc-soft); color: var(--tc-ink); box-shadow: inset 0 0 0 1px var(--tc-line); }
-.rhythm .out .cells { background: var(--tc); color: #fff; }
-.rhythm .in i.on { background: color-mix(in oklab, var(--tc) 40%, var(--surface)); color: #fff; }
-.rhythm .out i.on { background: color-mix(in oklab, var(--tc) 62%, #000); }
+.rhythm .p1 .cells { background: var(--tc-soft); color: var(--tc-ink); box-shadow: inset 0 0 0 1px var(--tc-line); }
+.rhythm .p2 .cells { background: var(--tc); color: #fff; }
+.rhythm .p1 i.on { background: color-mix(in oklab, var(--tc) 40%, var(--surface)); color: #fff; }
+.rhythm .p2 i.on { background: color-mix(in oklab, var(--tc) 62%, #000); }
 .rhythm-cap { margin-top: 8px; font-size: 13.5px; color: var(--muted); }
-.pace { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin: 14px 0 22px; }
+.pace { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-top: 14px; }
 .pace button {
   font: inherit; font-size: 14.5px; font-weight: 700; color: var(--tc-ink); background: var(--surface); cursor: pointer;
   border: 1px solid var(--tc-line); border-radius: 999px; padding: 7px 18px;
@@ -429,15 +442,30 @@ tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
 .pace button:hover { border-color: var(--tc); }
 .pace button[aria-pressed="true"] { background: var(--tc); border-color: var(--tc); color: #fff; }
 .pace-status { font-size: 14.5px; font-weight: 500; color: var(--tc-ink); }
-.howto.tool li::before { color: var(--tc-ink); }
-.variant { margin-top: 14px; border: 1px dashed var(--tc); border-radius: 12px; padding: 14px 18px; }
-.variant .label, .caution .label { display: block; margin-bottom: 4px; }
+.say { border-left: 3px solid var(--tc); background: var(--tc-soft); border-radius: 0 12px 12px 0; padding: 14px 18px; }
+.senses li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.senses .s { font-family: var(--serif); font-size: 21px; font-weight: 600; line-height: 1.3; color: var(--tc-ink); }
+.variant { border: 1px dashed var(--tc); border-radius: 12px; padding: 14px 18px; }
+.variant .label, .caution .label, .say .label { display: block; margin-bottom: 4px; }
 .caution { margin-top: 16px; background: var(--amber-soft); border-radius: 12px; padding: 16px 18px; }
 .caution .label { color: var(--amber); }
-.mod p a { color: var(--tc-ink); text-decoration: underline; text-underline-offset: 3px; }
+/* 個人安全計畫 */
+.urgent { border-color: color-mix(in oklab, var(--hot) 45%, var(--line)); background: color-mix(in oklab, var(--hot) 6%, var(--surface)); color: color-mix(in oklab, var(--hot) 82%, #000); font-weight: 700; }
+.plan > li { display: grid; grid-template-columns: 42px minmax(0, 1fr); padding: 16px 0; border-top: 1px solid var(--line); }
+.plan > li:first-child { padding-top: 0; border-top: 0; }
+.plan > li:last-child { padding-bottom: 0; }
+.plan .n { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--tc); color: #fff; font-family: var(--serif); font-weight: 600; }
+.plan b { display: block; font-weight: 700; color: var(--tc-ink); line-height: 1.8; }
+.plan .eg { margin-top: 4px; font-size: 15px; color: var(--muted); }
+.plan .hotlines { margin-top: 14px; padding-top: 14px; }
+.reason { background: var(--tc-soft); border-color: var(--tc-line); }
 @media (max-width: 680px) {
   .sos .go { margin-left: 0; }
   .rhythm .cells { height: 40px; }
+  .rhythm .cells i { font-size: 13px; }
+  .split, .strip { grid-template-columns: minmax(0, 1fr); }
+  .strip li { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; }
+  .plan > li { grid-template-columns: 38px minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .nav, .nav-theme > a::after, .rhythm .cells i { transition: none; } }
 </style>
@@ -449,7 +477,7 @@ tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
 <div class="backdrop" id="backdrop"></div>
 <div class="shell">
   <nav class="nav" id="nav" aria-label="目錄">
-    <div class="search"><input id="q" type="search" placeholder="搜尋地圖，例如：拖延" aria-label="搜尋地圖" autocomplete="off"></div>
+    <div class="search"><input id="q" type="search" placeholder="搜尋地圖或工具，例如：拖延" aria-label="搜尋地圖和工具" autocomplete="off"></div>
     <div id="nav-results" hidden></div>
     <div id="nav-list"><p class="nav-empty">目錄載入中……</p></div>
   </nav>
@@ -471,6 +499,11 @@ tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
 
   const tv = (color) => `style="--tc:${color}"`;
   const ev = (lv) => `<span class="ev ${lv}">${esc(B.front.evidenceLevels[lv].label)}</span>`;
+  // 內文提到的「工具 06」「地圖 070」「量尺 A」都可以點（先跳脫，再把這幾種字樣換成連結）
+  const xref = (s) => esc(s)
+    .replace(/工具 (\d\d)(「[^」]+」)?/g, (m, no) => `<a class="xref" href="#tool-${no}">${m}</a>`)
+    .replace(/地圖 (\d{3})/g, (m, no) => `<a class="xref" href="#map-${no}">${m}</a>`)
+    .replace(/量尺 ([ABC])/g, (m, k) => `<a class="xref" href="#scale-${k.toLowerCase()}">${m}</a>`);
   const mh = (n, title) => `<h2 class="mh">${n ? `<span class="n">${n}</span>` : ''}<span>${esc(title)}</span></h2>`;
   const foot = () => `<footer class="foot">
       <span>${esc(B.front.book.disclaimer)}。有立即危險請撥 119 或 110；需要有人聊聊，可以撥衛福部安心專線 1925（24 小時）。</span></footer>`;
@@ -484,10 +517,11 @@ tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
       <div class="nav-group"><div class="nav-label">開始之前</div>
         ${fixed.map(([id, t]) => `<a href="#${id}" data-route="${id}">${esc(t)}</a>`).join('')}</div>
       <div class="nav-group"><div class="nav-label">難受的時候</div>
-        <div class="nav-theme themed" ${tv(TB.zones[2].color)} data-theme-id="tools">
+        <div class="nav-theme themed" ${tv(TB.color)} data-theme-id="tools">
           <a href="#tools" data-route="tools" aria-expanded="false" aria-controls="nav-maps-tools"><span>${esc(TB.title)}</span></a>
-          <div class="nav-maps" id="nav-maps-tools">${TB.tools.filter((t) => t.ready).map((t) => `<a href="#tool-${t.no}" data-route="tool-${t.no}"><span class="num">${t.no}</span><span>${esc(t.title)}</span></a>`).join('')}</div>
-        </div></div>
+          <div class="nav-maps" id="nav-maps-tools">${TB.tools.map((t) => `<a href="#tool-${t.no}" data-route="tool-${t.no}"><span class="num">${t.no}</span><span>${esc(t.title)}</span></a>`).join('')}</div>
+        </div>
+        <a class="themed" ${tv(TB.color)} href="#safety-plan" data-route="safety-plan">${esc(TB.safety.title)}</a></div>
       <div class="nav-group"><div class="nav-label">十二個主題</div>
         ${B.themes.map((t) => `<div class="nav-theme themed" ${tv(t.color)} data-theme-id="${t.id}">
           <a href="#theme-${t.id}" data-route="theme-${t.id}" aria-expanded="false" aria-controls="nav-maps-${t.id}"><span class="num">${t.id}</span><span>${esc(t.name)}</span></a>
@@ -524,9 +558,13 @@ tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
     if (!q) return;
     const hits = B.maps.filter((m) => [m.no, m.title, m.en, m.tagline, themeById[m.theme].name, ...m.understand.points]
       .join(' ').toLowerCase().includes(q)).slice(0, 40);
-    $('nav-results').innerHTML = hits.length
-      ? `<div class="nav-group"><div class="nav-label">找到 ${hits.length} 張地圖</div>${hits.map((m) => `<a class="nav-hit themed" ${tv(themeById[m.theme].color)} href="#map-${m.no}"><span class="num">${m.no}</span><span>${esc(m.title)}<small>${esc(themeById[m.theme].name)}</small></span></a>`).join('')}</div>`
-      : `<p class="nav-empty">找不到「${esc(q)}」。可以換個詞，例如「焦慮」「關係」「工作」。</p>`;
+    const TB = B.front.toolbox;
+    const tools = [...TB.tools.map((t) => ({ ...t, href: `#tool-${t.no}` })), { ...TB.safety, no: '＋', when: [], href: '#safety-plan' }]
+      .filter((t) => [t.title, t.en, t.tagline, t.brief, ...t.when].join(' ').toLowerCase().includes(q));
+    $('nav-results').innerHTML = hits.length || tools.length
+      ? `${tools.length ? `<div class="nav-group"><div class="nav-label">找到 ${tools.length} 個工具</div>${tools.map((t) => `<a class="nav-hit themed" ${tv(TB.color)} href="${t.href}"><span class="num">${t.no}</span><span>${esc(t.title)}<small>${esc(TB.title)}</small></span></a>`).join('')}</div>` : ''}
+        ${hits.length ? `<div class="nav-group"><div class="nav-label">找到 ${hits.length} 張地圖</div>${hits.map((m) => `<a class="nav-hit themed" ${tv(themeById[m.theme].color)} href="#map-${m.no}"><span class="num">${m.no}</span><span>${esc(m.title)}<small>${esc(themeById[m.theme].name)}</small></span></a>`).join('')}</div>` : ''}`
+      : `<p class="nav-empty">找不到「${esc(q)}」。可以換個詞，例如「焦慮」「關係」「呼吸」。</p>`;
   }
 
   // ---------- 各頁 ----------
@@ -556,7 +594,7 @@ tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
           <p class="desc">把看不見的情緒、想法和行為模式，畫成可以對照的地圖。每張地圖都標明理論來源和證據等級，給自己一個安靜整理的空間。</p>
           <p class="meta">${esc(bk.edition.split('　')[0])}・${B.themes.length} 個主題・${B.maps.length} 張地圖</p></div>
       </section>
-      <a class="mod sos themed" ${tv(B.front.toolbox.zones[2].color)} href="#tools"><b>現在很難受？</b>
+      <a class="mod sos themed" ${tv(B.front.toolbox.color)} href="#tools"><b>現在很難受？</b>
         <span>先看看自己在容納之窗的哪一區，再挑一個幾分鐘就能做的方法。</span><span class="go">調節工具箱 →</span></a>
       ${last ? `<a class="mod resume themed" ${tv(themeById[last.theme].color)} href="#map-${last.no}"><span class="label">上次讀到</span>
         <span class="rt">${last.no}　${esc(last.title)}</span><span class="go">繼續閱讀 →</span></a>` : ''}
@@ -682,57 +720,85 @@ tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
       ${foot()}</article>`;
   }
 
-  // ---------- 調節工具箱 ----------
+  // ---------- 調節工具箱：全部用綠色，區域只用文字標示 ----------
   function viewTools() {
     const TB = B.front.toolbox;
-    const row = (t) => {
-      const inner = `<span class="no">${t.no}</span><span class="tt"><span>${esc(t.title)}</span>${ev(t.ready ? t.evidence.level : t.level)}${t.ready ? '' : '<span class="todo">待製作</span>'}</span>
-        <span class="time">${esc(t.time)}</span><span class="when">${esc(Array.isArray(t.when) ? t.when.join('；') : t.when)}</span>`;
-      return `<li>${t.ready ? `<a href="#tool-${t.no}">${inner}</a>` : `<div class="soon">${inner}</div>`}</li>`;
-    };
-    return `<div class="themed" ${tv(TB.zones[2].color)}>
-      <header class="mod theme-head"><span class="eyebrow">Toolbox</span><h1>${esc(TB.title)}</h1><p class="lead">${esc(TB.lead)}</p>
-        <p class="note">不確定自己在哪一區？可以先看<a href="#scale-b">量尺 B 容納之窗</a>。</p></header>
-      <div class="tzones">${TB.zones.map((z) => `<section class="mod tzone themed" ${tv(z.color)}>
-          <h2 class="zh"><b>${esc(z.name)}</b><span class="label">${esc(z.scale)}・${esc(z.goal)}</span></h2>
-          <ol class="tlist">${TB.tools.filter((t) => t.zone === z.key || t.also === z.key).map(row).join('')}</ol></section>`).join('')}
-        <section class="mod tzone themed" ${tv('#4A55A2')}>
-          <h2 class="zh"><b>事先準備</b><span class="label">狀態好的時候先寫好</span></h2>
-          <ol class="tlist">${row({ ...TB.safety, no: '＋' })}</ol></section></div>${foot()}</div>`;
+    const row = (t, href) => `<li><a href="${href}"><span class="no">${t.no}</span><span class="tt"><span>${esc(t.title)}</span>${ev(t.evidence.level)}</span>
+        <span class="time">${esc(t.time)}</span><span class="when">${esc(t.brief)}</span></a></li>`;
+    return `<div class="themed" ${tv(TB.color)}>
+      <header class="mod theme-head"><span class="eyebrow">Toolbox</span><h1>${esc(TB.title)}</h1><p class="lead">${esc(TB.lead)}</p></header>
+      <div class="tzones">
+        <section class="mod">${mh('', '怎麼用')}<ol class="howto one tool">${TB.howTo.map(([t, d]) => `<li><div><b>${esc(t)}</b><span>${xref(d)}</span></div></li>`).join('')}</ol></section>
+        ${TB.zones.map((z) => `<section class="mod tzone">
+          <h2 class="zh"><b>${esc(z.name)}</b><span class="label">${esc(z.scale)}・${esc(z.goal)}</span></h2><p class="zs">${esc(z.signs)}</p>
+          <ol class="tlist">${TB.tools.filter((t) => t.zone === z.key || t.also === z.key).map((t) => row(t, `#tool-${t.no}`)).join('')}</ol></section>`).join('')}
+        <section class="mod tzone"><h2 class="zh"><b>事先準備</b><span class="label">狀態好的時候先寫好</span></h2>
+          <ol class="tlist">${row({ ...TB.safety, no: '＋' }, '#safety-plan')}</ol></section></div>
+      <p class="note">${esc(TB.note)}</p>${foot()}</div>`;
   }
+
+  const relTool = (r) => { const rm = byNo[r.no], rc = rm ? themeById[rm.theme].color : B.front.toolbox.color;
+    return `<li class="themed" style="--tc:${rc};--rc:var(--tc-ink)"><a href="#map-${r.no}"><span class="no">${r.no}</span><span>${esc(rm ? rm.title : r.name)}</span></a></li>`; };
+  const toolMeta = (t) => `<section class="mod meta2">
+        <div class="evidence"><span class="label">依據與證據等級</span>${ev(t.evidence.level)}<p>${esc(t.evidence.note)}</p><div class="refs">${esc(t.evidence.cite)}</div></div>
+        <div class="related"><span class="label">相關的地圖</span><ul>${t.related.map(relTool).join('')}</ul></div></section>
+      <p class="closing">「${esc(t.closing)}」</p>`;
+  // 上一個、下一個：工具 01–09，最後是個人安全計畫
+  function toolPager(i) {
+    const TB = B.front.toolbox;
+    const seq = [...TB.tools.map((t) => ({ href: `#tool-${t.no}`, k: `工具 ${t.no}`, title: t.title })), { href: '#safety-plan', k: '事先準備', title: TB.safety.title }];
+    const prev = seq[i - 1] || { href: '#tools', k: '回到', title: TB.title }, next = seq[i + 1];
+    return `<nav class="pager" aria-label="上一個、下一個工具">
+        <a href="${prev.href}"><small>← ${esc(prev.k)}</small><span>${esc(prev.title)}</span></a>
+        ${next ? `<a class="next" href="${next.href}"><small>${esc(next.k)} →</small><span>${esc(next.title)}</span></a>` : `<a class="next" href="#tools"><small>回到 →</small><span>${esc(TB.title)}</span></a>`}</nav>`;
+  }
+
   function viewTool(t) {
     const TB = B.front.toolbox, z = TB.zones.find((x) => x.key === t.zone);
-    const ready = TB.tools.filter((x) => x.ready), i = ready.indexOf(t), next = ready[i + 1];
     const cells = (n) => Array.from({ length: n }, (_, k) => `<i>${k + 1}</i>`).join('');
-    const rel = (r) => { const rm = byNo[r.no], rc = rm ? themeById[rm.theme].color : z.color;
-      return `<li class="themed" style="--tc:${rc};--rc:var(--tc-ink)"><a href="#map-${r.no}"><span class="no">${r.no}</span><span>${esc(rm ? rm.title : r.name)}</span></a></li>`; };
-    return `<article class="themed mods" ${tv(z.color)}>
-      <header class="mod map-head"><div class="crumbs"><a href="#tools">調節工具箱・${esc(z.name)}</a><span>工具 ${t.no}</span></div>
+    const blocks = [
+      t.strip && `<div><span class="label">${esc(t.strip.title)}</span><ol class="strip">${t.strip.items.map((x) =>
+        `<li><span class="hd">${x.big ? `<span class="big">${esc(x.big)}</span>` : ''}<span>${esc(x.head)}</span></span><span class="tx">${esc(x.text)}</span></li>`).join('')}</ol></div>`,
+      t.split && `<div class="split">${t.split.map((c) => `<div class="tint"><h3 class="label">${esc(c.title)}</h3><ul class="dash">${c.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`,
+      t.rhythm && `<div class="pace-box"><div class="rhythm" style="grid-template-columns:${t.rhythm.phases.map((p) => `${p.n}fr`).join(' ')}">${t.rhythm.phases.map((p, k) =>
+        `<div class="p${k + 1}" style="--n:${p.n}"><span class="lab">${esc(p.label)}</span><div class="cells">${cells(p.n)}</div></div>`).join('')}</div>
+        <p class="rhythm-cap">${esc(t.rhythm.caption)}</p>
+        <div class="pace"><button type="button" data-pace="${t.no}" aria-pressed="false">${esc(t.rhythm.pace)}</button><span class="pace-status"></span></div></div>`,
+      `<ol class="howto one tool">${t.steps.map((x) => `<li><span>${xref(x)}</span></li>`).join('')}</ol>`,
+      t.say && `<div class="say"><span class="label">${esc(t.say.title)}</span><p>${esc(t.say.text)}</p></div>`,
+      t.senses && `<div><span class="label">${esc(t.senses.title)}</span><ul class="rows senses">${t.senses.items.map((x) => `<li><span class="s">${esc(x.sense)}</span><span>${esc(x.eg)}</span></li>`).join('')}</ul></div>`,
+      t.variant && `<div class="variant"><span class="label">${esc(t.variant.title)}</span><p>${esc(t.variant.text)}</p></div>`,
+    ].filter(Boolean).join('');
+    return `<article class="themed mods" ${tv(TB.color)}>
+      <header class="mod map-head"><div class="crumbs"><a href="#tools">調節工具箱・${esc(t.zoneLabel || z.name)}</a><span>工具 ${t.no}</span></div>
         <h1>${esc(t.title)}</h1><div class="en">${esc(t.en)}</div><p class="tagline">${esc(t.tagline)}</p>
         <ul class="chips tool-meta"><li class="chip">大約 ${esc(t.time)}</li><li class="chip">${esc(t.where)}</li></ul></header>
       <section class="mod">${mh('', '什麼時候用')}<ul class="dash">${t.when.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></section>
-      <section class="mod">${mh(1, '怎麼做')}
-        <div class="rhythm" style="grid-template-columns:${t.rhythm.in}fr ${t.rhythm.out}fr">
-          <div class="in" style="--n:${t.rhythm.in}"><span class="lab">吸氣・用鼻子</span><div class="cells">${cells(t.rhythm.in)}</div></div>
-          <div class="out" style="--n:${t.rhythm.out}"><span class="lab">吐氣・用嘴巴</span><div class="cells">${cells(t.rhythm.out)}</div></div></div>
-        <p class="rhythm-cap">${esc(t.rhythm.caption)}</p>
-        <div class="pace"><button type="button" data-pace="6" aria-pressed="false">跟著節奏做 1 分鐘</button><span class="pace-status"></span></div>
-        <ol class="howto one tool">${t.steps.map((x) => `<li><span>${esc(x)}</span></li>`).join('')}</ol>
-        <div class="variant"><span class="label">${esc(t.variant.title)}</span><p>${esc(t.variant.text)}</p></div></section>
-      <section class="mod">${mh(2, '為什麼有用')}<p>${esc(t.why)}</p>
-        <div class="caution"><span class="label">注意</span><p>${esc(t.caution)}</p></div></section>
+      <section class="mod">${mh(1, '怎麼做')}<div class="tool-how">${blocks}</div></section>
+      <section class="mod">${mh(2, '為什麼有用')}<p>${xref(t.why)}</p>
+        <div class="caution"><span class="label">注意</span><p>${xref(t.caution)}</p></div></section>
       <section class="mod">${mh(3, '記錄效果')}<p>做之前和做之後，用<a href="#scale-a">量尺 A 情緒強度</a>（0–10）各打一次分數。降 1–2 分就算有幫助；試了幾次都沒感覺，就換一個工具。</p></section>
-      <section class="mod meta2">
-        <div class="evidence"><span class="label">依據與證據等級</span>${ev(t.evidence.level)}<p>${esc(t.evidence.note)}</p><div class="refs">${esc(t.evidence.cite)}</div></div>
-        <div class="related"><span class="label">相關的地圖</span><ul>${t.related.map(rel).join('')}</ul></div></section>
-      <p class="closing">「${esc(t.closing)}」</p>
-      <nav class="pager" aria-label="工具箱、下一個工具">
-        <a href="#tools"><small>← 回到</small><span>調節工具箱</span></a>
-        ${next ? `<a class="next" href="#tool-${next.no}"><small>工具 ${next.no}　下一個 →</small><span>${esc(next.title)}</span></a>` : ''}</nav>
-      ${foot()}</article>`;
+      ${toolMeta(t)}${toolPager(TB.tools.indexOf(t))}${foot()}</article>`;
   }
 
-  // ---------- 呼吸節奏：按下按鈕後，每秒亮一格，跟著吸氣、吐氣 ----------
+  function viewSafety() {
+    const TB = B.front.toolbox, s = TB.safety, hot = B.front.howToUse.hotlines;
+    return `<article class="themed mods" ${tv(TB.color)}>
+      <header class="mod map-head"><div class="crumbs"><a href="#tools">調節工具箱・事先準備</a><span>個人安全計畫</span></div>
+        <h1>${esc(s.title)}</h1><div class="en">${esc(s.en)}</div><p class="tagline">${esc(s.tagline)}</p>
+        <ul class="chips tool-meta"><li class="chip">${esc(s.time)}</li><li class="chip">${esc(s.where)}</li></ul></header>
+      <section class="mod"><p>${esc(s.intro)}</p></section>
+      <p class="mod urgent">${esc(s.urgent)}</p>
+      <section class="mod">${mh('', '一步一步寫下來')}<ol class="plan">${s.steps.map((x, k) => `<li><span class="n">${k + 1}</span><div>
+          <b>${esc(x.title)}</b><p>${esc(x.prompt)}</p>${x.eg ? `<p class="eg">例如：${esc(x.eg)}</p>` : ''}
+          ${x.hotlines ? `<div class="hotlines">${hot.map(([n, d]) => `<div><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join('')}</div>` : ''}</div></li>`).join('')}</ol></section>
+      <section class="mod reason">${mh('', s.reason.title)}<p>${esc(s.reason.prompt)}</p></section>
+      <section class="mod">${mh('', '寫好以後')}<p>${esc(s.keep)}</p>
+        <p class="note" style="margin-top:12px">網頁版不會留下你寫的內容；可以寫在筆記本或手機的備忘錄裡。</p></section>
+      ${toolMeta(s)}${toolPager(TB.tools.length)}${foot()}</article>`;
+  }
+
+  // ---------- 跟著節奏做：按下按鈕後，每秒亮一格（呼吸是吸氣、吐氣；肌肉放鬆是繃緊、放鬆） ----------
   let pacer = null;
   function stopPace() {
     if (!pacer) return;
@@ -745,14 +811,18 @@ tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
     const btn = e.target.closest('[data-pace]');
     if (!btn) return;
     if (pacer) { stopPace(); return; }
-    const box = btn.closest('.mod'), cells = [...box.querySelectorAll('.rhythm i')], inN = box.querySelectorAll('.rhythm .in i').length;
-    const total = cells.length * Number(btn.dataset.pace);
+    const t = toolByNo[btn.dataset.pace], R = t.rhythm, box = btn.closest('.pace-box');
+    const cells = [...box.querySelectorAll('.rhythm i')];
+    // 每一段的結尾在第幾格，用來判斷現在是哪一段
+    const ends = R.phases.map((_, k) => R.phases.slice(0, k + 1).reduce((sum, p) => sum + p.n, 0));
+    const names = R.perStrip ? t.strip.items.map((x) => x.head) : null;
+    const total = cells.length * R.rounds;
     let k = 0;
     const tick = () => {
       if (k >= total) { stopPace(); return; }
-      const pos = k % cells.length;
+      const pos = k % cells.length, round = Math.floor(k / cells.length), say = R.phases[ends.findIndex((end) => pos < end)].say;
       cells.forEach((c, j) => c.classList.toggle('on', j === pos));
-      pacer.status.textContent = `${pos < inN ? '吸氣' : '吐氣'}・第 ${Math.floor(k / cells.length) + 1} 輪，共 ${btn.dataset.pace} 輪`;
+      pacer.status.textContent = names ? `${names[round]}・${say}（${round + 1}／${R.rounds}）` : `${say}・第 ${round + 1} 輪，共 ${R.rounds} 輪`;
       k += 1;
     };
     pacer = { btn, cells, status: box.querySelector('.pace-status'), label: btn.textContent, timer: setInterval(tick, 1000) };
@@ -773,8 +843,10 @@ tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
       html = viewTheme(themeById[h.slice(6)]); themeId = h.slice(6);
     } else if (h === 'tools') {
       html = viewTools(); themeId = 'tools';
-    } else if (/^tool-\d\d$/.test(h) && toolByNo[h.slice(5)]?.ready) {
+    } else if (/^tool-\d\d$/.test(h) && toolByNo[h.slice(5)]) {
       html = viewTool(toolByNo[h.slice(5)]); themeId = 'tools';
+    } else if (h === 'safety-plan') {
+      html = viewSafety();
     } else if (views[h]) html = views[h]();
     else { html = viewHome(); r = ''; }
     main.innerHTML = html;

@@ -11,6 +11,7 @@ import { references } from '../content/references.mjs';
 import { themes, topic } from '../content/catalog.mjs';
 import { book, evidenceLevels, howToUse, theories, blockMap, scales } from '../content/front.mjs';
 import { windowFigure } from './figures.mjs';
+import { toolbox } from '../content/tools.mjs';
 import * as theme01 from '../content/theme01.mjs';
 import * as theme02 from '../content/theme02.mjs';
 import * as theme03 from '../content/theme03.mjs';
@@ -294,6 +295,103 @@ function mapPages(m, theme, built) {
   return page('map', themeVars(theme.color), m.title, p1, { id: `map-${m.no}` }) + page('map', themeVars(theme.color), m.title, p2);
 }
 
+// ---------- 調節工具箱：總覽一頁、每個工具一頁、個人安全計畫一頁 ----------
+// 全部用「回到窗內」的綠色；區域只用文字標示
+const tbVars = themeVars(toolbox.color);
+const zoneText = (t) => {
+  const z = toolbox.zones.find((x) => x.key === t.zone);
+  return { name: t.zoneLabel || z.name, scale: t.scaleLabel || z.scale };
+};
+// 內文提到的「工具 06」「地圖 070」也可以點
+const xref = (s) => s
+  .replace(/工具 (\d\d)(「[^」]+」)?/g, (m, no) => `<a class="xref" href="#tool-${no}">${m}</a>`)
+  .replace(/地圖 (\d{3})/g, (m, no) => `<a class="xref" href="#map-${no}">${m}</a>`)
+  .replace(/量尺 ([ABC])/g, (m, k) => `<a class="xref" href="#scale-${k.toLowerCase()}">${m}</a>`);
+const badge = (lv) => `<span class="badge ${lv}">${evidenceLevels[lv].label}</span>`;
+const toolBottom = (t) => `<div class="bottom">
+      <div class="evidence"><div class="top">依據與證據等級 ${badge(t.evidence.level)}</div>
+        <p>${t.evidence.note}</p><div class="refs">${track(t.evidence.refs)}</div></div>
+      <div class="related"><span class="k">相關的地圖</span>${relatedHtml(t.related, built)}</div>
+    </div>`;
+
+function toolboxPage(firstToolPage) {
+  const tb = toolbox;
+  const row = (t, id, pg) => `<a class="tb-row" href="#${id}"><span class="no">${t.no}</span><span class="t">${t.title}</span>
+      <span class="tag">${t.brief}</span><span class="time">${t.time}</span><span>${badge(t.evidence.level)}</span><span class="pg">p.${pg}</span></a>`;
+  const toolRow = (t) => row(t, `tool-${t.no}`, firstToolPage + tb.tools.indexOf(t));
+  const zones = tb.zones.map((z) => `<div class="tb-zone"><div class="zh"><b>${z.name}</b><span>${z.scale}・${z.goal}</span><em>${z.signs}</em></div>
+      ${tb.tools.filter((t) => t.zone === z.key || t.also === z.key).map(toolRow).join('')}</div>`).join('');
+  const body = `
+    <div class="page-title"><span class="k">TOOLBOX</span><h1>${tb.title}</h1><p>${tb.lead}</p></div>
+    <div class="tb-steps">${tb.howTo.map(([t, d], i) => `<div><b>${i + 1}</b><span><strong>${t}</strong>${xref(d)}</span></div>`).join('')}</div>
+    <div class="tb-zones">${zones}
+      <div class="tb-zone"><div class="zh"><b>事先準備</b><span>狀態好的時候先寫好</span></div>
+        ${row({ ...tb.safety, no: '＋' }, 'safety-plan', firstToolPage + tb.tools.length)}</div></div>
+    <div class="where"><b>對我最有用的工具：</b><span>1 ______________</span><span>2 ______________</span><span>3 ______________</span></div>
+    <p class="refs">${tb.note}</p>`;
+  return page('', tbVars, tb.title, body, { id: 'tools' });
+}
+
+function toolPage(t) {
+  const z = zoneText(t);
+  const cells = (n) => Array.from({ length: n }, (_, i) => `<i>${i + 1}</i>`).join('');
+  const blocks = [
+    t.strip && `<div class="strip-wrap"><div class="k">${t.strip.title}</div><div class="strip" style="--n:${t.strip.items.length}">${t.strip.items.map((x) =>
+      `<div class="it"><div class="hd">${x.big ? `<span class="big">${x.big}</span>` : ''}<span>${x.head}</span></div><div class="tx">${x.text}</div></div>`).join('')}</div></div>`,
+    t.split && `<div class="split">${t.split.map((c) => `<div class="col"><h4>${c.title}</h4><ul>${c.items.map((x) => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`,
+    t.rhythm && `<div class="rhythm" style="grid-template-columns:${t.rhythm.phases.map((p) => `${p.n}fr`).join(' ')}">${t.rhythm.phases.map((p, i) =>
+      `<div class="p${i + 1}" style="--n:${p.n}"><span class="lab">${p.label}</span><div class="cells">${cells(p.n)}</div></div>`).join('')}</div>
+      <p class="rhythm-cap">${t.rhythm.caption}</p>`,
+    `<ol class="tool-steps">${t.steps.map((x, i) => `<li><span class="n">${i + 1}</span><span>${xref(x)}</span></li>`).join('')}</ol>`,
+    t.say && `<div class="say"><b>${t.say.title}</b>${t.say.text}</div>`,
+    t.senses && `<table class="senses"><thead><tr><th colspan="2">${t.senses.title}</th><th>我的</th></tr></thead><tbody>${t.senses.items.map((x) =>
+      `<tr><td>${x.sense}</td><td class="eg">${x.eg}</td><td></td></tr>`).join('')}</tbody></table>`,
+    t.variant && `<div class="variant"><b>${t.variant.title}</b>${t.variant.text}</div>`,
+  ].filter(Boolean).join('');
+  const body = `
+    <header class="map-head tool-head">
+      <div class="meta"><span>調節工具 ${t.no}｜${z.name}（${z.scale}）</span><span>大約 ${t.time}・${t.where}</span></div>
+      <h1 aria-level="2">${t.title}</h1><div class="en">${t.en}</div>
+      <div class="tagline">${t.tagline}</div>
+    </header>
+    <div class="tool-when"><span class="k">什麼時候用</span>${t.when.map((w) => `<span class="chip">${w}</span>`).join('')}</div>
+    <div class="sec"><span class="num">1</span>怎麼做</div>
+    ${blocks}
+    <div class="sec"><span class="num">2</span>為什麼有用</div>
+    <div class="tool-why"><div class="why">${xref(t.why)}</div><div class="caution"><b>注意</b>${xref(t.caution)}</div></div>
+    <div class="sec"><span class="num">3</span>試用紀錄</div>
+    <p class="try-note">${xref('做之前和做之後，用量尺 A（0–10）各打一次分數。降 1–2 分就算有幫助；試了幾次都沒感覺，就換一個工具。')}</p>
+    <table class="log"><thead><tr><th style="width:17%">日期</th><th style="width:13%">做之前</th><th style="width:13%">做之後</th><th>我注意到</th></tr></thead>
+      <tbody>${'<tr><td></td><td></td><td></td><td></td></tr>'.repeat(3)}</tbody></table>
+    ${toolBottom(t)}
+    <div class="closing">「${t.closing}」</div>`;
+  return page('tool', tbVars, t.title, body, { id: `tool-${t.no}` });
+}
+
+function safetyPage() {
+  const s = toolbox.safety;
+  const hot = howToUse.hotlines.map(([n, d]) => `<span><b>${n}</b>${d}</span>`).join('');
+  const steps = s.steps.map((x, i) => `<div class="sp">
+      <div class="sp-h"><span class="n">${i + 1}</span><b>${x.title}</b></div>
+      <p>${x.prompt}${x.eg ? `<span class="eg">例如：${x.eg}</span>` : ''}</p>
+      ${x.hotlines ? `<div class="sp-hot">${hot}</div><div class="ln"><span>我的心理師或醫師</span></div><div class="ln"><span>最近的急診</span></div>`
+    : '<div class="ln"></div><div class="ln"></div>'}</div>`).join('');
+  const body = `
+    <header class="map-head tool-head">
+      <div class="meta"><span>調節工具箱｜事先準備</span><span>${s.time}・${s.where}</span></div>
+      <h1 aria-level="2">${s.title}</h1><div class="en">${s.en}</div>
+      <div class="tagline">${s.tagline}</div>
+    </header>
+    <p class="sp-intro">${s.intro}</p>
+    <div class="sp-urgent">${s.urgent}</div>
+    <div class="sp-grid">${steps}</div>
+    <div class="sp-reason"><div class="sp-h"><span class="n">♡</span><b>${s.reason.title}</b><span class="p">${s.reason.prompt}</span></div><div class="ln"></div><div class="ln"></div></div>
+    <p class="try-note">${s.keep}</p>
+    ${toolBottom(s)}
+    <div class="closing">「${s.closing}」</div>`;
+  return page('tool', tbVars, s.title, body, { id: 'safety-plan' });
+}
+
 function referencesPages(theme) {
   const list = [...usedRefs].map((k) => references[k].apa)
     .sort((a, b) => a.replace(/<[^>]+>/g, '').localeCompare(b.replace(/<[^>]+>/g, ''), 'en'));
@@ -314,7 +412,8 @@ function tocPages(bookTheme, themeParts) {
   const front = `<div class="toc-front">
       ${link('howto', '怎麼使用這本手冊')}${link('theory', '理論基礎')}
       ${link('scale-a', `${scales.intensity.no}　${scales.intensity.title}`)}${link('scale-b', `${scales.window.no}　${scales.window.title}`)}
-      ${link('scale-c', `${scales.vocab.no}　${scales.vocab.title}`)}${link('refs', '參考文獻')}</div>`;
+      ${link('scale-c', `${scales.vocab.no}　${scales.vocab.title}`)}${link('tools', toolbox.title)}
+      ${link('safety-plan', toolbox.safety.title)}${link('refs', '參考文獻')}</div>`;
   const block = ({ theme, part }) => `<div class="toc-theme" style="${themeVars(theme.color)}">
       <a class="th" href="#theme-${theme.id}"><span class="id">${theme.id}</span><span class="lb">${theme.name}</span><i></i><span class="pg">${pageOf[`theme-${theme.id}`]}</span></a>
       <div class="tm">${part.maps.map((m) => link(`map-${m.no}`, `<b>${m.no}</b>${m.title}`)).join('')}</div></div>`;
@@ -337,6 +436,7 @@ const tocAfter = pageNo; // 目錄放在封面之後；先保留頁碼，等其�
 pageNo += TOC_PAGES;
 let rest = [howToPage(bookTheme), theoryPages(bookTheme),
   intensityPage(bookTheme), windowPage(bookTheme), vocabPage(bookTheme)].join('');
+rest += toolboxPage(pageNo + 2) + toolbox.tools.map(toolPage).join('') + safetyPage();
 for (const { part, theme } of themeParts) {
   rest += themeTitlePage(theme, part, pageNo + 2);
   rest += part.maps.map((m) => mapPages(m, theme, built)).join('');

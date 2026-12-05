@@ -33,12 +33,13 @@ const front = {
 };
 // 示意圖先在這裡畫好（和 PDF 同一支程式），網頁直接放進頁面
 front.scales.window.svg = { wide: windowFigure(scales.window, 'wide'), narrow: windowFigure(scales.window, 'narrow') };
-// 調節工具箱：已完成的工具附上引用和相關地圖的名稱；還沒寫的只有清單資料
-front.toolbox = { ...toolbox, tools: toolbox.tools.map((t) => (t.ready ? {
+// 調節工具箱：每個工具和安全計畫都附上引用和相關地圖的名稱
+const withCite = (t) => ({
   ...t,
   evidence: { ...t.evidence, cite: cite(t.evidence.refs) },
   related: t.related.map((no) => ({ no, name: topic(no).name })),
-} : t)) };
+});
+front.toolbox = { ...toolbox, tools: toolbox.tools.map(withCite), safety: withCite(toolbox.safety) };
 const themeList = parts.map(({ themeIntro, maps }) => {
   const t = themes.find((x) => x.id === themeIntro.id);
   return { id: t.id, name: t.name, color: t.color, lead: themeIntro.lead, maps: maps.map((m) => m.no) };

@@ -45,7 +45,41 @@ const maps = parts.flatMap(({ themeIntro, maps: ms }) => ms.map((m) => ({
 const refs = [...used].map((k) => references[k].apa)
   .sort((a, b) => a.replace(/<[^>]+>/g, '').localeCompare(b.replace(/<[^>]+>/g, ''), 'en'));
 
+const data = JSON.stringify({ front, themes: themeList, maps, refs });
+const page = await readFile(path.join(root, 'src/web/index.html'), 'utf8');
+
+// dist/web/：發布成 claude.ai 的 Artifact。平台會自己補上 <!doctype>、<head> 和一小段基本樣式，所以頁面原樣放
 await mkdir(out, { recursive: true });
-await writeFile(path.join(out, 'book.json'), JSON.stringify({ front, themes: themeList, maps, refs }));
-await writeFile(path.join(out, 'index.html'), await readFile(path.join(root, 'src/web/index.html'), 'utf8'));
-console.log(`✓ ${themeList.length} themes, ${maps.length} maps, ${refs.length} references → dist/web/`);
+await writeFile(path.join(out, 'book.json'), data);
+await writeFile(path.join(out, 'index.html'), page);
+
+// dist/site/：GitHub Pages 用的完整網頁。自己補上 Artifact 平台會加的外框和基本樣式，
+// 再把頁面開頭的 <title>、<meta>、字型和 <style> 移進 <head>
+const BODY_START = '\n<header class="bar">';
+if (page.split(BODY_START).length !== 2) throw new Error('src/web/index.html：找不到唯一的 <header class="bar">，無法分出 <head>');
+const [headPart, bodyPart] = page.split(BODY_START);
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const desc = `${book.title}：${book.subtitle}。${themeList.length} 個主題、${maps.length} 張自我覺察地圖；僅供個人使用，不能取代專業診斷或治療。`;
+// 分頁圖示是羅盤，和 The Meander 上的連結圖示一致
+const icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#fff" stroke="#4a55a2" stroke-width="2.5"/>'
+  + '<path d="M16 5.5l4 10.5h-8z" fill="#bd4f3a"/><path d="M16 26.5l-4-10.5h8z" fill="#4a55a2"/><circle cx="16" cy="16" r="1.6" fill="#fff"/></svg>';
+const site = path.join(root, 'dist/site');
+await mkdir(site, { recursive: true });
+await writeFile(path.join(site, 'book.json'), data);
+await writeFile(path.join(site, 'index.html'), `<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="${esc(desc)}">
+<meta property="og:title" content="${esc(book.title)}">
+<meta property="og:description" content="${esc(desc)}">
+<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon)}">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.5 system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+${headPart.trim()}
+</head>
+<body>${BODY_START}${bodyPart}</body>
+</html>
+`);
+console.log(`✓ ${themeList.length} themes, ${maps.length} maps, ${refs.length} references → dist/web/（Artifact）、dist/site/（GitHub Pages）`);

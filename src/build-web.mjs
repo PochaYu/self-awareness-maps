@@ -4,6 +4,7 @@
 
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 
@@ -80,13 +81,20 @@ const BODY_START = '\n<header class="bar">';
 if (page.split(BODY_START).length !== 2) throw new Error('src/web/index.html：找不到唯一的 <header class="bar">，無法分出 <head>');
 const [headPart, bodyPart] = page.split(BODY_START);
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-const desc = `${book.title}：${book.subtitle}。${themeList.length} 個主題、${maps.length} 張自我覺察地圖；僅供個人使用，不能取代專業診斷或治療。`;
-// 分頁圖示是羅盤，和 The Meander 上的連結圖示一致
-const icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#fff" stroke="#4a55a2" stroke-width="2.5"/>'
-  + '<path d="M16 5.5l4 10.5h-8z" fill="#bd4f3a"/><path d="M16 26.5l-4-10.5h8z" fill="#4a55a2"/><circle cx="16" cy="16" r="1.6" fill="#fff"/></svg>';
+const desc = `把看不見的情緒、想法和行為模式，畫成可以對照的地圖。${themeList.length} 個主題、${maps.length} 張地圖，加上調節工具箱。${book.disclaimer}。`;
+// 分享縮圖要寫完整網址
+const SITE_URL = 'https://pochayu.github.io/self-awareness-maps/';
 const site = path.join(root, 'dist/site');
 await mkdir(site, { recursive: true });
 await writeFile(path.join(site, 'book.json'), data);
+// 圖示和分享縮圖：src/web/assets/ 的檔案原樣複製（用 npm run build:icons 產生）。
+// 網址加上內容的雜湊，換圖之後瀏覽器和分享預覽才會抓新的。
+const assetsDir = path.join(root, 'src/web/assets'), asset = {};
+for (const f of await readdir(assetsDir)) {
+  const buf = await readFile(path.join(assetsDir, f));
+  await writeFile(path.join(site, f), buf);
+  asset[f] = `${f}?v=${createHash('sha256').update(buf).digest('hex').slice(0, 8)}`;
+}
 await writeFile(path.join(site, 'index.html'), `<!doctype html>
 <html lang="zh-Hant">
 <head>
@@ -94,9 +102,20 @@ await writeFile(path.join(site, 'index.html'), `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="description" content="${esc(desc)}">
-<meta property="og:title" content="${esc(book.title)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(book.title)}">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="${SITE_URL}">
+<meta property="og:title" content="${esc(`${book.title}｜${book.subtitle}`)}">
 <meta property="og:description" content="${esc(desc)}">
-<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon)}">
+<meta property="og:image" content="${SITE_URL}${asset['og.png']}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(`${book.title}：${book.subtitle}`)}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${asset['favicon.ico']}" sizes="32x32">
+<link rel="icon" href="${asset['icon.svg']}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${asset['apple-touch-icon.png']}">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.5 system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 ${headPart.trim()}
 </head>

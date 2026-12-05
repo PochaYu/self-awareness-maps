@@ -2,7 +2,7 @@
 //   icon.svg              瀏覽器分頁的小圖示：白色圓角方塊裡三圈等高線（同一個形狀依比例縮小，不放中心點）
 //   favicon.ico           同一個圖示的 16／32／48 px 版，給不支援 SVG 圖示的瀏覽器（例如 Safari）
 //   apple-touch-icon.png  iPhone「加入主畫面」的圖示，180×180；同一個圖案，線條細一點
-//   og.png                分享連結時的縮圖，1200×630，構圖照 PDF 封面
+//   og.png                分享連結時的縮圖，1200×630；文字放正中間，LINE 等從中間裁成正方形時也看得完整
 // 用法：npm run build:icons（需要 Playwright 和字型；GitHub Pages 部署時只複製這些檔案，不重新產生）
 
 import { writeFile, mkdir, rm } from 'node:fs/promises';
@@ -14,21 +14,6 @@ import { book } from '../content/front.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'src/web/assets');
 const BRAND = '#4a55a2', FG = '#1f2129', MUTED = '#545766';
-
-// 分享縮圖的等高線：和 PDF 封面同一個畫法（略帶起伏的橢圓）
-function rings({ cx, cy, radii, width, ops }) {
-  return radii.map((r, i) => {
-    const pts = [];
-    for (let a = 0; a <= 360; a += 6) {
-      const rad = (a * Math.PI) / 180, wob = 1 + 0.09 * Math.sin(3 * rad + i * 0.7) + 0.05 * Math.cos(5 * rad - i);
-      pts.push(`${(cx + r * wob * Math.cos(rad)).toFixed(2)} ${(cy + r * 0.78 * wob * Math.sin(rad)).toFixed(2)}`);
-    }
-    return `<path d="M ${pts.join(' L ')} Z" fill="none" stroke="${BRAND}" stroke-opacity="${ops[i]}" stroke-width="${width}" stroke-linejoin="round"/>`;
-  }).join('');
-}
-// 越往外越淡
-const fade = (n, from, step) => Array.from({ length: n }, (_, i) => (from - i * step).toFixed(2));
-const dot = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${BRAND}"/>`;
 
 // 圖示：三圈等高線，同一個形狀依比例縮小、幾乎同心（只往下偏一點點），像地圖上的一座小山。
 // 不放中心點：中心有點的話，縮小後看起來像眼睛。
@@ -50,11 +35,22 @@ const touchIcon = hillIcon(1.5, 0).replace('<svg ', '<svg width="180" height="18
 const fonts = ['noto-sans-tc/400.css', 'noto-sans-tc/700.css', 'noto-serif-tc/600.css', 'noto-serif-tc/700.css']
   .map((f) => `<link rel="stylesheet" href="${pathToFileURL(path.join(root, 'node_modules/@fontsource', f)).href}">`).join('');
 
+// 分享縮圖：文字放正中間（LINE 等會從中間裁成正方形），外面圍著一圈套一圈的等高線。
+// 每圈是同一個形狀依比例放大，所以不會互相交錯；越往外越淡。
+const frame = Array.from({ length: 8 }, (_, i) => {
+  const r = 345 + i * 46, pts = [];
+  for (let a = 0; a <= 360; a += 3) {
+    const t = (a * Math.PI) / 180, w = 1 + 0.06 * (Math.sin(2 * t + 0.6) + 0.7 * Math.cos(3 * t - 0.8));
+    pts.push(`${(600 + r * w * Math.cos(t)).toFixed(1)} ${(315 + r * 0.74 * w * Math.sin(t)).toFixed(1)}`);
+  }
+  return `<path d="M ${pts.join(' L ')} Z" fill="none" stroke="${BRAND}" stroke-opacity="${(0.5 - i * 0.05).toFixed(2)}" stroke-width="2" stroke-linejoin="round"/>`;
+}).join('');
+
 const ogCard = `
 <style>
   .card { position: relative; width: 1200px; height: 630px; background: #fff; overflow: hidden; font-family: 'Noto Sans TC', sans-serif; color: ${FG}; }
   .card svg.art { position: absolute; inset: 0; }
-  .inner { position: absolute; left: 96px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+  .inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
   .kicker { font-size: 20px; font-weight: 700; letter-spacing: .3em; color: ${BRAND}; }
   h1 { margin: 14px 0 0; font: 700 132px/1.1 'Noto Serif TC', serif; letter-spacing: .04em; }
   .sub { margin-top: 6px; font: 600 40px/1.3 'Noto Serif TC', serif; letter-spacing: .1em; color: ${MUTED}; }
@@ -62,7 +58,7 @@ const ogCard = `
   .desc { margin: 0; font-size: 26px; line-height: 1.7; }
 </style>
 <div class="card">
-  <svg class="art" viewBox="0 0 1200 630">${rings({ cx: 935, cy: 372, radii: Array.from({ length: 9 }, (_, i) => 48 + i * 38), width: 2, ops: fade(9, 0.5, 0.045) })}${dot(935, 372, 9)}</svg>
+  <svg class="art" viewBox="0 0 1200 630">${frame}</svg>
   <div class="inner">
     <div class="kicker">SELF-AWARENESS MAPS</div>
     <h1>${book.title}</h1>

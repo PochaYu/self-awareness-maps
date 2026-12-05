@@ -187,10 +187,6 @@ tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
 .hero .sub { font-family: var(--serif); font-weight: 500; font-size: 20px; color: var(--muted); letter-spacing: .2em; }
 .hero .desc { max-width: 25em; color: var(--muted); margin-top: 16px; }
 .hero .meta { font-size: 13px; color: var(--muted); letter-spacing: .08em; }
-.resume { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; margin-top: 32px; padding-block: 16px; }
-.resume .rt { font-weight: 700; }
-.resume .go { margin-left: auto; font-size: 14px; color: var(--tc-ink); }
-.resume:hover { border-color: var(--tc); }
 .quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .quick a {
   display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 16px 18px; line-height: 1.5;
@@ -491,10 +487,8 @@ tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
   const $ = (id) => document.getElementById(id);
   const main = $('main');
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const store = {
-    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
-    set(k, v) { try { localStorage.setItem(k, v); } catch { /* 沒有儲存空間時就不記 */ } },
-  };
+  // 舊版會在瀏覽器記住「上次讀到」哪張地圖；這個功能拿掉了，順手清掉留下的紀錄
+  try { localStorage.removeItem('last-map'); } catch { /* 無法使用儲存空間時略過 */ }
   let B, byNo, themeById, order, toolByNo;
 
   const tv = (color) => `style="--tc:${color}"`;
@@ -506,7 +500,8 @@ tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
     .replace(/量尺 ([ABC])/g, (m, k) => `<a class="xref" href="#scale-${k.toLowerCase()}">${m}</a>`);
   const mh = (n, title) => `<h2 class="mh">${n ? `<span class="n">${n}</span>` : ''}<span>${esc(title)}</span></h2>`;
   const foot = () => `<footer class="foot">
-      <span>${esc(B.front.book.disclaimer)}。有立即危險請撥 119 或 110；需要有人聊聊，可以撥衛福部安心專線 1925（24 小時）。</span></footer>`;
+      <span>${esc(B.front.book.disclaimer)}。有立即危險請撥 119 或 110；需要有人聊聊，可以撥衛福部安心專線 1925（24 小時）。</span>
+      <span>${esc(B.front.book.version)}・最後更新 ${esc(B.front.book.updated)}</span></footer>`;
 
   // ---------- 目錄 ----------
   function buildNav() {
@@ -583,7 +578,6 @@ tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
 
   function viewHome() {
     const bk = B.front.book, sc = B.front.scales;
-    const last = byNo[store.get('last-map')];
     const quick = [['howto', '怎麼使用這本手冊', '六個步驟・證據等級'], ['theory', '理論基礎', '八個心理學取向'],
       ['scale-a', sc.intensity.title, sc.intensity.no], ['scale-b', sc.window.title, sc.window.no],
       ['scale-c', sc.vocab.title, sc.vocab.no], ['refs', '參考文獻', `${B.refs.length} 筆・APA 第 7 版`]];
@@ -592,12 +586,10 @@ tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
         <div class="hero-in"><div class="eyebrow">Self-awareness maps</div>
           <h1>${esc(bk.title)}</h1><div class="sub">${esc(bk.subtitle)}</div>
           <p class="desc">把看不見的情緒、想法和行為模式，畫成可以對照的地圖。每張地圖都標明理論來源和證據等級，給自己一個安靜整理的空間。</p>
-          <p class="meta">${esc(bk.edition.split('　')[0])}・${B.themes.length} 個主題・${B.maps.length} 張地圖</p></div>
+          <p class="meta">${B.themes.length} 個主題・${B.maps.length} 張地圖</p></div>
       </section>
       <a class="mod sos themed" ${tv(B.front.toolbox.color)} href="#tools"><b>現在很難受？</b>
         <span>先看看自己在容納之窗的哪一區，再挑一個幾分鐘就能做的方法。</span><span class="go">調節工具箱 →</span></a>
-      ${last ? `<a class="mod resume themed" ${tv(themeById[last.theme].color)} href="#map-${last.no}"><span class="label">上次讀到</span>
-        <span class="rt">${last.no}　${esc(last.title)}</span><span class="go">繼續閱讀 →</span></a>` : ''}
       <h2 class="group-h">開始之前</h2>
       <div class="quick">${quick.map(([id, t, s]) => `<a href="#${id}"><b>${esc(t)}</b><small>${esc(s)}</small></a>`).join('')}</div>
       <h2 class="group-h">十二個主題</h2>
@@ -838,7 +830,7 @@ tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
     let html, r = h, themeId = null;
     if (/^map-\d{3}$/.test(h) && byNo[h.slice(4)]) {
       const m = byNo[h.slice(4)];
-      html = viewMap(m); themeId = m.theme; store.set('last-map', m.no);
+      html = viewMap(m); themeId = m.theme;
     } else if (/^theme-\d\d$/.test(h) && themeById[h.slice(6)]) {
       html = viewTheme(themeById[h.slice(6)]); themeId = h.slice(6);
     } else if (h === 'tools') {

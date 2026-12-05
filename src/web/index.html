@@ -518,7 +518,7 @@ tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
         <p class="lead">一次只看一張地圖就好。慢慢讀、勾選、寫下來，比一次讀完更有幫助。</p></header>
       <div class="mods">
         <section class="mod">${mh('', '使用一張地圖的六個步驟')}<ol class="howto">${h.steps.map(([t, d]) => `<li><div><b>${esc(t)}</b><span>${esc(d)}</span></div></li>`).join('')}</ol>
-          <p class="note" style="margin-top:16px">網頁版方便閱讀和查找；想勾選、書寫時，可以印出 PDF 版，或寫在自己的筆記本。</p></section>
+          <p class="note" style="margin-top:16px">網頁版方便閱讀和查找；想勾選或書寫時，可以寫在自己的筆記本裡。</p></section>
         <section class="mod">${mh('', '證據等級')}<ul class="rows levels">${Object.entries(B.front.evidenceLevels).map(([k, v]) => `<li>${ev(k)}<span>${esc(v.desc)}</span></li>`).join('')}</ul></section>
         <section class="mod">${mh('', '小提醒')}<ul class="dash">${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></section>
         <section class="mod help">${mh('', '什麼時候該找專業協助')}

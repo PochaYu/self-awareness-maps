@@ -3,6 +3,7 @@
 // 內容和 PDF 用同一份 content/*.mjs，改內容後兩邊都要重新產生。
 
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 
@@ -10,9 +11,22 @@ import { references } from '../content/references.mjs';
 import { themes, topic } from '../content/catalog.mjs';
 import { book, evidenceLevels, howToUse, theories, blockMap, scales } from '../content/front.mjs';
 import { windowFigure } from './figures.mjs';
+import { toolbox } from '../content/tools.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'dist/web');
+
+// 頁尾的「最後更新」：用這次產生網頁時所在 commit 的日期（臺灣時間，固定 UTC+8）。
+// content/ 或 src/ 還有沒提交的改動、或沒有 git 時，就用今天。
+function lastUpdated() {
+  const ymd = (ms) => new Date(ms + 8 * 3600e3).toISOString().slice(0, 10).replaceAll('-', '/');
+  const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  try {
+    if (!git('status', '--porcelain', '--', 'content', 'src')) return ymd(Number(git('log', '-1', '--format=%ct')) * 1000);
+  } catch { /* 沒有 git */ }
+  return ymd(Date.now());
+}
+const updated = lastUpdated();
 
 // 依檔名順序載入所有已完成的主題
 const themeFiles = (await readdir(path.join(root, 'content'))).filter((f) => /^theme\d\d\.mjs$/.test(f)).sort();
@@ -26,12 +40,19 @@ const cite = (keys) => keys.map((k) => {
 }).join('；');
 
 const front = {
-  book, evidenceLevels, howToUse, blockMap,
+  book: { ...book, version: book.edition.split('　')[0], updated }, evidenceLevels, howToUse, blockMap,
   theories: theories.map((t) => ({ ...t, cite: cite(t.refs) })),
   scales: Object.fromEntries(Object.entries(scales).map(([k, s]) => [k, { ...s, cite: cite(s.refs) }])),
 };
 // 示意圖先在這裡畫好（和 PDF 同一支程式），網頁直接放進頁面
 front.scales.window.svg = { wide: windowFigure(scales.window, 'wide'), narrow: windowFigure(scales.window, 'narrow') };
+// 調節工具箱：每個工具和安全計畫都附上引用和相關地圖的名稱
+const withCite = (t) => ({
+  ...t,
+  evidence: { ...t.evidence, cite: cite(t.evidence.refs) },
+  related: t.related.map((no) => ({ no, name: topic(no).name })),
+});
+front.toolbox = { ...toolbox, tools: toolbox.tools.map(withCite), safety: withCite(toolbox.safety) };
 const themeList = parts.map(({ themeIntro, maps }) => {
   const t = themes.find((x) => x.id === themeIntro.id);
   return { id: t.id, name: t.name, color: t.color, lead: themeIntro.lead, maps: maps.map((m) => m.no) };
@@ -82,4 +103,4 @@ ${headPart.trim()}
 <body>${BODY_START}${bodyPart}</body>
 </html>
 `);
-console.log(`✓ ${themeList.length} themes, ${maps.length} maps, ${refs.length} references → dist/web/（Artifact）、dist/site/（GitHub Pages）`);
+console.log(`✓ ${themeList.length} themes, ${maps.length} maps, ${refs.length} references → dist/web/（Artifact）、dist/site/（GitHub Pages）；頁尾：${front.book.version}・最後更新 ${updated}`);

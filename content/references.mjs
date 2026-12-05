@@ -67,6 +67,14 @@ export const references = {
     short: 'Zaccaro et al. (2018)',
     apa: 'Zaccaro, A., Piarulli, A., Laurino, M., Garbella, E., Menicucci, D., Neri, B., & Gemignani, A. (2018). How breath-control can change your life: A systematic review on psycho-physiological correlates of slow breathing. <i>Frontiers in Human Neuroscience, 12</i>, 353. https://doi.org/10.3389/fnhum.2018.00353',
   },
+  Fincham2023: {
+    short: 'Fincham et al. (2023)',
+    apa: 'Fincham, G. W., Strauss, C., Montero-Marin, J., & Cavanagh, K. (2023). Effect of breathwork on stress and mental health: A meta-analysis of randomised-controlled trials. <i>Scientific Reports, 13</i>, Article 432. https://doi.org/10.1038/s41598-022-27247-y',
+  },
+  Balban2023: {
+    short: 'Balban et al. (2023)',
+    apa: 'Balban, M. Y., Neri, E., Kogon, M. M., Weed, L., Nouriani, B., Jo, B., Holl, G., Zeitzer, J. M., Spiegel, D., & Huberman, A. D. (2023). Brief structured respiration practices enhance mood and reduce physiological arousal. <i>Cell Reports Medicine, 4</i>(1), Article 100895. https://doi.org/10.1016/j.xcrm.2022.100895',
+  },
   Borkovec1983a: {
     short: 'Borkovec, Robinson et al. (1983)',
     apa: 'Borkovec, T. D., Robinson, E., Pruzinsky, T., & DePree, J. A. (1983). Preliminary exploration of worry: Some characteristics and processes. <i>Behaviour Research and Therapy, 21</i>(1), 9–16. https://doi.org/10.1016/0005-7967(83)90121-3',
@@ -1118,5 +1126,42 @@ export const references = {
   Bockting2015: {
     short: 'Bockting et al. (2015)',
     apa: 'Bockting, C. L., Hollon, S. D., Jarrett, R. B., Kuyken, W., & Dobson, K. (2015). A lifetime approach to major depressive disorder: The contributions of psychological interventions in preventing relapse and recurrence. <i>Clinical Psychology Review, 41</i>, 16–26. https://doi.org/10.1016/j.cpr.2015.02.003',
+  },
+  // ── 調節工具箱（Zaccaro2018、Fincham2023、Balban2023 放在主題 01）──
+  Kinoshita2006: {
+    short: 'Kinoshita et al. (2006)',
+    apa: 'Kinoshita, T., Nagata, S., Baba, R., Kohmoto, T., & Iwagaki, S. (2006). Cold-water face immersion per se elicits cardiac parasympathetic activity. <i>Circulation Journal, 70</i>(6), 773–776. https://doi.org/10.1253/circj.70.773',
+  },
+  Singh2023: {
+    short: 'Singh et al. (2023)',
+    apa: 'Singh, B., Olds, T., Curtis, R., Dumuid, D., Virgara, R., Watson, A., Szeto, K., O’Connor, E., Ferguson, T., Eglitis, E., Miatke, A., Simpson, C. E. M., & Maher, C. (2023). Effectiveness of physical activity interventions for improving depression, anxiety and distress: An overview of systematic reviews. <i>British Journal of Sports Medicine, 57</i>(18), 1203–1209. https://doi.org/10.1136/bjsports-2022-106195',
+  },
+  Ensari2015: {
+    short: 'Ensari et al. (2015)',
+    apa: 'Ensari, I., Greenlee, T. A., Motl, R. W., & Petruzzello, S. J. (2015). Meta-analysis of acute exercise effects on state anxiety: An update of randomized controlled trials over the past 25 years. <i>Depression and Anxiety, 32</i>(8), 624–634. https://doi.org/10.1002/da.22370',
+  },
+  Najavits2002: {
+    short: 'Najavits (2002)',
+    apa: 'Najavits, L. M. (2002). <i>Seeking safety: A treatment manual for PTSD and substance abuse</i>. Guilford Press.',
+  },
+  Ferrari2019: {
+    short: 'Ferrari et al. (2019)',
+    apa: 'Ferrari, M., Hunt, C., Harrysunker, A., Abbott, M. J., Beath, A. P., & Einstein, D. A. (2019). Self-compassion interventions and psychosocial outcomes: A meta-analysis of RCTs. <i>Mindfulness, 10</i>(8), 1455–1473. https://doi.org/10.1007/s12671-019-01134-6',
+  },
+  Dreisoerner2021: {
+    short: 'Dreisoerner et al. (2021)',
+    apa: 'Dreisoerner, A., Junker, N. M., Schlotz, W., Heimrich, J., Bloemeke, S., Ditzen, B., & van Dick, R. (2021). Self-soothing touch and being hugged reduce cortisol responses to stress: A randomized controlled trial on stress, physical touch, and social identity. <i>Comprehensive Psychoneuroendocrinology, 8</i>, Article 100091. https://doi.org/10.1016/j.cpnec.2021.100091',
+  },
+  StanleyBrown2012: {
+    short: 'Stanley & Brown (2012)',
+    apa: 'Stanley, B., & Brown, G. K. (2012). Safety planning intervention: A brief intervention to mitigate suicide risk. <i>Cognitive and Behavioral Practice, 19</i>(2), 256–264. https://doi.org/10.1016/j.cbpra.2011.01.001',
+  },
+  Stanley2018: {
+    short: 'Stanley et al. (2018)',
+    apa: 'Stanley, B., Brown, G. K., Brenner, L. A., Galfalvy, H. C., Currier, G. W., Knox, K. L., Chaudhury, S. R., Bush, A. L., & Green, K. L. (2018). Comparison of the safety planning intervention with follow-up vs usual care of suicidal patients treated in the emergency department. <i>JAMA Psychiatry, 75</i>(9), 894–900. https://doi.org/10.1001/jamapsychiatry.2018.1776',
+  },
+  Nuij2021: {
+    short: 'Nuij et al. (2021)',
+    apa: 'Nuij, C., van Ballegooijen, W., de Beurs, D., Juniar, D., Erlangsen, A., Portzky, G., O’Connor, R. C., Smit, J. H., Kerkhof, A., & Riper, H. (2021). Safety planning-type interventions for suicide prevention: Meta-analysis. <i>The British Journal of Psychiatry, 219</i>(2), 419–426. https://doi.org/10.1192/bjp.2021.50',
   },
 };

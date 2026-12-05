@@ -1,7 +1,7 @@
 // 產生網站的圖示和分享縮圖，放在 src/web/assets/（產生後要一起 commit）。全部用 PDF 封面的等高線：
-//   icon.svg              瀏覽器分頁的小圖示：白色圓角方塊，等高線在右下角、外圈被切掉；線條加粗，16 px 也看得清楚
+//   icon.svg              瀏覽器分頁的小圖示：白色圓角方塊裡三圈等高線（同一個形狀依比例縮小，不放中心點）
 //   favicon.ico           同一個圖示的 16／32／48 px 版，給不支援 SVG 圖示的瀏覽器（例如 Safari）
-//   apple-touch-icon.png  iPhone「加入主畫面」的圖示，180×180；尺寸大，改用接近封面的細線
+//   apple-touch-icon.png  iPhone「加入主畫面」的圖示，180×180；同一個圖案，線條細一點
 //   og.png                分享連結時的縮圖，1200×630，構圖照 PDF 封面
 // 用法：npm run build:icons（需要 Playwright 和字型；GitHub Pages 部署時只複製這些檔案，不重新產生）
 
@@ -15,13 +15,13 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'src/web/assets');
 const BRAND = '#4a55a2', FG = '#1f2129', MUTED = '#545766';
 
-// 等高線：和 PDF 封面同一個畫法（略帶起伏的橢圓）。amp 調整起伏，aspect 是上下的壓扁比例
-function rings({ cx, cy, radii, width, ops, amp = 1, aspect = 0.78 }) {
+// 分享縮圖的等高線：和 PDF 封面同一個畫法（略帶起伏的橢圓）
+function rings({ cx, cy, radii, width, ops }) {
   return radii.map((r, i) => {
     const pts = [];
     for (let a = 0; a <= 360; a += 6) {
-      const rad = (a * Math.PI) / 180, wob = 1 + amp * (0.09 * Math.sin(3 * rad + i * 0.7) + 0.05 * Math.cos(5 * rad - i));
-      pts.push(`${(cx + r * wob * Math.cos(rad)).toFixed(2)} ${(cy + r * aspect * wob * Math.sin(rad)).toFixed(2)}`);
+      const rad = (a * Math.PI) / 180, wob = 1 + 0.09 * Math.sin(3 * rad + i * 0.7) + 0.05 * Math.cos(5 * rad - i);
+      pts.push(`${(cx + r * wob * Math.cos(rad)).toFixed(2)} ${(cy + r * 0.78 * wob * Math.sin(rad)).toFixed(2)}`);
     }
     return `<path d="M ${pts.join(' L ')} Z" fill="none" stroke="${BRAND}" stroke-opacity="${ops[i]}" stroke-width="${width}" stroke-linejoin="round"/>`;
   }).join('');
@@ -30,12 +30,22 @@ function rings({ cx, cy, radii, width, ops, amp = 1, aspect = 0.78 }) {
 const fade = (n, from, step) => Array.from({ length: n }, (_, i) => (from - i * step).toFixed(2));
 const dot = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${BRAND}"/>`;
 
-const tabIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><clipPath id="tile"><rect width="32" height="32" rx="7"/></clipPath></defs>'
-  + `<g clip-path="url(#tile)"><rect width="32" height="32" fill="#fff"/>${rings({ cx: 20.5, cy: 20.5, radii: [5.4, 11.4, 17.4, 23.4], width: 2.3, ops: fade(4, 1, 0.17), amp: 0.55, aspect: 0.84 })}`
-  + `${dot(20.5, 20.5, 2.4)}</g></svg>`;
-
-const touchIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180"><rect width="180" height="180" fill="#fff"/>'
-  + `${rings({ cx: 112, cy: 114, radii: [16, 33, 50, 67, 84, 101, 118, 135], width: 3.5, ops: fade(8, 0.8, 0.08) })}${dot(112, 114, 6.5)}</svg>`;
+// 圖示：三圈等高線，同一個形狀依比例縮小、幾乎同心（只往下偏一點點），像地圖上的一座小山。
+// 不放中心點：中心有點的話，縮小後看起來像眼睛。
+function hill(r, cy, seed = 0.6) {
+  const pts = [];
+  for (let a = 0; a <= 360; a += 5) {
+    const t = (a * Math.PI) / 180, w = 1 + 0.07 * (Math.sin(2 * t + seed) + 0.7 * Math.cos(3 * t - seed * 1.3));
+    pts.push(`${(16 + r * w * Math.cos(t)).toFixed(2)} ${(cy + r * 0.82 * w * Math.sin(t)).toFixed(2)}`);
+  }
+  return `M ${pts.join(' L ')} Z`;
+}
+const hillIcon = (width, rx) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="${rx}" fill="#fff"/>`
+  + [[12, 16.4], [8, 16.9], [4, 17.4]].map(([r, cy]) => `<path d="${hill(r, cy)}" fill="none" stroke="${BRAND}" stroke-width="${width}" stroke-linejoin="round"/>`).join('')
+  + '</svg>';
+const tabIcon = hillIcon(2, 7);
+// iPhone 會自己裁成圓角，所以不用圓角方塊
+const touchIcon = hillIcon(1.5, 0).replace('<svg ', '<svg width="180" height="180" ');
 
 const fonts = ['noto-sans-tc/400.css', 'noto-sans-tc/700.css', 'noto-serif-tc/600.css', 'noto-serif-tc/700.css']
   .map((f) => `<link rel="stylesheet" href="${pathToFileURL(path.join(root, 'node_modules/@fontsource', f)).href}">`).join('');

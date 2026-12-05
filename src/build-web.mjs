@@ -10,6 +10,7 @@ import { references } from '../content/references.mjs';
 import { themes, topic } from '../content/catalog.mjs';
 import { book, evidenceLevels, howToUse, theories, blockMap, scales } from '../content/front.mjs';
 import { windowFigure } from './figures.mjs';
+import { toolbox } from '../content/tools.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'dist/web');
@@ -32,6 +33,12 @@ const front = {
 };
 // 示意圖先在這裡畫好（和 PDF 同一支程式），網頁直接放進頁面
 front.scales.window.svg = { wide: windowFigure(scales.window, 'wide'), narrow: windowFigure(scales.window, 'narrow') };
+// 調節工具箱：已完成的工具附上引用和相關地圖的名稱；還沒寫的只有清單資料
+front.toolbox = { ...toolbox, tools: toolbox.tools.map((t) => (t.ready ? {
+  ...t,
+  evidence: { ...t.evidence, cite: cite(t.evidence.refs) },
+  related: t.related.map((no) => ({ no, name: topic(no).name })),
+} : t)) };
 const themeList = parts.map(({ themeIntro, maps }) => {
   const t = themes.find((x) => x.id === themeIntro.id);
   return { id: t.id, name: t.name, color: t.color, lead: themeIntro.lead, maps: maps.map((m) => m.no) };

@@ -67,6 +67,14 @@ export const references = {
     short: 'Zaccaro et al. (2018)',
     apa: 'Zaccaro, A., Piarulli, A., Laurino, M., Garbella, E., Menicucci, D., Neri, B., & Gemignani, A. (2018). How breath-control can change your life: A systematic review on psycho-physiological correlates of slow breathing. <i>Frontiers in Human Neuroscience, 12</i>, 353. https://doi.org/10.3389/fnhum.2018.00353',
   },
+  Fincham2023: {
+    short: 'Fincham et al. (2023)',
+    apa: 'Fincham, G. W., Strauss, C., Montero-Marin, J., & Cavanagh, K. (2023). Effect of breathwork on stress and mental health: A meta-analysis of randomised-controlled trials. <i>Scientific Reports, 13</i>, Article 432. https://doi.org/10.1038/s41598-022-27247-y',
+  },
+  Balban2023: {
+    short: 'Balban et al. (2023)',
+    apa: 'Balban, M. Y., Neri, E., Kogon, M. M., Weed, L., Nouriani, B., Jo, B., Holl, G., Zeitzer, J. M., Spiegel, D., & Huberman, A. D. (2023). Brief structured respiration practices enhance mood and reduce physiological arousal. <i>Cell Reports Medicine, 4</i>(1), Article 100895. https://doi.org/10.1016/j.xcrm.2022.100895',
+  },
   Borkovec1983a: {
     short: 'Borkovec, Robinson et al. (1983)',
     apa: 'Borkovec, T. D., Robinson, E., Pruzinsky, T., & DePree, J. A. (1983). Preliminary exploration of worry: Some characteristics and processes. <i>Behaviour Research and Therapy, 21</i>(1), 9–16. https://doi.org/10.1016/0005-7967(83)90121-3',

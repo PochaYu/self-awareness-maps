@@ -13,7 +13,7 @@
 - 視覺量尺：A 情緒強度、B 容納之窗（附示意圖）、C 情緒詞彙表（六大類改編自 Willcox 1982 的感受輪，每組 18 個詞由弱到強排列）
 - 調節工具箱：難受的當下可以用的 9 個工具，依容納之窗的三個區域（太激動、太麻木、還在窗內但很難受）分類，每個都標明證據等級；另附「個人安全計畫」，可以事先寫好。網頁版的「延長吐氣」和「漸進式肌肉放鬆」可以跟著節奏做
 - PDF：`dist/self-awareness-maps.pdf`（286 頁）
-- 網頁版：https://pochayu.github.io/self-awareness-maps/ （GitHub Pages，`main` 更新後自動部署；加了 noindex，搜尋引擎不會收錄），另有一份放在 claude.ai 的 Artifact。內容和 PDF 用同一份 `content/*.mjs`；只有淺色版面，不跟著系統切換深色模式；頁尾有版號和最後更新日期；不在瀏覽器裡儲存任何資料；分頁圖示和分享連結時的縮圖都用封面的等高線
+- 網頁版：https://pochayu.github.io/self-awareness-maps/ （GitHub Pages，`main` 更新後自動部署；加了 noindex，搜尋引擎不會收錄），另有一份放在 claude.ai 的 Artifact。內容和 PDF 用同一份 `content/*.mjs`；只有淺色版面，不跟著系統切換深色模式；頁尾有版號、最後更新日期和版權宣告；不在瀏覽器裡儲存任何資料；分頁圖示和分享連結時的縮圖都用封面的等高線
 
 ## 內容在哪裡
 

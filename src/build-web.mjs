@@ -122,4 +122,4 @@ ${headPart.trim()}
 <body>${BODY_START}${bodyPart}</body>
 </html>
 `);
-console.log(`✓ ${themeList.length} themes, ${maps.length} maps, ${refs.length} references → dist/web/（Artifact）、dist/site/（GitHub Pages）；頁尾：${front.book.version}・最後更新 ${updated}`);
+console.log(`✓ ${themeList.length} themes, ${maps.length} maps, ${refs.length} references → dist/web/（Artifact）、dist/site/（GitHub Pages）；頁尾：${front.book.version}・最後更新 ${updated}・${book.copyright}`);

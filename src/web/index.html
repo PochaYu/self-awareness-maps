@@ -129,6 +129,8 @@ main { min-width: 0; max-width: 680px; padding-block: 56px 80px; }
 .nav-theme.open > a::after { transform: rotate(45deg); }
 .nav-empty { color: var(--muted); padding-left: 12px; }
 .nav-hit small { color: var(--faint); display: block; font-size: 12px; }
+/* 手機上用手指點，每列加高到 40px 左右 */
+@media (max-width: 959px) { .nav a { padding-block: 9px; } }
 
 /* ---------- 共用：模組 ---------- */
 .eyebrow { font-size: 13px; font-weight: 500; letter-spacing: .18em; color: var(--tc-ink, var(--brand)); text-transform: uppercase; }
@@ -180,6 +182,14 @@ tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
 @media (max-width: 680px) { .tint { padding: 14px 16px; } }
 
 /* ---------- 首頁 ---------- */
+/* 手機首頁的搜尋框：外觀是搜尋框，點下去打開目錄並跳到真正的搜尋框 */
+.home-search {
+  display: none; align-items: center; gap: 10px; width: 100%; margin-top: 24px; padding: 12px 14px;
+  font: inherit; font-size: 15px; color: var(--faint); text-align: left; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 12px; cursor: text;
+}
+.home-search svg { flex: none; width: 16px; height: 16px; stroke: var(--muted); }
+@media (max-width: 959px) { .home-search { display: flex; } }
 .hero { position: relative; padding-block: 8px 4px; overflow-x: clip; }
 .hero svg { position: absolute; right: -40px; top: -48px; width: 360px; max-width: none; height: auto; pointer-events: none; opacity: .55; }
 .hero-in { position: relative; display: flex; flex-direction: column; gap: 14px; }
@@ -203,9 +213,18 @@ tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
 .tcard .tt:hover { color: var(--tc-ink); }
 .tcard .chips { gap: 6px; }
 .tcard .chip { padding: 2px 11px; font-size: 14px; font-weight: 400; }
+.tcard .tcount { display: none; }
 @media (max-width: 680px) {
   .quick { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .tgrid { grid-template-columns: minmax(0, 1fr); }
+  .tgrid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  /* 手機上不列子題，點進主題頁再看；整張卡片都可以點 */
+  .tcard { position: relative; padding-block: 16px; }
+  .tcard .chips { display: none; }
+  .tcard .th { align-items: baseline; }
+  .tcard .tn { font-size: 19px; }
+  .tcard .tt { font-size: 17.5px; }
+  .tcard .tt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .tcard .tcount { display: block; margin-left: auto; flex: none; font-family: var(--sans); font-size: 13px; font-weight: 400; color: var(--muted); letter-spacing: .04em; }
   .hero svg { width: 260px; right: -80px; top: -30px; opacity: .4; }
 }
 
@@ -227,6 +246,14 @@ tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
 }
 
 /* ---------- 地圖頁 ---------- */
+/* 標題下面一排按鈕，直接跳到六個段落（html 的 scroll-padding-top 讓段落不會被頂列蓋住） */
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.jump button {
+  display: inline-flex; align-items: baseline; gap: 6px; padding: 6px 12px; font: inherit; font-size: 14px; font-weight: 500;
+  color: var(--fg); background: var(--surface); border: 1px solid var(--tc-line); border-radius: 999px; cursor: pointer;
+}
+.jump button:hover { border-color: var(--tc); }
+.jump .n { font-family: var(--serif); font-weight: 600; color: var(--tc-ink); }
 .map-head { background: var(--tc-soft); border-color: var(--tc-line); }
 .crumbs { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; font-size: 13.5px; font-weight: 500; letter-spacing: .1em; color: var(--tc-ink); }
 .crumbs a:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -457,12 +484,14 @@ tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
 .reason { background: var(--tc-soft); border-color: var(--tc-line); }
 @media (max-width: 680px) {
   .sos .go { margin-left: 0; }
+  .tzone .zh { flex-direction: column; gap: 2px; }
   .rhythm .cells { height: 40px; }
   .rhythm .cells i { font-size: 13px; }
   .split, .strip { grid-template-columns: minmax(0, 1fr); }
   .strip li { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; }
   .plan > li { grid-template-columns: 38px minmax(0, 1fr); }
 }
+h1[tabindex="-1"]:focus, main:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) { .nav, .nav-theme > a::after, .rhythm .cells i { transition: none; } }
 </style>
 
@@ -588,13 +617,14 @@ tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
           <p class="desc">把看不見的情緒、想法和行為模式，畫成可以對照的地圖。每張地圖都標明理論來源和證據等級，給自己一個安靜整理的空間。</p>
           <p class="meta">${B.themes.length} 個主題・${B.maps.length} 張地圖</p></div>
       </section>
+      <button class="home-search" id="home-search" type="button"><svg viewBox="0 0 16 16" fill="none" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="m11 11 3.5 3.5" stroke-linecap="round"/></svg>搜尋地圖或工具，例如：拖延</button>
       <a class="mod sos themed" ${tv(B.front.toolbox.color)} href="#tools"><b>現在很難受？</b>
         <span>先看看自己在容納之窗的哪一區，再挑一個幾分鐘就能做的方法。</span><span class="go">調節工具箱 →</span></a>
       <h2 class="group-h">開始之前</h2>
       <div class="quick">${quick.map(([id, t, s]) => `<a href="#${id}"><b>${esc(t)}</b><small>${esc(s)}</small></a>`).join('')}</div>
       <h2 class="group-h">十二個主題</h2>
       <div class="tgrid">${B.themes.map((t) => `<section class="mod tcard themed" ${tv(t.color)}>
-          <h3 class="th"><span class="tn">${t.id}</span><a class="tt" href="#theme-${t.id}">${esc(t.name)}</a></h3>
+          <h3 class="th"><span class="tn">${t.id}</span><a class="tt" href="#theme-${t.id}">${esc(t.name)}</a><span class="tcount">${t.maps.length} 張</span></h3>
           <ul class="chips">${t.maps.map((no) => `<li><a class="chip" href="#map-${no}">${esc(byNo[no].title)}</a></li>`).join('')}</ul></section>`).join('')}</div>${foot()}`;
   }
 
@@ -687,21 +717,22 @@ tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
       return `<li class="themed" style="--tc:${rc};--rc:var(--tc-ink)"><a href="#map-${r.no}"><span class="no">${r.no}</span><span>${esc(rm ? rm.title : r.name)}</span></a></li>`; };
     return `<article class="themed mods" ${tv(t.color)}>
       <header class="mod map-head"><div class="crumbs"><a href="#theme-${t.id}">主題 ${t.id}　${esc(t.name)}</a><span>地圖 ${m.no}</span></div>
-        <h1>${esc(m.title)}</h1><div class="en">${esc(m.en)}</div><p class="tagline">${esc(m.tagline)}</p></header>
-      <section class="mod">${mh(1, '理解')}<p>${esc(m.understand.text)}</p>
+        <h1>${esc(m.title)}</h1><div class="en">${esc(m.en)}</div><p class="tagline">${esc(m.tagline)}</p>
+        <nav class="jump" aria-label="跳到這張地圖的段落">${['理解', '辨識', '循環', '探索', '深化', '下一步'].map((x, k) => `<button type="button" data-jump="sec-${k + 1}"><span class="n">${k + 1}</span>${x}</button>`).join('')}</nav></header>
+      <section class="mod" id="sec-1">${mh(1, '理解')}<p>${esc(m.understand.text)}</p>
         <div class="tint keypoints"><span class="label">重點</span><ul class="points">${m.understand.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div></section>
-      <section class="mod">${mh(2, '辨識：它在哪裡出現')}<div class="signs">${col('body', '身體')}${col('thoughts', '想法')}${col('actions', '行為')}</div></section>
-      <section class="mod">${mh(3, '觀察循環')}
+      <section class="mod" id="sec-2">${mh(2, '辨識：它在哪裡出現')}<div class="signs">${col('body', '身體')}${col('thoughts', '想法')}${col('actions', '行為')}</div></section>
+      <section class="mod" id="sec-3">${mh(3, '觀察循環')}
         <p class="trigger"><span class="label">觸發點（例）</span><span class="chip">${esc(m.cycle.trigger)}</span></p>
         <ol class="loop">${m.cycle.steps.map((s) => `<li><span>${esc(s)}</span></li>`).join('')}</ol>
         <div class="tint why"><span class="label">為什麼會一直重複？</span><p>${esc(m.cycle.why)}</p></div>
         <figure class="example"><figcaption class="label">情境範例（虛構）</figcaption><p>${esc(m.example)}</p></figure></section>
-      <section class="mod">${mh(4, '探索：給自己的提問')}<ol class="rows qs">${m.questions.map((q, k) => `<li><span class="q">Q${k + 1}</span><span>${esc(q)}</span></li>`).join('')}</ol></section>
-      <section class="mod">${mh(5, '深化：需要與信念')}
+      <section class="mod" id="sec-4">${mh(4, '探索：給自己的提問')}<ol class="rows qs">${m.questions.map((q, k) => `<li><span class="q">Q${k + 1}</span><span>${esc(q)}</span></li>`).join('')}</ol></section>
+      <section class="mod" id="sec-5">${mh(5, '深化：需要與信念')}
         <div class="needs"><span class="label">背後的需要</span><ul class="chips">${m.needs.map((x) => `<li class="chip">${esc(x)}</li>`).join('')}</ul></div>
         <div class="beliefs"><div class="tint core"><span class="label">常見的核心信念</span><p>「${esc(m.belief.core)}」</p></div><div class="arrow" aria-hidden="true">→</div>
           <div class="tint alt"><span class="label">可以試試的替代信念</span><p>「${esc(m.belief.alt)}」</p></div></div></section>
-      <section class="mod">${mh(6, '下一步：選一個試一週')}<ul class="rows steps">${m.nextSteps.map((s) => `<li><span>${esc(s)}</span></li>`).join('')}</ul></section>
+      <section class="mod" id="sec-6">${mh(6, '下一步：選一個試一週')}<ul class="rows steps">${m.nextSteps.map((s) => `<li><span>${esc(s)}</span></li>`).join('')}</ul></section>
       <section class="mod meta2">
         <div class="evidence"><span class="label">依據與證據等級</span>${ev(m.evidence.level)}<p>${esc(m.evidence.note)}</p><div class="refs">${esc(m.evidence.cite)}</div></div>
         <div class="related"><span class="label">延伸閱讀的地圖</span><ul>${m.related.map(rel).join('')}</ul></div></section>
@@ -845,7 +876,20 @@ tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
     window.scrollTo(0, 0);
     markNav(r, themeId);
     closeNav();
+    // 分頁標題：首頁是書名，其他頁是「頁面標題｜書名」
+    const bk = B.front.book, h1 = main.querySelector('h1');
+    document.title = r && h1 ? `${h1.textContent.trim()}｜${bk.title}` : bk.title;
+    // 換頁後把鍵盤和讀螢幕軟體的位置移到新頁面的標題（第一次載入時不移）
+    if (routed && h1) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
+    routed = true;
   }
+  let routed = false;
+  // 首頁的搜尋框（手機）和地圖頁的段落按鈕
+  main.addEventListener('click', (e) => {
+    if (e.target.closest('#home-search')) { openNav(); $('q').focus(); return; }
+    const j = e.target.closest('[data-jump]');
+    if (j) document.getElementById(j.dataset.jump)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
 
   // ---------- 手機目錄抽屜 ----------
   function openNav() { document.body.classList.add('nav-open'); $('menu-btn').setAttribute('aria-expanded', 'true'); }

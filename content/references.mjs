@@ -1164,4 +1164,16 @@ export const references = {
     short: 'Nuij et al. (2021)',
     apa: 'Nuij, C., van Ballegooijen, W., de Beurs, D., Juniar, D., Erlangsen, A., Portzky, G., O’Connor, R. C., Smit, J. H., Kerkhof, A., & Riper, H. (2021). Safety planning-type interventions for suicide prevention: Meta-analysis. <i>The British Journal of Psychiatry, 219</i>(2), 419–426. https://doi.org/10.1192/bjp.2021.50',
   },
+  Bryant2003: {
+    short: 'Bryant (2003)',
+    apa: 'Bryant, F. B. (2003). Savoring Beliefs Inventory (SBI): A scale for measuring beliefs about savouring. <i>Journal of Mental Health, 12</i>(2), 175–196. https://doi.org/10.1080/0963823031000103489',
+  },
+  Quoidbach2010: {
+    short: 'Quoidbach et al. (2010)',
+    apa: 'Quoidbach, J., Berry, E. V., Hansenne, M., & Mikolajczak, M. (2010). Positive emotion regulation and well-being: Comparing the impact of eight savoring and dampening strategies. <i>Personality and Individual Differences, 49</i>(5), 368–373. https://doi.org/10.1016/j.paid.2010.03.048',
+  },
+  Bryant2021: {
+    short: 'Bryant (2021)',
+    apa: 'Bryant, F. B. (2021). Current progress and future directions for theory and research on savoring. <i>Frontiers in Psychology, 12</i>, Article 771698. https://doi.org/10.3389/fpsyg.2021.771698',
+  },
 };

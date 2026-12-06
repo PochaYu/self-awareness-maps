@@ -242,7 +242,7 @@ function themeTitlePage(theme, { themeIntro, maps }, firstMapPage) {
       <span class="pg">p.${firstMapPage + i * 2}</span></a>`).join('');
   const body = `
     <div class="theme-hero"><div class="k">THEME ${theme.id}</div><h1>${theme.name}</h1><p>${themeIntro.lead}</p></div>
-    <div class="sec plain">本主題的 10 張地圖</div>
+    <div class="sec plain">本主題的 ${maps.length} 張地圖</div>
     <div class="toc">${rows}</div>`;
   return page('', themeVars(theme.color), `主題 ${theme.id}`, body, { id: `theme-${theme.id}` });
 }
@@ -416,7 +416,7 @@ function tocPages(bookTheme, themeParts) {
       ${link('safety-plan', toolbox.safety.title)}${link('refs', '參考文獻')}</div>`;
   const block = ({ theme, part }) => `<div class="toc-theme" style="${themeVars(theme.color)}">
       <a class="th" href="#theme-${theme.id}"><span class="id">${theme.id}</span><span class="lb">${theme.name}</span><i></i><span class="pg">${pageOf[`theme-${theme.id}`]}</span></a>
-      <div class="tm">${part.maps.map((m) => link(`map-${m.no}`, `<b>${m.no}</b>${m.title}`)).join('')}</div></div>`;
+      <div class="tm" style="grid-template-rows: repeat(${Math.ceil(part.maps.length / 2)}, auto)">${part.maps.map((m) => link(`map-${m.no}`, `<b>${m.no}</b>${m.title}`)).join('')}</div></div>`;
   const half = Math.ceil(themeParts.length / 2);
   const head = (cont) => `<div class="page-title"><span class="k">CONTENTS</span><h1${cont ? ' role="none"' : ''}>目錄${cont ? '（續）' : ''}</h1>
       ${cont ? '' : '<p>在電子檔中，點一下標題或頁碼，就會跳到那一頁；每頁頁尾左邊的書名可以帶你回到這裡。</p>'}</div>`;

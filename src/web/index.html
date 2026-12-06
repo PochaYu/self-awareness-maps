@@ -501,7 +501,7 @@ tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
   const mh = (n, title) => `<h2 class="mh">${n ? `<span class="n">${n}</span>` : ''}<span>${esc(title)}</span></h2>`;
   const foot = () => `<footer class="foot">
       <span>${esc(B.front.book.disclaimer)}。有立即危險請撥 119 或 110；需要有人聊聊，可以撥衛福部安心專線 1925（24 小時）。</span>
-      <span>${esc(B.front.book.version)}・最後更新 ${esc(B.front.book.updated)}</span></footer>`;
+      <span>${esc(B.front.book.version)}・最後更新 ${esc(B.front.book.updated)}・${esc(B.front.book.copyright)}</span></footer>`;
 
   // ---------- 目錄 ----------
   function buildNav() {

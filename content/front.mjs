@@ -7,6 +7,7 @@ export const book = {
   color: '#4A55A2',
   date: '2026 年 12 月',
   disclaimer: '僅供個人自我覺察，不能取代專業診斷或治療',
+  copyright: '© 2026 Percy Yu',
 };
 
 export const evidenceLevels = {

@@ -692,7 +692,8 @@ h1[tabindex="-1"]:focus, main:focus { outline: none; }
       <section class="mod">${mh('', '六大類情緒詞彙')}<p class="muted hint">每組的詞由弱到強排列，顏色越深、字越粗，代表越強烈。</p>
         <div class="families">${s.families.map((f) => { const n = f.words.length - 1; return `<div class="family tint themed" ${tv(f.color)}>
         <h3><span>${esc(f.name)}</span><small>弱 → 強</small></h3><ol class="words">${f.words.map((w, i) =>
-          `<li class="w${i < n / 3 ? 1 : i < (2 * n) / 3 ? 2 : 3}" style="--k:${Math.round((i / n) * 100)}%">${esc(w)}</li>`).join('')}</ol></div>`; }).join('')}</div></section></div>
+          `<li class="w${i < n / 3 ? 1 : i < (2 * n) / 3 ? 2 : 3}" style="--k:${Math.round((i / n) * 100)}%">${esc(w)}</li>`).join('')}</ol></div>`; }).join('')}</div>
+        <p class="note">${esc(s.more.text)}<a class="xref" href="${esc(s.more.url)}" target="_blank" rel="noopener">${esc(s.more.label)}</a></p></section></div>
       ${scaleNote(s)}${foot()}`;
   }
   function viewRefs() {

@@ -163,5 +163,7 @@ export const scales = {
     ],
     note: '六大類和詞彙改編自 Willcox（1982）的「感受輪」，中文詞彙參考 KnowAndGrow 的中文版。原圖由內往外、從大類到細詞；這裡改成每組由弱到強排列，參考 Plutchik 的情緒強度層次，排序是編者的判斷，不是量測結果。能用細緻的詞區分負面情緒的人，通常比較能調節情緒；把感受說出來，也能讓情緒反應降低一些。',
     refs: ['Willcox1982', 'Plutchik2001', 'Barrett2001', 'Kashdan2015', 'Lieberman2007'],
+    // 延伸看看：只放連結（Human Systems 的使用政策允許附上網址；情緒輪的內容需要授權，所以不轉載）
+    more: { text: '想找更多情緒詞彙，可以看 Human Systems 的情緒輪（英文）：', label: 'humansystems.co/emotionwheels', url: 'https://humansystems.co/emotionwheels/' },
   },
 };

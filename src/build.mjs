@@ -230,7 +230,7 @@ function vocabPage(bookTheme) {
     <div class="page-title"><span class="k">${s.no}・VISUAL SCALE</span><h1>${s.title}</h1><p>${s.lead}</p></div>
     <div class="vocab-steps">${s.steps.map((t, i) => `<div><b>${i + 1}</b>${t}</div>`).join('')}</div>
     <div class="fams">${fams}</div>
-    <p class="vocab-hint">每組的詞由弱到強排列，顏色越深、字越粗，代表越強烈。</p>
+    <p class="vocab-hint">每組的詞由弱到強排列，顏色越深、字越粗，代表越強烈。${s.more.text}<a href="${s.more.url}">${s.more.label}</a></p>
     <div class="where"><b>此刻的我：</b><span>身體感覺 ____________</span><span>大類 ________</span><span>細詞 ________</span><span>強度 ____</span></div>
     <p class="refs" style="margin-top:auto">${s.note}　依據：${track(s.refs)}</p>`;
   return page('', themeVars(bookTheme.color), s.title, body, { id: 'scale-c' });
